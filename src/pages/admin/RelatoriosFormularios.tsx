@@ -6,15 +6,15 @@ import { linhasFormularios, type LinhaForm } from '../ijc/multiplicador/dados';
 import { lerLogs, type RegistroLog } from '../ijc/termos';
 import { VisualizacaoFormulario, baixarPdfLinha } from './VisualizacaoFormulario';
 
-/** Relatórios › Formulários (Trilhas, Treinamentos, Global) e Logs › Formulários. Dados de demonstração das famílias da turma. */
+/** Relatórios › Formulários (Jornadas, Global) e Logs › Formulários. Dados de demonstração das famílias da turma. */
 
 const pill = (txt: string) => {
   const t = /Entregue|Preenchido$/.test(txt) ? 'ok' : /assistido/i.test(txt) ? 'info' : /Em preenchimento/.test(txt) ? 'warn' : 'bad';
   return <span className={`rf-pill rf-pill--${t}`}>{txt}</span>;
 };
 
-type Escopo = 'trilhas' | 'treinamentos' | 'global';
-const TITULO: Record<Escopo, string> = { trilhas: 'Formulários por trilha', treinamentos: 'Formulários por treinamento', global: 'Formulários (global)' };
+type Escopo = 'jornadas' | 'global';
+const TITULO: Record<Escopo, string> = { jornadas: 'Formulários · Jornadas', global: 'Formulários (global)' };
 
 const unicos = (xs: string[]) => [...new Set(xs)].sort((a, b) => a.localeCompare(b, 'pt-BR', { numeric: true }));
 const opcoes = (xs: string[]) => [{ value: '', label: 'Todos' }, ...unicos(xs).map((v) => ({ value: v, label: v }))];
@@ -24,8 +24,12 @@ export function RelatorioFormularios({ escopo }: { escopo: Escopo }) {
   const linhas = useMemo(() => linhasFormularios(), []);
 
   const filtros: RgFiltro<LinhaForm>[] = [];
-  if (escopo === 'trilhas') filtros.push({ id: 'trilha', tipo: 'select', label: 'TRILHA', icone: FILTER_ICONS.tag, opcoes: opcoes(linhas.map((l) => l.trilha)), valor: (r) => r.trilha });
-  if (escopo === 'treinamentos') filtros.push({ id: 'trein', tipo: 'select', label: 'TREINAMENTO', icone: FILTER_ICONS.tag, opcoes: opcoes(linhas.map((l) => l.treinamento)), valor: (r) => r.treinamento });
+  if (escopo === 'jornadas') {
+    filtros.push(
+      { id: 'trilha', tipo: 'select', label: 'JORNADA', icone: FILTER_ICONS.tag, opcoes: opcoes(linhas.map((l) => l.trilha)), valor: (r) => r.trilha },
+      { id: 'trein', tipo: 'select', label: 'SEMANA', icone: FILTER_ICONS.tag, opcoes: opcoes(linhas.map((l) => l.treinamento)), valor: (r) => r.treinamento },
+    );
+  }
   filtros.push(
     { id: 'form', tipo: 'select', label: 'FORMULÁRIO', icone: FILTER_ICONS.tag, opcoes: opcoes(linhas.map((l) => l.formulario)), valor: (r) => r.formulario },
     { id: 'part', tipo: 'texto', label: 'PARTICIPANTE', placeholder: 'Pesquisar por participante', icone: FILTER_ICONS.user, busca: (r) => r.participante },
@@ -36,7 +40,8 @@ export function RelatorioFormularios({ escopo }: { escopo: Escopo }) {
 
   const colunas: RgColuna<LinhaForm>[] = [
     { field: 'formulario', label: 'Formulário', texto: (r) => r.formulario },
-    ...(escopo === 'treinamentos' ? [{ field: 'trein', label: 'Treinamento', texto: (r: LinhaForm) => r.treinamento }] : [{ field: 'trilha', label: 'Vinculação', texto: (r: LinhaForm) => r.trilha }]),
+    { field: 'trilha', label: 'Vinculação', texto: (r: LinhaForm) => r.trilha },
+    ...(escopo === 'jornadas' ? [{ field: 'trein', label: 'Semana', texto: (r: LinhaForm) => r.treinamento }] : []),
     { field: 'part', label: 'Participante', texto: (r) => r.participante },
     { field: 'perfil', label: 'Perfil responsável', texto: (r) => r.perfil },
     { field: 'por', label: 'Preenchido por', texto: (r) => r.preenchidoPor },

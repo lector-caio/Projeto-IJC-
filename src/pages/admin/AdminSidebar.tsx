@@ -119,8 +119,7 @@ const MENU: MenuItem[] = [
         key: 'formularios',
         label: 'Formulários',
         items: [
-          { id: 'rel-form-trilhas', label: 'Trilhas' },
-          { id: 'rel-form-treinamentos', label: 'Treinamentos' },
+          { id: 'rel-form-jornadas', label: 'Jornadas' },
           { id: 'rel-form-global', label: 'Global' },
         ],
       },

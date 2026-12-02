@@ -55,8 +55,7 @@ const SECTIONS: AdminSection[] = [
   { id: 'rel-alvos', label: 'Ranking analítico', group: 'Relatórios', soon: 'Ranking analítico (dados de exemplo, sem multiusuário no protótipo).' },
   { id: 'rel-resets', label: 'Reset Pontuação', group: 'Relatórios', soon: 'Histórico dos resets de pontos.' },
   { id: 'rel-analises', label: 'Análises de provas', group: 'Relatórios', soon: 'Análises do analisador multifaixa (provas da Certificação Lector).' },
-  { id: 'rel-form-trilhas', label: 'Formulários por trilha', group: 'Relatórios' },
-  { id: 'rel-form-treinamentos', label: 'Formulários por treinamento', group: 'Relatórios' },
+  { id: 'rel-form-jornadas', label: 'Formulários · Jornadas', group: 'Relatórios' },
   { id: 'rel-form-global', label: 'Formulários (global)', group: 'Relatórios' },
   { id: 'rel-logs-formularios', label: 'Logs · Formulários', group: 'Relatórios' },
   { id: 'trilhas', label: 'Trilhas' },
@@ -163,8 +162,7 @@ export const AdminShell: React.FC = () => {
             {active.id === 'usuarios' ? <UsuariosSection />
               : active.id === 'formularios' ? <AdminFormulariosConsulta />
               : active.id === 'config-customizacoes' ? <AdminCustomizacoes />
-              : active.id === 'rel-form-trilhas' ? <RelatorioFormularios escopo="trilhas" />
-              : active.id === 'rel-form-treinamentos' ? <RelatorioFormularios escopo="treinamentos" />
+              : active.id === 'rel-form-jornadas' ? <RelatorioFormularios escopo="jornadas" />
               : active.id === 'rel-form-global' ? <RelatorioFormularios escopo="global" />
               : active.id === 'rel-logs-formularios' ? <RelatorioLogsFormularios />
               : active.id === 'config-temas' ? <AdminTemas />
