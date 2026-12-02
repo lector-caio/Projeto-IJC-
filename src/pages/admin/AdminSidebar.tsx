@@ -170,10 +170,12 @@ function useIsDesktop() {
 export const AdminSidebar: React.FC<AdminSidebarProps> = ({ activeId, activeSub = '', open }) => {
   const [perfilAtivo] = usePerfilAtivo();
   const menu = React.useMemo(() => menuDoPerfil(perfilAtivo), [perfilAtivo]);
-  const [collapsedState, setCollapsed] = useState(false);
+  const [collapsedState, setCollapsed] = useState(() => ehPerfilEquipe(perfilAtivo));
+  useEffect(() => {
+    setCollapsed(ehPerfilEquipe(perfilAtivo));
+  }, [perfilAtivo]);
   const isDesktop = useIsDesktop();
-  const equipe = ehPerfilEquipe(perfilAtivo);
-  const collapsed = (equipe || collapsedState) && isDesktop; // equipe sempre encolhido no desktop; no mobile (gaveta) sempre expandido
+  const collapsed = collapsedState && isDesktop; // equipe inicia encolhido no desktop; no mobile (gaveta) sempre expandido
 
   const active = GAMIFICACAO_IDS.includes(activeId) ? 'config-pontuacoes' : activeId;
   /** Link de categoria ativo (#trilhas/<id>); vazio quando a seção está sem categoria. */
@@ -333,10 +335,6 @@ export const AdminSidebar: React.FC<AdminSidebarProps> = ({ activeId, activeSub 
           aria-expanded={collapsed ? undefined : subOpen}
           aria-controls={collapsed ? undefined : `adm-sb-sub-${item.key}`}
           onClick={() => {
-            if (equipe) {
-              if (item.section) window.location.hash = item.section;
-              return;
-            }
             if (collapsed) {
               setCollapsed(false);
               setSubOpen(true);
@@ -378,19 +376,17 @@ export const AdminSidebar: React.FC<AdminSidebarProps> = ({ activeId, activeSub 
         <div className="adm-sb-foot-txt">Lector Live © 2026 - v2.0</div>
       </div>
 
-      {!equipe && (
-        <button
-          type="button"
-          className="adm-sb-pin"
-          onClick={() => setCollapsed((c) => !c)}
-          aria-label={collapsed ? 'Expandir barra lateral' : 'Recolher barra lateral'}
-          title={collapsed ? 'Expandir barra lateral' : 'Recolher barra lateral'}
-          aria-expanded={!collapsed}
-          aria-controls="adm-side"
-        >
-          <i className={collapsed ? 'icon-left-expand' : 'icon-left-collapse'} aria-hidden="true" />
-        </button>
-      )}
+      <button
+        type="button"
+        className="adm-sb-pin"
+        onClick={() => setCollapsed((c) => !c)}
+        aria-label={collapsed ? 'Expandir barra lateral' : 'Recolher barra lateral'}
+        title={collapsed ? 'Expandir barra lateral' : 'Recolher barra lateral'}
+        aria-expanded={!collapsed}
+        aria-controls="adm-side"
+      >
+        <i className={collapsed ? 'icon-left-expand' : 'icon-left-collapse'} aria-hidden="true" />
+      </button>
     </aside>
   );
 };
