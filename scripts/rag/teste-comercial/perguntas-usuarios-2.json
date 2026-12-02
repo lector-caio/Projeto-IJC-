@@ -1,0 +1,223 @@
+{
+ "descricao": "30 mensagens de usuário, rodada 2 (2026-09-17), usadas para alimentar o modo sem API.",
+ "casos": [
+  {
+   "id": "W001",
+   "pergunta": "somos uma franquia com 40 unidades, dá pra separar os treinamentos por loja?",
+   "faq": [
+    "trilhas",
+    "vitrines"
+   ]
+  },
+  {
+   "id": "W002",
+   "pergunta": "consigo treinar terceirizados e parceiros também?",
+   "faq": [
+    "publico-externo",
+    "vender-cursos"
+   ]
+  },
+  {
+   "id": "W003",
+   "pergunta": "qual a diferença de vocês pra udemy business?",
+   "faq": [
+    "diferenciais"
+   ]
+  },
+  {
+   "id": "W004",
+   "pergunta": "meu pessoal não tem tempo pra fazer curso longo",
+   "faq": [
+    "autoria"
+   ]
+  },
+  {
+   "id": "W005",
+   "pergunta": "vocês emitem nota fiscal?",
+   "faq": [
+    "condicoes-contrato"
+   ]
+  },
+  {
+   "id": "W006",
+   "pergunta": "tem biblioteca de cursos prontos?",
+   "faq": [
+    "conteudo-sob-demanda",
+    "cursos-prontos"
+   ]
+  },
+  {
+   "id": "W007",
+   "pergunta": "dá pra mandar notificação pro colaborador lembrando do curso?",
+   "faq": [
+    "lembretes",
+    "obrigatorios-compliance"
+   ]
+  },
+  {
+   "id": "W008",
+   "pergunta": "trabalho num hospital, preciso de evidência de treinamento pra acreditação",
+   "faq": [
+    "auditoria-seguranca"
+   ]
+  },
+  {
+   "id": "W009",
+   "pergunta": "o gestor aprova a inscrição do funcionário no curso?",
+   "faq": [
+    "aprovacao-gestor",
+    "vender-cursos"
+   ]
+  },
+  {
+   "id": "W010",
+   "pergunta": "quero montar uma escola de líderes",
+   "faq": [
+    "universidade-corporativa"
+   ]
+  },
+  {
+   "id": "W011",
+   "pergunta": "tem como fazer enquete durante a aula ao vivo?",
+   "faq": [
+    "webconferencia"
+   ]
+  },
+  {
+   "id": "W012",
+   "pergunta": "posso ter um chat entre instrutor e aluno?",
+   "faq": [
+    "chat"
+   ]
+  },
+  {
+   "id": "W013",
+   "pergunta": "a plataforma aguenta 10 mil usuários?",
+   "faq": [
+    "escala-usuarios",
+    "porte-empresa"
+   ]
+  },
+  {
+   "id": "W014",
+   "pergunta": "tem versão em espanhol pros funcionários da argentina?",
+   "faq": [
+    "idiomas"
+   ]
+  },
+  {
+   "id": "W015",
+   "pergunta": "preciso saber quem não concluiu o treinamento obrigatório",
+   "faq": [
+    "relatorios"
+   ]
+  },
+  {
+   "id": "W016",
+   "pergunta": "dá pra colocar banner na tela inicial com os cursos novos?",
+   "faq": [
+    "vitrines",
+    "white-label"
+   ]
+  },
+  {
+   "id": "W017",
+   "pergunta": "cada área pode ter sua própria vitrine de cursos?",
+   "faq": [
+    "trilhas",
+    "vitrines"
+   ]
+  },
+  {
+   "id": "W018",
+   "pergunta": "a ia resume um manual de 100 páginas?",
+   "faq": [
+    "ia"
+   ]
+  },
+  {
+   "id": "W019",
+   "pergunta": "quero ver os números de vocês antes de marcar reunião",
+   "faq": [
+    "historia-numeros"
+   ]
+  },
+  {
+   "id": "W020",
+   "pergunta": "vocês atendem o setor público?",
+   "faq": [
+    "clientes-referencia"
+   ]
+  },
+  {
+   "id": "W021",
+   "pergunta": "tem ranking entre as lojas?",
+   "faq": [
+    "gamificacao"
+   ]
+  },
+  {
+   "id": "W022",
+   "pergunta": "dá pra criar comunidades por área na rede social?",
+   "faq": [
+    "rede-social"
+   ]
+  },
+  {
+   "id": "W023",
+   "pergunta": "preciso de um repositório de POPs com versão",
+   "faq": [
+    "documentos"
+   ]
+  },
+  {
+   "id": "W024",
+   "pergunta": "o que muda pro funcionário no dia a dia?",
+   "faq": [
+    "area-do-aluno"
+   ]
+  },
+  {
+   "id": "W025",
+   "pergunta": "tem como fazer avaliação de reação depois do treinamento?",
+   "faq": [
+    "avaliacoes"
+   ]
+  },
+  {
+   "id": "W026",
+   "pergunta": "quero conversar com alguém do comercial hoje ainda",
+   "faq": [
+    "falar-humano"
+   ]
+  },
+  {
+   "id": "W027",
+   "pergunta": "não entendi nada kkk",
+   "faq": [
+    "nao-entendi"
+   ]
+  },
+  {
+   "id": "W028",
+   "pergunta": "perfeito, obrigado pelas informações",
+   "faq": [
+    "agradecimento"
+   ]
+  },
+  {
+   "id": "W029",
+   "pergunta": "vocês fazem integração com o whatsapp pra mandar os cursos?",
+   "faq": [
+    "integracoes"
+   ]
+  },
+  {
+   "id": "W030",
+   "pergunta": "qual o horário de funcionamento do suporte?",
+   "faq": [
+    "desconhecido"
+   ]
+  }
+ ]
+}

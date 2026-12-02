@@ -1,0 +1,114 @@
+{
+ "descricao": "Leva CEGA de topo/meio de funil (2026-09-18): só para medir. Não ajuste olhando para ela.",
+ "casos": [
+  {
+   "id": "FC01",
+   "pergunta": "ninguém conclui os cursos obrigatórios aqui",
+   "faq": [
+    "engajamento-treinamentos"
+   ]
+  },
+  {
+   "id": "FC02",
+   "pergunta": "nossos treinamentos estão todos desorganizados",
+   "faq": [
+    "problemas-que-resolve"
+   ]
+  },
+  {
+   "id": "FC03",
+   "pergunta": "por que minha empresa deveria ter uma universidade corporativa?",
+   "faq": [
+    "por-que-investir",
+    "universidade-corporativa"
+   ]
+  },
+  {
+   "id": "FC04",
+   "pergunta": "quando alguém sai, o conhecimento vai junto",
+   "faq": [
+    "gestao-conhecimento"
+   ]
+  },
+  {
+   "id": "FC05",
+   "pergunta": "como provar que treinamento dá retorno?",
+   "faq": [
+    "resultados-roi"
+   ]
+  },
+  {
+   "id": "FC06",
+   "pergunta": "temos gente em home office e no escritório",
+   "faq": [
+    "remoto-hibrido"
+   ]
+  },
+  {
+   "id": "FC07",
+   "pergunta": "quais as vantagens da plataforma de vocês?",
+   "faq": [
+    "problemas-que-resolve",
+    "diferenciais"
+   ]
+  },
+  {
+   "id": "FC08",
+   "pergunta": "atendem empresas do setor financeiro?",
+   "faq": [
+    "clientes-referencia"
+   ]
+  },
+  {
+   "id": "FC09",
+   "pergunta": "criar curso aqui leva muito tempo",
+   "faq": [
+    "ia"
+   ]
+  },
+  {
+   "id": "FC10",
+   "pergunta": "o time de vendas demora a bater meta quando entra",
+   "faq": [
+    "copiloto-vendas"
+   ]
+  },
+  {
+   "id": "FC11",
+   "pergunta": "como deixar os treinamentos mais atrativos?",
+   "faq": [
+    "engajamento-treinamentos"
+   ]
+  },
+  {
+   "id": "FC12",
+   "pergunta": "vale a pena pagar por uma plataforma de treinamento?",
+   "faq": [
+    "por-que-investir",
+    "objecao-preco"
+   ]
+  },
+  {
+   "id": "FC13",
+   "pergunta": "quero mostrar pro meu chefe o valor disso",
+   "faq": [
+    "resultados-roi",
+    "problemas-que-resolve"
+   ]
+  },
+  {
+   "id": "FC14",
+   "pergunta": "gastamos com muitas ferramentas separadas",
+   "faq": [
+    "problemas-que-resolve"
+   ]
+  },
+  {
+   "id": "FC15",
+   "pergunta": "qual o melhor horário pra ir à academia?",
+   "faq": [
+    "desconhecido"
+   ]
+  }
+ ]
+}

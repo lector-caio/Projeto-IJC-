@@ -1,0 +1,2039 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="/favicon.ico" sizes="any" />
+<title>Treinamento Skill Suporte Lector — Conteúdo 2</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/lector-icons/css/lector-icons.css">
+<style>
+  :root{
+    --orange:#E87722; --orange-dark:#C4611A; --orange-subtle:#FDF0E6;
+    --teal:#1B8CA6; --teal-light:#E4F4F8;
+    --green:#3D8A52; --green-light:#EAF6EE; --success:#2E7D32;
+    --navy:#1C4B82; --navy-light:#E4EBF5;
+    --warn:#B45309; --warn-light:#FEF8EC;
+    --n0:#fff; --n50:#F9F9F9; --n100:#F5F5F5; --n200:#EBEBEB; --n300:#E0E0E0;
+    --n400:#CCCCCC; --n500:#999999; --n600:#666666; --n700:#444444; --n900:#1A1A1A;
+    --ink:#1A1A1A; --muted:#666; --sub:#999;
+    --sans:'Source Sans 3','Segoe UI',system-ui,sans-serif;
+    --r-sm:4px; --r-md:6px; --r-lg:8px;
+    --shadow-sm:0 1px 3px rgba(0,0,0,.08),0 1px 2px rgba(0,0,0,.04);
+    --shadow-md:0 4px 6px rgba(0,0,0,.07),0 2px 4px rgba(0,0,0,.05);
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;height:100%;}
+  body{font-family:var(--sans);color:var(--ink);background:var(--n0);font-size:14px;-webkit-font-smoothing:antialiased;}
+  .ui-icon{display:inline-flex;align-items:center;justify-content:center;line-height:1;flex:none;}
+  .ui-icon:before{width:auto;margin:0;}
+  .ui-teal{color:var(--teal);}
+  .ui-orange{color:var(--orange);}
+  .ui-warn{color:var(--warn);}
+  .ui-green{color:var(--green);}
+  .ui-navy{color:var(--navy);}
+  .page-loader{position:fixed;inset:0;z-index:240;background:#fff;display:flex;align-items:center;justify-content:center;transition:opacity .32s ease,visibility .32s ease;}
+  body.page-loaded .page-loader{opacity:0;visibility:hidden;pointer-events:none;}
+  .lector-spinner{--size:56px;--blade-width:calc(var(--size)*.06);position:relative;width:var(--size);height:var(--size);transform:rotateZ(45deg);perspective:1000px;}
+  .ls-blade{position:absolute;inset:0;border-radius:50%;animation:lsSpin 1s linear infinite;}
+  .ls-blade-a{color:var(--orange);transform:rotateX(70deg);}
+  .ls-blade-b{color:var(--navy);transform:rotateY(70deg);animation-delay:.4s;}
+  @keyframes lsSpin{
+    0%,100%{box-shadow:var(--blade-width) 0 0 0 currentcolor;}
+    12%{box-shadow:var(--blade-width) var(--blade-width) 0 0 currentcolor;}
+    25%{box-shadow:0 var(--blade-width) 0 0 currentcolor;}
+    37%{box-shadow:calc(var(--blade-width) * -1) var(--blade-width) 0 0 currentcolor;}
+    50%{box-shadow:calc(var(--blade-width) * -1) 0 0 0 currentcolor;}
+    62%{box-shadow:calc(var(--blade-width) * -1) calc(var(--blade-width) * -1) 0 0 currentcolor;}
+    75%{box-shadow:0 calc(var(--blade-width) * -1) 0 0 currentcolor;}
+    87%{box-shadow:var(--blade-width) calc(var(--blade-width) * -1) 0 0 currentcolor;}
+  }
+  .app{display:flex;height:100vh;overflow:hidden;}
+  body.sidebar-collapsed .side{display:none;}
+
+  /* ───── Left panel (trilha context) ───── */
+  .side{width:clamp(400px,22vw,640px);flex:none;background:var(--n50);border-right:1px solid var(--n300);display:flex;flex-direction:column;}
+  .side-head{padding:14px 16px 8px;background:#ff8033;display:flex;align-items:flex-start;gap:12px;border:0;color:#fff;}
+  .side-head > div{order:2;min-width:0;padding-top:1px;}
+  .side-head .lbl{display:none;}
+  .side-head h1{max-width:170px;font-size:18px;font-weight:700;color:#fff;margin:0;line-height:1.15;}
+  .closebtn{width:34px;height:34px;border-radius:50%;border:1.5px solid var(--n300);background:#fff;color:var(--muted);display:flex;align-items:center;justify-content:center;cursor:pointer;flex:none;transition:.12s;}
+  .closebtn:hover{border-color:var(--orange);color:var(--orange);}
+  .side-head .closebtn{order:1;width:42px;height:42px;margin-top:2px;border:0;border-radius:4px;background:transparent;color:#fff;}
+  .side-head .closebtn svg{width:28px;height:28px;}
+  .side-head .closebtn .ui-icon{font-size:24px;}
+  .side-head .closebtn:hover{background:rgba(255,255,255,.14);color:#fff;border-color:transparent;}
+
+  .progress-box{padding:10px 16px 16px;background:#ff8033;border-bottom:0;display:block;}
+  .progress-box .pm{display:block;margin-top:14px;}
+  .progress-box .pm:first-child{margin-top:0;}
+  .ring{ --p:26; width:56px;height:56px;flex:none;border-radius:50%;position:relative;
+    background:conic-gradient(var(--orange) calc(var(--p)*1%), var(--n200) 0);}
+  .ring.teal{background:conic-gradient(var(--teal) calc(var(--p)*1%), var(--n200) 0);}
+  .ring::after{content:'';position:absolute;inset:6px;background:var(--n50);border-radius:50%;}
+  .ring b{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;z-index:1;font-size:14px;font-weight:700;color:var(--ink);}
+  .progress-box .ring{display:none;}
+  .pm .pt{font-size:12px;font-weight:700;letter-spacing:0;text-transform:uppercase;color:#fff;line-height:1;display:flex;align-items:center;justify-content:space-between;margin-bottom:7px;}
+  .pm .pt b{font-size:12px;font-weight:700;color:#fff;}
+  .meter{height:5px;border-radius:99px;background:rgba(255,255,255,.34);overflow:hidden;}
+  .meter i{display:block;width:calc(var(--p)*1%);height:100%;border-radius:inherit;background:#fff;}
+  .side-mobile-back{display:none;}
+
+  .conteudos{flex:1;overflow-y:auto;padding:8px 6px;}
+  .conteudos-lista{border:1px solid var(--n300);border-radius:var(--r-md);background:#fff;overflow:hidden;}
+  .conteudo{display:flex;align-items:flex-start;gap:8px;padding:10px 8px;border-bottom:1px solid var(--n100);cursor:pointer;transition:background .1s;}
+  .conteudo:last-child{border-bottom:none;}
+  .conteudo:hover{background:var(--n50);}
+  .conteudo.checked:not(.active){background:rgba(61,138,82,.05);}
+  .conteudo.checked .ctico{color:var(--green);transition:color .15s;}
+  .ctico{transition:color .15s;}
+  @property --fpct{syntax:'<number>';initial-value:0;inherits:false;}
+  @keyframes fillDonut{from{--fpct:0}to{--fpct:100}}
+  @keyframes paAppear{from{opacity:0;transform:scale(.7)}to{opacity:1;transform:scale(1)}}
+  .pa-pie.filling{background:radial-gradient(circle at center,var(--n0) 0 54%,transparent 56%),conic-gradient(var(--orange) calc(var(--fpct)*1%),var(--n300) 0);animation:fillDonut .8s cubic-bezier(.25,.8,.25,1) forwards;}
+  .pa.pa-new{animation:paAppear .25s ease-out;}
+  .conteudo.active{background:var(--orange-subtle);border-left:3px solid var(--orange);padding-left:5px;}
+  .conteudo.locked{background:#f7f7f7;cursor:not-allowed;opacity:.74;}
+  .conteudo.locked:hover{background:#f7f7f7;}
+  .conteudo.locked .ctico{background:#eceff1!important;}
+  .conteudo.locked svg{stroke:#a8adb4!important;}
+  .conteudo.locked svg [fill]{fill:#a8adb4!important;}
+  .conteudo.locked .ui-icon{color:#a8adb4!important;}
+  .conteudo.locked .cc-name{color:#858b94;}
+  .conteudo.locked .cc-type{color:#a0a5ad;}
+  .ctico{width:18px;flex:none;display:flex;align-items:flex-start;padding-top:2px;color:var(--n400);}
+  .ctico .ui-icon{font-size:15px;}
+  .ctico .ui-icon{font-size:16px;}
+  .conteudo .cc-mid{flex:1;min-width:0;display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"try try" "name name" "type type" "meta pa";column-gap:10px;row-gap:1px;align-items:center;align-content:start;min-height:72px;}
+  .conteudo .cc-name{grid-area:name;font-size:13px;font-weight:600;color:var(--ink);line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:default;}
+  .conteudo.active .cc-name{font-weight:600;}
+  .conteudo .cc-type{grid-area:type;font-size:10px;font-weight:500;letter-spacing:.04em;text-transform:uppercase;color:var(--sub);margin-top:0;display:flex;align-items:center;gap:5px;min-width:0;}
+  .pa{grid-area:pa;display:flex;justify-content:flex-end;align-items:center;gap:7px;margin-top:0;padding-right:2px;align-self:center;white-space:nowrap;}
+  .pa-item{display:inline-flex;align-items:center;gap:4px;color:var(--orange-dark);}
+  .pa .lab{min-width:8px;text-align:center;font-size:12px;font-weight:700;color:var(--orange);line-height:1;}
+  .pa-pie{width:32px;height:32px;border-radius:50%;background:radial-gradient(circle at center, var(--n0) 0 56%, transparent 58%), conic-gradient(var(--orange) calc(var(--pct,100)*1%), var(--n300) 0);color:var(--orange-dark);display:inline-flex;align-items:center;justify-content:center;font-size:9.5px;font-weight:800;letter-spacing:0;line-height:1;box-shadow:inset 0 0 0 1px rgba(0,0,0,.06);}
+  .conteudo.active .pa-pie{background:radial-gradient(circle at center, var(--orange-subtle) 0 56%, transparent 58%), conic-gradient(var(--orange) calc(var(--pct,100)*1%), #f3c8a1 0);}
+  .conteudo.locked .pa-pie{background:radial-gradient(circle at center, #f7f7f7 0 56%, transparent 58%), conic-gradient(#a8adb4 calc(var(--pct,100)*1%), #d9dde2 0);color:#7a8089;}
+  .pa .lab-hint{position:relative;display:inline-flex;align-items:center;justify-content:center;cursor:help;outline:none;}
+  .pa .lab-hint::before,.pa .lab-hint::after{position:absolute;left:50%;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .12s ease,transform .12s ease,visibility .12s ease;z-index:30;}
+  .pa .lab-hint::before{content:"";bottom:calc(100% + 2px);transform:translateX(-50%) translateY(3px);border:5px solid transparent;border-top-color:#1f2937;}
+  .pa .lab-hint::after{content:attr(data-hint);bottom:calc(100% + 12px);transform:translateX(-50%) translateY(3px);background:#1f2937;color:#fff;border-radius:4px;padding:5px 7px;font-size:11px;font-weight:700;line-height:1;white-space:nowrap;box-shadow:0 4px 12px rgba(0,0,0,.16);}
+  .pa .lab-hint:hover::before,.pa .lab-hint:hover::after,.pa .lab-hint:focus-visible::before,.pa .lab-hint:focus-visible::after{opacity:1;visibility:visible;transform:translateX(-50%) translateY(0);}
+  .cc-status{grid-area:meta;font-size:11px;font-weight:700;margin-top:0;line-height:1.2;}
+  .cc-status.approved{color:var(--green);}
+  .cc-status.failed{color:#c2410c;}
+  .cc-status.progress{color:var(--teal);}
+  .cc-status.muted{color:var(--sub);}
+  .cc-status.blocked{color:#7a8089;}
+  .cc-try{grid-area:try;font-size:10px;font-weight:400;color:var(--sub);white-space:nowrap;align-self:center;}
+  /* Destaque sutil de tentativas — só para conteúdos de Avaliação e Treinamento, onde o número de tentativas é acionável */
+  .cc-try.cc-try-hl{color:var(--orange-dark);font-weight:700;}
+  .cc-meta-row{grid-area:meta;display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:0;}
+  .cc-meta-row .cc-status,.cc-meta-row .cc-try{margin-top:0;}
+
+  /* ───── Main column ───── */
+  .main{flex:1;display:flex;flex-direction:column;min-width:0;}
+  .topbar{height:56px;flex:none;display:flex;align-items:center;gap:14px;padding:0 24px;border-bottom:1px solid var(--n300);background:#fff;}
+  .topbar-training-title{font-size:14px;font-weight:600;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;flex:1;}
+  .btn-accent{width:38px;height:38px;border-radius:50%;border:none;background:var(--orange);color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;flex:none;transition:.12s;box-shadow:0 2px 6px rgba(232,119,34,.32);padding:0;}
+  .btn-accent:hover{background:var(--orange-dark);}
+  .btn-accent.center.middle{align-items:center;justify-content:center;}
+  .btn-accent[class*=" icon-"]:before{width:auto;margin:0;font-size:18px;line-height:1;}
+  .crumbs{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--muted);flex-wrap:wrap;min-width:0;}
+  .crumbs .sep{color:var(--n400);font-size:16px;line-height:1;}
+  .crumbs a{color:var(--muted);text-decoration:none;cursor:pointer;}
+  .crumbs a:hover{color:var(--orange);}
+  .crumbs .cur{color:var(--orange);font-weight:600;}
+  .mobile-crumbs{display:none;}
+  .topbar-actions{margin-left:auto;display:flex;align-items:center;gap:16px;}
+  .iconbtn{color:var(--sub);cursor:pointer;display:flex;}
+  .iconbtn:hover{color:var(--muted);}
+  .avatar{width:32px;height:32px;border-radius:50%;background:var(--orange);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:600;font-size:13px;cursor:pointer;}
+
+  .scroll{flex:1;overflow-y:auto;}
+  .pagehead{padding:14px 24px 0;}
+  .trail-summary{min-height:146px;background:#fff;border:1px solid #dcdcdc;border-radius:6px;box-shadow:0 1px 3px rgba(0,0,0,.14);display:flex;align-items:center;gap:24px;padding:20px 24px;}
+  .trail-cover{width:196px;height:112px;margin:0;border:1px solid #ececec;border-radius:7px;overflow:hidden;background:#f6f7f8;flex:none;}
+  .trail-cover img{display:block;width:100%;height:100%;object-fit:cover;}
+  .trail-copy{min-width:0;flex:1;}
+  .trail-copy h2{font-size:22px;font-weight:700;margin:0;color:#111;line-height:1.2;}
+  body.inline-pdf-open .trail-summary,body.inline-video-open .trail-summary{display:none;}
+  body.inline-pdf-open .inline-media-reader,body.inline-video-open .inline-media-reader{display:flex;flex:1;min-width:0;}
+  .inline-pdf-head{display:none;height:44px;flex:none;background:#fff;border-bottom:1px solid var(--n300);align-items:center;padding:0 16px;}
+  .inline-pdf-title{font-size:13px;font-weight:700;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+  .inline-media-caption{display:none;margin:14px 2px 2px;font-size:19px;font-weight:700;color:var(--ink);line-height:1.3;}
+  body.inline-pdf-open .inline-media-caption,body.inline-video-open .inline-media-caption,body.inline-avaliacao-open .inline-media-caption{display:block;}
+  .inline-reader-back{display:none;align-items:center;justify-content:center;width:32px;height:32px;margin:0 8px 0 -6px;border:0;border-radius:50%;background:transparent;color:var(--orange);font-size:16px;cursor:pointer;}
+  .inline-reader-back:hover{background:var(--orange-subtle);}
+  /* resource-viewer lateral nav (Lector Live style) */
+  .resource-viewer-wrap{display:none;align-items:stretch;}
+  body.inline-pdf-open .resource-viewer-wrap,body.inline-video-open .resource-viewer-wrap{display:flex;}
+  .inline-media-reader{display:none;height:clamp(520px,calc(100vh - 150px),820px);min-height:0;background:#252525;border:1px solid #dcdcdc;border-radius:6px;box-shadow:0 1px 3px rgba(0,0,0,.14);overflow:hidden;flex-direction:column;}
+  .left-arrow-resource-area,.right-arrow-resource-area{flex:none;width:80px;display:flex;align-items:center;justify-content:center;position:relative;overflow:visible;z-index:20;}
+  .resource-arrow-btn{cursor:pointer;position:absolute;overflow:hidden;width:375px;height:110px;max-width:60px;max-height:60px;display:flex;align-items:center;justify-content:center;border-radius:20px;border:2px solid #fff;background:#eb6200;color:#fff;transition:opacity .16s ease-out, max-width .12s ease-in-out, max-height .12s ease-in-out, border-radius .12s, box-shadow .12s;opacity:0;}
+  .left-arrow-resource-area .resource-arrow-btn{left:10px;}
+  .right-arrow-resource-area .resource-arrow-btn{right:10px;}
+  .resource-arrow-btn[disabled]{background:#d2d2d2;color:#888;pointer-events:none;}
+  .resource-viewer-wrap:hover .resource-arrow-btn{opacity:1;box-shadow:0 4px 14px rgba(0,0,0,.36);}
+  .resource-arrow-btn:not([disabled]):hover{max-width:375px;max-height:110px;}
+  .resource-arrow-btn > .btn-icon{font-size:30px;}
+  .resource-arrow-btn:not([disabled]):hover > .btn-icon{display:none;}
+  .resource-preview-panel{display:none;width:375px;min-width:375px;height:110px;padding:20px;color:#fff;flex:0 0 auto;flex-direction:row-reverse;justify-content:space-between;align-items:center;}
+  .resource-arrow-btn:not([disabled]):hover .resource-preview-panel{display:flex;}
+  .left-arrow-resource-area .resource-preview-panel{flex-direction:row;}
+  .left-arrow-resource-area .resource-preview-text-info{align-items:flex-end;}
+  .resource-preview-icon{font-size:45px;flex:none;}
+  .resource-preview-text-info{display:flex;flex-direction:column;}
+  .resource-preview-label{font-size:14px;opacity:.5;text-align:start;}
+  .resource-preview-name{font-weight:600;font-size:16px;line-height:26px;text-align:start;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;text-overflow:ellipsis;word-break:break-all;}
+  /* Nav anterior/próximo acima do conteúdo (mobile) */
+  .inline-content-nav{display:none;justify-content:space-between;align-items:center;margin-bottom:10px;}
+  .inline-content-nav-btn{display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:50%;border:0;background:var(--orange);color:#fff;cursor:pointer;transition:.12s;}
+  .inline-content-nav-btn:hover{background:var(--orange-dark);}
+  .inline-content-nav-btn:disabled{opacity:.35;cursor:default;pointer-events:none;}
+  .inline-content-nav-btn .ui-icon{font-size:15px;}
+  .inline-pdf-frame{width:100%;flex:1;min-height:0;border:0;background:#252525;}
+  .inline-video-frame{display:none;width:100%;flex:1;min-height:0;background:#111;object-fit:contain;}
+  body.inline-video-open .inline-pdf-frame{display:none;}
+  body.inline-video-open .inline-video-frame{display:block;}
+  .inline-avaliacao-frame{display:none;width:100%;flex:1;min-height:0;border:0;background:#fff;}
+  body.inline-avaliacao-open .inline-pdf-frame{display:none;}
+  body.inline-avaliacao-open .inline-avaliacao-frame{display:block;}
+  body.inline-avaliacao-open .resource-viewer-wrap{display:flex;}
+  body.inline-avaliacao-open .trail-summary{display:none;}
+  body.inline-avaliacao-open .inline-media-reader{display:flex;flex:1;min-height:0;}
+  .tabs-wrap{position:relative;}
+  .tabs{display:flex;border-bottom:1px solid var(--n300);padding:0 32px;margin-top:0;position:sticky;top:0;background:#fff;z-index:10;}
+  .tab{padding:11px 0;margin-right:28px;font-size:14px;font-weight:500;color:var(--muted);border-bottom:2px solid transparent;margin-bottom:-1px;cursor:pointer;letter-spacing:.04em;text-transform:uppercase;transition:color .12s;white-space:nowrap;}
+  .tab:hover{color:var(--ink);}
+  .tab.active{color:var(--orange);font-weight:600;border-bottom-color:var(--orange);}
+  .tabs-nav-btn{display:none;position:absolute;top:0;bottom:1px;width:38px;align-items:center;z-index:11;border:0;padding:0;margin:0;cursor:pointer;background:transparent;opacity:1;transition:opacity .15s;}
+  .tabs-nav-btn.prev{left:0;justify-content:flex-start;background:linear-gradient(to left, rgba(255,255,255,0), #fff 60%);}
+  .tabs-nav-btn.next{right:0;justify-content:flex-end;background:linear-gradient(to right, rgba(255,255,255,0), #fff 60%);}
+  .tabs-nav-btn .chip{display:flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:50%;background:#fff;border:1px solid var(--n300);box-shadow:var(--shadow-sm);color:var(--sub);transition:background .15s,border-color .15s,color .15s,transform .1s;}
+  .tabs-nav-btn.prev .chip{margin-left:3px;}
+  .tabs-nav-btn.next .chip{margin-right:3px;}
+  .tabs-nav-btn .chip .ui-icon{font-size:10px;}
+  .tabs-nav-btn:hover .chip{background:var(--orange-subtle);border-color:var(--orange);color:var(--orange-dark);}
+  .tabs-nav-btn:active .chip{transform:scale(.88);}
+  .tabs-wrap.tabs-at-start .tabs-nav-btn.prev{opacity:0;pointer-events:none;}
+  .tabs-wrap.tabs-at-end .tabs-nav-btn.next{opacity:0;pointer-events:none;}
+
+  .panel{padding:24px 32px 56px;display:none;}
+  .panel.show{display:block;animation:fade .2s ease;}
+  @keyframes fade{from{opacity:0;transform:translateY(4px);}to{opacity:1;transform:none;}}
+
+  /* KPI */
+  .kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:18px;}
+  .kpi{background:#fff;border:1px solid var(--n300);border-top:3px solid var(--orange);border-radius:var(--r-md);padding:16px 18px;box-shadow:var(--shadow-sm);}
+  .kpi.teal{border-top-color:var(--teal);}
+  .kpi.navy{border-top-color:var(--navy);}
+  .kpi .klbl{font-size:11px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--sub);}
+  .kpi .kval{font-size:28px;font-weight:700;color:var(--ink);margin-top:8px;line-height:1;}
+  .kpi.teal .kval{color:var(--teal);font-size:20px;}
+  .kpi.navy .kval{color:var(--navy);}
+  .kpi .ksub{font-size:12px;color:var(--muted);margin-top:6px;}
+
+  .card{background:#fff;border:1px solid var(--n300);border-radius:var(--r-md);box-shadow:var(--shadow-sm);}
+  .card-head{display:flex;align-items:center;justify-content:space-between;padding:16px 18px 12px;border-bottom:1px solid var(--n200);gap:12px;flex-wrap:wrap;}
+  .card-head h3{font-size:16px;font-weight:600;margin:0;color:var(--ink);}
+  .card-body{padding:18px;}
+
+  /* Desempenho dos conteúdos */
+  .perf-body{display:flex;flex-direction:column;gap:22px;}
+  .perf-row.perf-row-head{padding:0 0 8px;margin-bottom:2px;border-top:none;border-bottom:1px solid var(--n300);}
+  .perf-row-head > div{font-size:10px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--sub);}
+  .perf-row-head .perf-row-type,.perf-row-head .perf-row-peso,.perf-row-head .perf-row-carga{white-space:nowrap;}
+  .perf-row-head .perf-row-metric{font-size:10px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--sub);}
+  .perf-rows{display:flex;flex-direction:column;}
+  .perf-row{display:flex;align-items:center;gap:16px;padding:10px 0;border-top:1px solid var(--n100);min-height:38px;}
+  .perf-row:first-child{border-top:none;}
+  .perf-row-name{flex:1 1 260px;max-width:560px;min-width:120px;font-size:13px;font-weight:600;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+  .perf-row-type{flex:0 0 100px;font-size:11px;font-weight:500;letter-spacing:.03em;text-transform:uppercase;color:var(--sub);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+  .perf-row-peso{flex:0 0 50px;font-size:12px;font-weight:600;color:var(--ink);text-align:center;}
+  .perf-row-carga{flex:0 0 72px;font-size:12px;font-weight:600;color:var(--ink);text-align:center;white-space:nowrap;}
+  .perf-row-metric{flex:1 1 240px;display:flex;flex-direction:column;gap:5px;}
+  .perf-metric-line{display:flex;align-items:center;gap:6px;}
+  .perf-metric-lbl{flex:none;width:84px;font-size:10px;font-weight:600;color:var(--sub);text-align:left;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+  .perf-row-bar{flex:1;height:5px;border-radius:99px;background:var(--n200);overflow:hidden;}
+  .perf-row-bar i{display:block;height:100%;border-radius:99px;background:var(--orange);transition:width .5s cubic-bezier(.16,.85,.24,1);}
+  .perf-metric-line.line-a .perf-row-bar i.approved{background:var(--green);}
+  .perf-metric-line.line-a .perf-row-bar i.failed{background:#c2410c;}
+  .perf-metric-line.line-a .perf-row-bar i.progress{background:var(--teal);}
+  .perf-metric-line.line-a .perf-row-bar i.muted,.perf-metric-line.line-a .perf-row-bar i.blocked{background:var(--n400);}
+  .perf-row-pct{font-size:11px;font-weight:700;color:var(--muted);width:32px;text-align:right;flex:none;}
+  .perf-row-status{flex:0 0 96px;font-size:11px;font-weight:700;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+  .perf-row-status.approved{color:var(--green);}
+  .perf-row-status.failed{color:#c2410c;}
+  .perf-row-status.progress{color:var(--teal);}
+  .perf-row-status.muted{color:var(--sub);}
+  .perf-row-status.blocked{color:#7a8089;}
+  .perf-row-actions{flex:0 0 40px;display:flex;justify-content:center;}
+  .perf-action-view{width:30px;height:30px;border-radius:50%;border:1px solid var(--n300);background:#fff;color:var(--muted);display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0;transition:.12s;}
+  .perf-action-view:hover{border-color:var(--orange);color:var(--orange);background:var(--orange-subtle);}
+  .perf-action-view .ui-icon{font-size:14px;}
+  @media (max-width:1360px){
+    .perf-row-head{padding-bottom:10px;}
+    .perf-row-head .perf-row-type,.perf-row-head .perf-row-peso,.perf-row-head .perf-row-carga,.perf-row-head .perf-row-metric,.perf-row-head .perf-row-status,.perf-row-head .perf-row-actions{display:none;}
+    .perf-row{display:grid;grid-template-columns:minmax(0,1fr) 88px;grid-template-areas:"name status" "metric metric";row-gap:4px;column-gap:9px;}
+    .perf-row-name{grid-area:name;flex:none;}
+    .perf-row-type,.perf-row-peso,.perf-row-carga,.perf-row-actions{display:none;}
+    .perf-row-metric{grid-area:metric;flex:none;}
+    .perf-row-status{grid-area:status;flex:none;font-size:10px;}
+  }
+
+  /* Descrição / Resumo / Fóruns */
+  .desc{max-width:680px;}
+  .desc p{font-size:14px;line-height:1.6;color:var(--n700);margin:0 0 14px;}
+
+  /* Material Complementar */
+  .material-wrap{display:flex;flex-direction:column;gap:16px;}
+  .material-folders{border:1px solid var(--n300);border-radius:var(--r-md);background:#fff;overflow:hidden;}
+  .material-folders-head{padding:12px 14px;font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--sub);display:flex;align-items:center;gap:8px;border-bottom:1px solid var(--n200);}
+  .material-folder{display:flex;align-items:center;gap:10px;padding:12px 14px;font-size:13px;font-weight:600;color:var(--n700);cursor:pointer;border-bottom:1px solid var(--n100);transition:background .1s;}
+  .material-folder:last-child{border-bottom:none;}
+  .material-folder:hover{background:var(--n50);}
+  .material-folder .ui-icon{color:var(--sub);font-size:15px;}
+  .material-folder .chev{margin-left:auto;font-size:12px;color:var(--n400);}
+  .material-folder.active{background:var(--orange-subtle);color:var(--orange-dark);border-left:3px solid var(--orange);padding-left:11px;}
+  .material-folder.active .ui-icon{color:var(--orange);}
+  .material-main-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:13px;color:var(--muted);margin-bottom:14px;}
+  .material-main-head b{color:var(--orange-dark);}
+  .material-count{font-size:11px;font-weight:700;color:var(--sub);}
+  .material-files{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px;}
+  .material-file{border:1px solid var(--n300);border-radius:var(--r-md);padding:16px;background:#fff;box-shadow:var(--shadow-sm);}
+  .mf-top{display:flex;align-items:center;justify-content:space-between;gap:8px;}
+  .mf-type{font-size:11px;font-weight:700;letter-spacing:.04em;color:var(--orange);}
+  .mf-size{font-size:11px;color:var(--sub);}
+  .mf-name{font-size:13px;font-weight:700;color:var(--ink);margin-top:10px;line-height:1.35;}
+  .mf-download{margin-top:14px;width:100%;display:inline-flex;align-items:center;justify-content:center;gap:7px;font-family:var(--sans);font-size:12px;font-weight:700;color:var(--orange-dark);background:var(--orange-subtle);border:1px solid #f0c79a;border-radius:var(--r-sm);padding:9px 12px;cursor:pointer;transition:background .12s;}
+  .mf-download:hover{background:#f7dfc4;}
+
+  /* Sobre o Autor */
+  .author-row{display:flex;align-items:center;gap:18px;}
+  .author-avatar{width:72px;height:72px;flex:none;border-radius:50%;background:var(--n200);color:var(--n500);display:flex;align-items:center;justify-content:center;}
+  .author-avatar .ui-icon{font-size:34px;}
+  .author-info h3{margin:0;font-size:18px;font-weight:700;color:var(--ink);}
+
+  /* Tutores */
+  .tutores-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:16px;}
+  .tutor-card{background:#fff;border:1px solid var(--n300);border-radius:var(--r-md);box-shadow:var(--shadow-sm);padding:20px 18px;text-align:center;}
+  .tutor-avatar{width:64px;height:64px;margin:0 auto 12px;border-radius:50%;background:var(--n200);color:var(--n500);display:flex;align-items:center;justify-content:center;position:relative;}
+  .tutor-avatar .ui-icon{font-size:28px;}
+  .tutor-avatar::after{content:'';position:absolute;right:2px;bottom:2px;width:12px;height:12px;border-radius:50%;border:2px solid #fff;background:var(--n400);}
+  .tutor-avatar.online::after{background:var(--green);}
+  .tutor-name{font-size:14px;font-weight:700;color:var(--ink);}
+  .tutor-role{font-size:12px;color:var(--muted);margin-top:2px;}
+  .tutor-btn{margin-top:14px;width:100%;display:inline-flex;align-items:center;justify-content:center;gap:7px;font-family:var(--sans);font-size:12px;font-weight:700;color:var(--orange-dark);background:var(--orange-subtle);border:1px solid #f0c79a;border-radius:var(--r-sm);padding:9px 12px;cursor:pointer;transition:background .12s;}
+  .tutor-btn:hover{background:#f7dfc4;}
+
+  /* Sugestões */
+  .sugestoes-title{margin:0 0 16px;font-size:18px;font-weight:700;color:var(--navy);}
+  .sugestoes-group{margin-bottom:20px;}
+  .sugestoes-label{font-size:12px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--navy);}
+
+  /* Fóruns */
+  .forum-compose{background:#fff;border:1px solid var(--n300);border-radius:12px;box-shadow:var(--shadow-sm);padding:16px 18px;}
+  .forum-compose-top{display:flex;align-items:center;gap:12px;}
+  .forum-avatar{width:40px;height:40px;flex:none;border-radius:50%;background:var(--orange);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:13px;}
+  .forum-input{flex:1;min-width:0;border:1px solid var(--n300);border-radius:999px;padding:10px 16px;font-family:var(--sans);font-size:13px;color:var(--ink);background:var(--n50);}
+  .forum-input::placeholder{color:var(--sub);}
+  .forum-input:focus{outline:none;border-color:var(--orange);background:#fff;}
+  .forum-compose-bottom{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:14px;padding-top:14px;border-top:1px solid var(--n200);}
+  .forum-actions{display:flex;align-items:center;gap:18px;flex-wrap:wrap;}
+  .forum-action{display:inline-flex;align-items:center;gap:6px;background:none;border:0;font-family:var(--sans);font-size:12px;font-weight:600;color:var(--muted);cursor:pointer;padding:0;}
+  .forum-action:hover{color:var(--ink);}
+  .forum-action .ui-icon{font-size:15px;color:var(--sub);}
+  .forum-publish{border:0;border-radius:999px;padding:10px 26px;font-family:var(--sans);font-size:13px;font-weight:700;color:#fff;background:var(--orange);cursor:pointer;transition:.15s;}
+  .forum-publish:hover:not(:disabled){background:var(--orange-dark);}
+  .forum-publish:disabled{opacity:.45;cursor:default;}
+  .forum-image-preview{display:none;position:relative;margin-top:12px;border-radius:10px;overflow:hidden;border:1px solid var(--n300);max-width:220px;}
+  .forum-image-preview.show{display:block;}
+  .forum-image-preview img{display:block;width:100%;max-height:160px;object-fit:cover;}
+  .forum-image-remove{position:absolute;top:6px;right:6px;width:24px;height:24px;border:0;border-radius:50%;background:rgba(26,26,26,.55);color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0;}
+  .forum-image-remove:hover{background:rgba(26,26,26,.75);}
+  .forum-image-remove .ui-icon{font-size:13px;}
+
+  /* Fórum: feed de publicações */
+  .forum-feed{display:flex;flex-direction:column;gap:14px;margin-top:16px;}
+  .forum-post{background:#fff;border:1px solid var(--n300);border-radius:12px;box-shadow:var(--shadow-sm);padding:16px 18px;}
+  .forum-post-head{display:flex;align-items:center;gap:10px;margin-bottom:10px;}
+  .forum-post-avatar{width:38px;height:38px;flex:none;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:12px;}
+  .forum-post-name{font-size:13px;font-weight:700;color:var(--ink);}
+  .forum-post-date{font-size:11px;color:var(--sub);margin-top:1px;}
+  .forum-post-text{font-size:13px;line-height:1.55;color:var(--n700);white-space:pre-wrap;}
+  .forum-post-image{margin-top:12px;border-radius:8px;overflow:hidden;border:1px solid var(--n200);}
+  .forum-post-image img{display:block;width:100%;max-height:220px;object-fit:cover;}
+  .forum-feed-empty{font-size:13px;color:var(--sub);text-align:center;padding:20px 0;}
+  .forum-pubs-head{display:flex;align-items:center;gap:10px;margin:22px 0 14px;font-size:15px;font-weight:700;color:var(--ink);}
+  .forum-pubs-bar{width:4px;height:18px;border-radius:2px;background:var(--orange);flex:none;}
+  .forum-filters{display:flex;gap:10px;flex-wrap:wrap;}
+  .forum-search{flex:1;min-width:160px;display:flex;align-items:center;gap:8px;border:1px solid var(--n300);border-radius:999px;padding:9px 16px;background:#fff;}
+  .forum-search .ui-icon{font-size:14px;color:var(--sub);}
+  .forum-search input{flex:1;min-width:0;border:0;outline:0;font-family:var(--sans);font-size:13px;color:var(--ink);background:transparent;}
+  .forum-search input::placeholder{color:var(--sub);}
+  .forum-datefilter-wrap{position:relative;}
+  .forum-datefilter{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--n300);border-radius:999px;padding:9px 16px;background:#fff;font-size:13px;font-weight:600;color:var(--n700);cursor:pointer;white-space:nowrap;}
+  .forum-datefilter .chev{font-size:11px;color:var(--n400);margin-left:2px;}
+  .forum-datefilter.open{border-color:var(--orange);color:var(--orange-dark);}
+  .forum-datefilter.open .ui-icon{color:var(--orange-dark);}
+  .forum-datefilter.filled{border-color:var(--orange);color:var(--orange-dark);}
+  .forum-datefilter.filled .ui-icon{color:var(--orange-dark);}
+
+  /* Filtro por data — popover + calendário */
+  .forum-date-popover{display:none;position:absolute;top:calc(100% + 8px);right:0;width:264px;max-width:calc(100vw - 40px);background:#fff;border:1px solid var(--n300);border-radius:12px;box-shadow:var(--shadow-md);padding:16px;z-index:40;}
+  .forum-date-popover.open{display:block;}
+  .fdp-title{font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--navy);margin-bottom:14px;}
+  .fdp-field{margin-bottom:14px;position:relative;}
+  .fdp-field label{display:block;font-size:12px;font-weight:700;color:var(--ink);margin-bottom:6px;}
+  .fdp-input{border:1px solid var(--n300);border-radius:8px;padding:10px 12px;font-size:13px;color:var(--sub);cursor:pointer;background:#fff;transition:.12s;}
+  .fdp-input.filled{color:var(--ink);}
+  .fdp-input.open{border-color:var(--orange);}
+  .fdp-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:2px;}
+  .fdp-cancel{border:1px solid var(--n300);border-radius:8px;background:#fff;color:var(--n700);font-family:var(--sans);font-size:13px;font-weight:700;padding:9px 16px;cursor:pointer;}
+  .fdp-cancel:hover{border-color:var(--n400);}
+  .fdp-confirm{border:0;border-radius:8px;background:var(--orange);color:#fff;font-family:var(--sans);font-size:13px;font-weight:700;padding:9px 18px;cursor:pointer;}
+  .fdp-confirm:hover{background:var(--orange-dark);}
+  .fdp-calendar{display:none;position:absolute;top:calc(100% + 6px);left:0;width:100%;background:#fff;border:1px solid var(--n300);border-radius:10px;box-shadow:var(--shadow-md);padding:12px;z-index:50;}
+  .fdp-calendar.open{display:block;}
+  .fdp-cal-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;font-size:12px;font-weight:700;color:var(--ink);}
+  .fdp-cal-nav{width:22px;height:22px;border:0;background:none;color:var(--sub);cursor:pointer;display:flex;align-items:center;justify-content:center;border-radius:50%;padding:0;}
+  .fdp-cal-nav:hover{background:var(--n100);color:var(--ink);}
+  .fdp-cal-nav .ui-icon{font-size:11px;}
+  .fdp-cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:2px;}
+  .fdp-cal-dow{font-size:10px;font-weight:700;color:var(--sub);text-align:center;padding:4px 0;}
+  .fdp-cal-day{font-size:12px;text-align:center;padding:6px 0;border-radius:50%;cursor:pointer;color:var(--n700);}
+  .fdp-cal-day:hover{background:var(--n100);}
+  .fdp-cal-day.today{background:var(--orange-subtle);color:var(--orange-dark);font-weight:700;}
+  .fdp-cal-day.selected{background:var(--orange);color:#fff;font-weight:700;}
+  .fdp-cal-day.empty{cursor:default;}
+  .fdp-cal-day.empty:hover{background:none;}
+  .forum-carousel-wrap{margin-bottom:10px;}
+  .forum-carousel{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;scrollbar-width:thin;}
+  .forum-carousel::-webkit-scrollbar{height:6px;}
+  .forum-carousel::-webkit-scrollbar-thumb{background:var(--n300);border-radius:99px;}
+  .forum-chip{flex:none;display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border:1px solid var(--n300);border-radius:999px;background:#fff;font-size:13px;font-weight:600;color:var(--n700);cursor:pointer;white-space:nowrap;transition:.12s;}
+  .forum-chip:hover{border-color:var(--n400);}
+  .forum-chip .ui-icon{font-size:14px;color:var(--sub);}
+  .forum-chip.active{background:var(--orange-subtle);border-color:#f0c79a;color:var(--orange-dark);}
+  .forum-chip.active .ui-icon{color:var(--orange);}
+  .forum-active-label{font-size:12px;color:var(--muted);margin-bottom:12px;}
+  .forum-active-label b{color:var(--ink);font-weight:700;}
+
+  /* Leitor de PDF */
+  body.reader-open{overflow:hidden!important;background:#252525;}
+  body.reader-open .app{display:none!important;}
+  .reader-screen{display:none;position:fixed;inset:0;z-index:200;height:100%;background:#252525;flex-direction:column;}
+  body.reader-open .reader-screen{display:flex;}
+  .reader-top{height:50px;flex:none;background:#fff;display:flex;align-items:center;padding:0 14px;}
+  .reader-back{height:34px;border:0;border-radius:18px;background:#ff8033;color:#fff;font-family:var(--sans);font-size:13px;font-weight:700;padding:0 17px 0 13px;display:inline-flex;align-items:center;gap:8px;cursor:pointer;box-shadow:0 2px 5px rgba(232,119,34,.24);white-space:nowrap;flex-shrink:0;}
+  .reader-back:hover{background:var(--orange-dark);}
+  .reader-back svg{width:17px;height:17px;flex:none;}
+  .reader-back .ui-icon{font-size:17px;}
+  /* Seta de avançar no topo do leitor — equivalente mobile da seta de hover
+     do certificado (que só existe em telas grandes); só aparece quando há um
+     próximo conteúdo na trilha, ver .has-next em updateReaderAdvance(). */
+  .reader-top-advance{display:none;width:36px;height:36px;margin-left:auto;flex:none;border:none;border-radius:50%;background:var(--orange);color:#fff;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 2px 6px rgba(232,119,34,.32);padding:0;}
+  .reader-top-advance:hover{background:var(--orange-dark);}
+  .reader-top-advance .ui-icon{font-size:17px;}
+  /* Seta de "Próximo conteúdo" na tela do certificado — mesmo componente
+     usado no resto do produto (Lector Live style), só que fixa sobre o
+     leitor em vez de dentro do resource-viewer-wrap. */
+  .reader-advance-area{display:none;position:fixed;top:0;right:0;bottom:0;z-index:250;}
+  body.certificate-reader .reader-advance-area.show{display:flex;}
+  /* Aqui a seta fica sempre visível (e não só no hover, como no leitor inline) */
+  .reader-advance-area .resource-arrow-btn{opacity:1;box-shadow:0 4px 14px rgba(0,0,0,.36);}
+  .reader-frame{flex:1;width:100%;border:0;background:#252525;}
+  .reader-video-wrap{display:none;flex:1;min-height:0;background:#202020;padding:28px;align-items:center;justify-content:center;}
+  .reader-video{width:min(100%,1180px);max-height:calc(100vh - 106px);background:#000;box-shadow:0 18px 42px rgba(0,0,0,.34);}
+  body.video-reader .reader-frame{display:none;}
+  body.video-reader .reader-video-wrap{display:flex;}
+  body.pdf-reader .reader-video-wrap{display:none;}
+  body.pdf-reader .reader-frame{display:block;}
+
+  /* Chat com tutor */
+  .tutor-chat-screen{display:none;position:fixed;inset:0;z-index:100;background:#F2F2F7;flex-direction:column;}
+  body.tutor-chat-open .tutor-chat-screen{display:flex;}
+  body.tutor-chat-open .app{display:none;}
+  .tutor-chat-top{flex:none;height:56px;background:#fff;border-bottom:1px solid var(--n300);display:flex;align-items:center;gap:10px;padding:0 8px 0 4px;}
+  .tutor-chat-back{width:38px;height:38px;border:0;border-radius:50%;background:transparent;color:var(--orange);display:flex;align-items:center;justify-content:center;cursor:pointer;flex:none;transition:.12s;}
+  .tutor-chat-back:hover{background:var(--n100);}
+  .tutor-chat-back .ui-icon{font-size:18px;}
+  .tutor-chat-avatar{width:36px;height:36px;border-radius:50%;flex:none;position:relative;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:12px;color:#fff;background:var(--orange);}
+  .tutor-chat-avatar::after{content:'';position:absolute;right:-1px;bottom:-1px;width:10px;height:10px;border-radius:50%;border:2px solid #fff;background:var(--n400);}
+  .tutor-chat-avatar.online::after{background:var(--green);}
+  .tutor-chat-who{flex:1;min-width:0;}
+  .tutor-chat-actions{display:flex;align-items:center;gap:2px;flex:none;}
+  .tutor-chat-iconbtn{width:34px;height:34px;border:0;border-radius:50%;background:transparent;color:var(--sub);display:flex;align-items:center;justify-content:center;cursor:pointer;flex:none;transition:.12s;}
+  .tutor-chat-iconbtn:hover{background:var(--n100);color:var(--muted);}
+  .tutor-chat-iconbtn .ui-icon{font-size:17px;}
+  .tutor-chat-name{font-size:14px;font-weight:700;color:var(--ink);line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+  .tutor-chat-status{font-size:11px;color:var(--sub);line-height:1.2;}
+  .tutor-chat-status.online{color:var(--green);}
+  .tutor-chat-messages{flex:1;overflow-y:auto;padding:14px 14px 6px;}
+  .tutor-chat-day{display:flex;justify-content:center;margin:2px 0 14px;}
+  .tutor-chat-day span{font-size:11px;color:var(--sub);background:#E4E4E9;padding:3px 10px;border-radius:99px;}
+  .tutor-chat-row{display:flex;margin-top:8px;}
+  .tutor-chat-row.own{justify-content:flex-end;}
+  .tutor-chat-bubble{max-width:78%;padding:9px 13px;border-radius:16px;}
+  .tutor-chat-row:not(.own) .tutor-chat-bubble{background:#fff;border-bottom-left-radius:5px;box-shadow:var(--shadow-sm);}
+  .tutor-chat-row.own .tutor-chat-bubble{background:var(--orange);border-bottom-right-radius:5px;}
+  .tutor-chat-text{font-size:14px;line-height:1.4;color:var(--ink);}
+  .tutor-chat-row.own .tutor-chat-text{color:#fff;}
+  .tutor-chat-time{font-size:10px;margin-top:3px;text-align:right;color:var(--sub);}
+  .tutor-chat-row.own .tutor-chat-time{color:rgba(255,255,255,.75);}
+  .tutor-chat-inputbar{flex:none;background:#fff;border-top:1px solid var(--n300);padding:10px 12px;display:flex;align-items:center;gap:8px;}
+  .tutor-chat-attach{width:36px;height:36px;border:0;border-radius:50%;background:transparent;color:var(--sub);display:flex;align-items:center;justify-content:center;cursor:pointer;flex:none;transition:.12s;}
+  .tutor-chat-attach:hover{background:var(--n100);color:var(--muted);}
+  .tutor-chat-input{flex:1;min-width:0;border:0;background:var(--n100);border-radius:999px;padding:9px 16px;font-family:var(--sans);font-size:14px;color:var(--ink);}
+  .tutor-chat-input:focus{outline:none;background:var(--n50);box-shadow:inset 0 0 0 1px var(--n300);}
+  .tutor-chat-send{width:36px;height:36px;border:0;border-radius:50%;background:var(--orange);color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;flex:none;transition:.12s;}
+  .tutor-chat-send:hover{background:var(--orange-dark);}
+  .tutor-chat-send:disabled{opacity:.4;cursor:default;}
+  .tutor-chat-send .ui-icon{font-size:15px;}
+
+  .certificate-overlay{position:fixed;inset:0;z-index:160;background:rgba(0,0,0,.5);display:none;align-items:flex-start;justify-content:center;padding-top:37px;}
+  body.certificate-loading .certificate-overlay{display:flex;}
+
+  /* Confirmação antes de avançar para o próximo conteúdo */
+  .confirm-overlay{position:fixed;inset:0;z-index:260;background:rgba(0,0,0,.5);display:none;align-items:flex-start;justify-content:center;padding:16px;padding-top:80px;}
+  .confirm-overlay.show{display:flex;}
+  .confirm-modal{width:min(420px,100%);background:#fff;border-radius:16px;box-shadow:0 18px 42px rgba(0,0,0,.18);padding:24px 24px 20px;}
+  .confirm-modal h3{margin:0 0 12px;color:#003b79;font-size:19px;font-weight:700;}
+  .confirm-modal p{margin:0 0 22px;color:#001b3f;font-size:13.5px;line-height:1.55;}
+  .confirm-actions{display:flex;gap:10px;justify-content:flex-end;}
+  .confirm-btn{height:38px;padding:0 22px;border-radius:19px;font-family:var(--sans);font-size:13px;font-weight:700;cursor:pointer;border:0;}
+  .confirm-btn-primary{background:var(--orange);color:#fff;box-shadow:0 2px 6px rgba(232,119,34,.3);}
+  .confirm-btn-primary:hover{background:var(--orange-dark);}
+  .confirm-btn-secondary{background:#eceff1;color:#455a64;}
+  .confirm-btn-secondary:hover{background:#dfe3e6;}
+  .certificate-modal{width:min(346px,calc(100vw - 32px));min-height:120px;background:#fff;border-radius:16px;box-shadow:0 18px 42px rgba(0,0,0,.18);padding:22px 20px 22px;}
+  .certificate-modal-head{display:flex;align-items:flex-start;justify-content:space-between;gap:18px;margin-bottom:16px;}
+  .certificate-modal h3{margin:0;color:#003b79;font-size:20px;font-weight:700;line-height:1.1;}
+  .certificate-close{width:28px;height:28px;border:0;background:transparent;color:#667085;display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0;}
+  .certificate-close:hover{color:#1f2937;}
+  .certificate-close .ui-icon{font-size:22px;}
+  .certificate-modal p{margin:0;color:#001b3f;font-size:13px;line-height:1.45;}
+
+  /* Modal "continuar de onde parou", exibido ao carregar/recarregar o treinamento */
+  .confirm-btn-blue{background:var(--navy);color:#fff;box-shadow:0 2px 6px rgba(28,75,130,.3);}
+  .confirm-btn-blue:hover{background:#163d6b;}
+  .confirm-actions-resume .confirm-btn{flex:1;height:auto;min-height:44px;padding:9px 14px;white-space:normal;line-height:1.25;}
+  #resumeOverlay .confirm-modal h3{margin-bottom:18px;}
+
+  /* Modal de conteúdo obrigatório bloqueado */
+  .locked-overlay{position:fixed;inset:0;z-index:260;background:rgba(0,0,0,.5);display:none;align-items:flex-start;justify-content:center;padding:16px;padding-top:80px;}
+  .locked-overlay.show{display:flex;}
+  #lockedOverlay .certificate-modal{width:min(600px,100%);}
+  #lockedOverlay .certificate-modal p{color:#c2410c;font-weight:700;}
+
+  .sidebar-toggle{position:fixed;left:14px;top:9px;z-index:80;width:38px;height:38px;border:0;border-radius:50%;background:#ff8033;color:#fff;display:none;align-items:center;justify-content:center;box-shadow:0 2px 6px rgba(232,119,34,.32);cursor:pointer;}
+  .sidebar-toggle:hover{background:var(--orange-dark);}
+  .sidebar-toggle .ui-icon{font-size:24px;}
+  body.sidebar-collapsed .sidebar-toggle{display:flex;}
+  body.sidebar-collapsed .topbar{padding-left:64px;}
+  body.reader-open .sidebar-toggle{display:none;}
+
+  @media (min-width:1440px){
+    .pagehead{padding:22px 40px 0;}
+    .tabs{padding:0 40px;}
+    .panel{padding:28px 40px 64px;}
+    .trail-summary{min-height:150px;padding-left:30px;padding-right:28px;}
+    .kpis{gap:20px;}
+    .bars{gap:22px;}
+    .bar{max-width:64px;}
+  }
+
+  @media (max-width:1100px){
+    .side{width:400px;}
+    .kpis{grid-template-columns:repeat(2,1fr);}
+    .trail-summary{gap:14px;}
+    .trail-cover{width:174px;height:98px;}
+    .trail-copy h2{font-size:21px;}
+  }
+
+  @media (max-width:900px){
+    html,body{height:auto;min-height:100%;}
+    body{overflow:auto;overflow-x:hidden;background:var(--n50);}
+    .app{height:auto;min-height:100vh;overflow:visible;flex-direction:column;}
+    body.sidebar-collapsed .app{display:flex;}
+    .side{position:fixed;left:0;top:0;bottom:0;z-index:90;width:min(86vw,340px);max-width:340px;height:100vh;border-right:1px solid var(--n300);border-bottom:0;box-shadow:0 18px 42px rgba(0,0,0,.18);}
+    .side-head{padding:14px 16px 8px;}
+    .side-head h1{max-width:none;}
+    .progress-box{display:grid;grid-template-columns:1fr;gap:14px;padding:10px 16px 16px;}
+    .progress-box .pm{margin-top:0;}
+    .side-mobile-back{display:flex;align-items:center;justify-content:center;gap:8px;margin:10px 12px 0;height:38px;border:1px solid #f0c79a;border-radius:8px;background:#fff;color:var(--orange-dark);font-family:var(--sans);font-size:13px;font-weight:700;cursor:pointer;}
+    .side-mobile-back:hover{background:var(--orange-subtle);}
+    .conteudos{flex:1;max-height:none;overflow-y:auto;padding:8px 6px 10px;}
+    .main{flex:none;min-height:0;background:#fff;}
+    .topbar{position:sticky;top:0;z-index:30;padding:0 14px;}
+    .topbar .btn-accent,.crumbs{display:none;}
+    .mobile-crumbs{display:flex;flex-wrap:wrap;align-items:center;gap:4px 6px;margin:12px 14px 0;font-size:12px;color:var(--muted);}
+    .mobile-crumbs a{color:var(--muted);text-decoration:none;}
+    .mobile-crumbs .sep{color:var(--n400);font-size:15px;line-height:1;}
+    .mobile-crumbs .cur{color:var(--orange);font-weight:600;}
+    .pagehead{display:none;}
+    body.inline-pdf-open .pagehead,body.inline-video-open .pagehead{display:block;padding:10px 10px 0;}
+    .inline-media-reader{height:calc(100vh - 72px);min-height:480px;}
+
+    /* No mobile a avaliação abre em tela cheia logo abaixo do topbar — o quadro
+       do leitor inline é pequeno demais para responder questões. O topo fica com
+       o botão do menu e as setas, que aqui navegam pelas questões (igual à trilha). */
+    body.inline-avaliacao-open .pagehead{display:block;padding:0;}
+    body.inline-avaliacao-open .resource-viewer-wrap{position:fixed;top:56px;left:0;right:0;bottom:0;z-index:120;display:block;}
+    body.inline-avaliacao-open .left-arrow-resource-area,
+    body.inline-avaliacao-open .right-arrow-resource-area{display:none;}
+    body.inline-avaliacao-open .inline-media-reader{height:100%;min-height:0;border:0;border-radius:0;box-shadow:none;background:#fff;}
+    body.inline-avaliacao-open .inline-media-caption{display:none;}
+    body.inline-avaliacao-open #topbarVoltarTrilha,
+    body.inline-avaliacao-open .topbar-training-title,
+    body.inline-avaliacao-open .tabs-wrap,
+    body.inline-avaliacao-open .panel{display:none;}
+    body.inline-avaliacao-open .inline-content-nav{position:fixed;top:0;right:14px;height:56px;margin:0;padding:0;z-index:130;display:flex;justify-content:flex-end;gap:10px;}
+    body.inline-avaliacao-open .inline-content-nav-btn{width:36px;height:36px;}
+    .scroll{overflow:visible;}
+    .tabs{top:56px;overflow-x:auto;scrollbar-width:none;}
+    .tabs::-webkit-scrollbar{display:none;}
+    .tabs-nav-btn{display:flex;}
+    .panel{padding:20px 24px 44px;}
+    .chart-wrap{min-width:0;}
+  }
+
+  @media (max-width:760px){
+    .left-arrow-resource-area,.right-arrow-resource-area{display:none;}
+    /* A seta de avançar do certificado (com hover) é só de desktop — no
+       mobile ela vira o botão redondo .reader-top-advance, no topo do leitor. */
+    body.certificate-reader .reader-advance-area.show{display:none;}
+    body.certificate-reader .reader-top-advance.has-next{display:flex;}
+    body.inline-pdf-open .inline-content-nav,body.inline-video-open .inline-content-nav,body.inline-avaliacao-open .inline-content-nav{display:flex;}
+    /* Com um conteúdo aberto, o topo fica só com o menu e as setas (igual à trilha) */
+    body.inline-pdf-open #topbarVoltarTrilha,body.inline-video-open #topbarVoltarTrilha,
+    body.inline-pdf-open .topbar-training-title,body.inline-video-open .topbar-training-title{display:none;}
+    body.inline-pdf-open .inline-content-nav,body.inline-video-open .inline-content-nav{position:fixed;top:0;right:14px;height:56px;margin:0;padding:0;z-index:40;justify-content:flex-end;gap:10px;}
+    body.inline-pdf-open .inline-content-nav-btn,body.inline-video-open .inline-content-nav-btn{width:36px;height:36px;}
+    .pagehead{padding:14px 14px 0;}
+    .trail-summary{display:grid;grid-template-columns:180px minmax(0,1fr);align-items:center;gap:12px 16px;min-height:0;padding:14px;}
+    .trail-cover{width:180px;height:106px;}
+    .trail-copy{min-width:0;}
+    .trail-copy h2{font-size:18px;}
+    .tabs{padding:0 14px;margin-top:14px;}
+    .tab{font-size:12px;margin-right:22px;padding:10px 0;}
+    .panel{padding:18px 14px 40px;}
+    .kpis{grid-template-columns:1fr;gap:12px;}
+    .kpi{padding:14px 15px;}
+    .kpi .kval{font-size:24px;}
+    .kpi.teal .kval{font-size:18px;}
+    .card-head{align-items:flex-start;padding:14px 15px 11px;}
+    .card-body{padding:14px;}
+    .bars{gap:10px;height:220px;}
+    .yaxis{height:220px;}
+    .toolbar{gap:8px;}
+    .tool{width:38px;height:38px;}
+    .reader-top{height:48px;padding:0 10px;}
+  }
+
+  @media (max-width:520px){
+    .side-head{gap:8px;}
+    .side-head .closebtn{width:36px;height:36px;}
+    .side-head .closebtn svg{width:24px;height:24px;}
+    .side-head .closebtn .ui-icon{font-size:22px;}
+    .side-head h1{font-size:17px;}
+    .progress-box{grid-template-columns:1fr;gap:12px;padding-bottom:42px;}
+    .conteudos{max-height:none;padding:6px;}
+    .conteudo{padding:10px 8px;}
+    .topbar{height:52px;gap:10px;padding:0 10px;}
+    body.inline-pdf-open .inline-content-nav,body.inline-video-open .inline-content-nav,
+    body.inline-avaliacao-open .inline-content-nav{height:52px;right:10px;}
+    body.inline-avaliacao-open .resource-viewer-wrap{top:52px;}
+    .btn-accent{width:34px;height:34px;}
+    .crumbs{font-size:12px;}
+    .topbar-actions{gap:10px;}
+    .iconbtn{display:none;}
+    .avatar{width:30px;height:30px;}
+    .trail-summary{grid-template-columns:152px minmax(0,1fr);padding:12px;}
+    .trail-cover{width:152px;height:90px;}
+    .trail-copy h2{font-size:17px;}
+    .tabs{top:52px;}
+    .plot-scroll{padding-bottom:2px;}
+    .bar-col .blabel{font-size:12px;}
+    .reader-back{height:34px;font-size:12px;padding:0 14px 0 12px;white-space:nowrap;flex-shrink:0;}
+    .reader-video-wrap{padding:12px;background:#111;}
+    .reader-video{max-height:calc(100vh - 72px);}
+  }
+
+  @media (max-width:420px){
+    .conteudo{display:grid;grid-template-columns:28px minmax(0,1fr);gap:8px 9px;}
+    .conteudo .ctico{grid-column:1;grid-row:1;}
+    .conteudo .cc-mid{grid-column:2;grid-row:1;min-width:0;}
+    .pa{flex-wrap:wrap;gap:5px 7px;padding-right:0;}
+    .pa-item{gap:3px;}
+    .pa-pie{width:30px;height:30px;font-size:9px;}
+    .trail-summary{grid-template-columns:130px minmax(0,1fr);gap:10px 12px;}
+    .trail-cover{width:130px;height:76px;}
+    .trail-copy h2{font-size:16px;}
+  }
+</style>
+</head>
+<body>
+<div class="page-loader" id="pageLoader" role="status" aria-label="Carregando">
+  <div class="lector-spinner">
+    <span class="ls-blade ls-blade-a"></span>
+    <span class="ls-blade ls-blade-b"></span>
+  </div>
+</div>
+<div class="app">
+
+  <!-- ───────── LEFT PANEL ───────── -->
+  <aside class="side">
+    <div class="side-head">
+      <div>
+        <div class="lbl">Treinamento</div>
+        <h1>Treinamento Skill Suporte Lector</h1>
+      </div>
+      <button class="closebtn" title="Sair do treinamento" aria-label="Sair">
+        <i class="ui-icon icon-close" aria-hidden="true"></i>
+      </button>
+    </div>
+
+    <div class="progress-box">
+      <div class="pm">
+        <div class="pt"><span>Progresso</span><b>100%</b></div>
+        <div class="meter" style="--p:100;"><i></i></div>
+      </div>
+      <div class="pm">
+        <div class="pt"><span>Aproveitamento</span><b>100%</b></div>
+        <div class="meter" style="--p:100;"><i></i></div>
+      </div>
+    </div>
+
+    <button class="side-mobile-back" type="button" id="sideMobileBack" aria-label="Voltar para a Trilha">
+      <i class="ui-icon icon-arrow-left" aria-hidden="true"></i>
+      <span>Voltar para a Trilha</span>
+    </button>
+
+    <div class="conteudos">
+      <div class="conteudos-lista">
+          <div class="conteudo active" data-open-pdf="uploads/manual-minha-area.pdf" role="button" tabindex="0" data-peso="1" data-carga="00:10:00">
+            <div class="ctico" style="background:var(--teal-light)"><i class="ui-icon icon-pdf ui-teal" aria-hidden="true"></i></div>
+            <div class="cc-mid">
+              <div class="pa">
+                <span class="pa-item" style="--pct:100"><span class="lab" title="Progresso: 100%">P</span><span class="pa-pie">100%</span></span>
+                <span class="pa-item" style="--pct:100"><span class="lab" title="Aproveitamento: 100%">A</span><span class="pa-pie">100%</span></span>
+              </div>
+              <div class="cc-name" title="Boas-vindas ao Suporte Lector">Boas-vindas ao Suporte Lector</div>
+              <div class="cc-type">Documento</div>
+              <div class="cc-meta-row"><div class="cc-status approved">Aprovado</div></div>
+            </div>
+          </div>
+          <div class="conteudo" data-open-video="/midia/linguagens-programacao.mp4" role="button" tabindex="0" data-peso="1" data-carga="00:20:00">
+            <div class="ctico" style="background:var(--orange-subtle)"><i class="ui-icon icon-play-media ui-orange" aria-hidden="true"></i></div>
+            <div class="cc-mid">
+              <div class="pa">
+                <span class="pa-item" style="--pct:100"><span class="lab" title="Progresso: 100%">P</span><span class="pa-pie">100%</span></span>
+                <span class="pa-item" style="--pct:100"><span class="lab" title="Aproveitamento: 100%">A</span><span class="pa-pie">100%</span></span>
+              </div>
+              <div class="cc-name" title="Visão geral da plataforma Lector">Visão geral da plataforma Lector</div>
+              <div class="cc-type">Vídeo</div>
+              <div class="cc-meta-row"><div class="cc-status progress">Em andamento</div></div>
+            </div>
+          </div>
+          <div class="conteudo" data-open-pdf="uploads/manual-minha-area.pdf" role="button" tabindex="0" data-peso="1" data-carga="00:10:00">
+            <div class="ctico" style="background:var(--teal-light)"><i class="ui-icon icon-png ui-teal" aria-hidden="true"></i></div>
+            <div class="cc-mid"><div class="cc-name" title="Acesso e navegação na Minha Área">Acesso e navegação na Minha Área</div><div class="cc-type">Documento</div><div class="cc-status muted">Não visualizado</div></div>
+          </div>
+          <div class="conteudo" data-open-pdf="uploads/manual-minha-area.pdf" data-obrigatorio="1" role="button" tabindex="0" data-peso="1" data-carga="00:10:00">
+            <div class="ctico" style="background:var(--teal-light)"><i class="ui-icon icon-pdf ui-teal" aria-hidden="true"></i></div>
+            <div class="cc-mid"><div class="cc-name" title="Gestão de usuários e permissões">Gestão de usuários e permissões</div><div class="cc-type">Documento</div><div class="cc-status muted">Não visualizado</div></div>
+          </div>
+          <div class="conteudo" data-open-pdf="uploads/manual-minha-area.pdf" role="button" tabindex="0" data-peso="1" data-carga="00:10:00">
+            <div class="ctico" style="background:var(--teal-light)"><i class="ui-icon icon-pdf ui-teal" aria-hidden="true"></i></div>
+            <div class="cc-mid"><div class="cc-name" title="Configurações essenciais da plataforma">Configurações essenciais da plataforma</div><div class="cc-type">Documento</div><div class="cc-status muted">Não visualizado</div></div>
+          </div>
+          <div class="conteudo" data-open-avaliacao="avaliacao.html" role="button" tabindex="0" data-peso="2" data-carga="00:10:00">
+            <div class="ctico" style="background:var(--warn-light)"><i class="ui-icon icon-file-xls ui-warn" aria-hidden="true"></i></div>
+            <div class="cc-mid">
+              <div class="cc-try cc-try-hl">Tentativa 1/2</div>
+              <div class="pa">
+                <span class="pa-item" style="--pct:100"><span class="lab" title="Progresso: 100%">P</span><span class="pa-pie">100%</span></span>
+                <span class="pa-item" style="--pct:20"><span class="lab" title="Aproveitamento: 20%">A</span><span class="pa-pie">20%</span></span>
+              </div>
+              <div class="cc-name" title="Avaliação — Fundamentos do Suporte Lector">Avaliação — Fundamentos do Suporte Lector</div>
+              <div class="cc-type">Avaliação</div>
+              <div class="cc-meta-row"><div class="cc-status failed">Reprovado</div></div>
+            </div>
+          </div>
+          <div class="conteudo" data-open-avaliacao="avaliacao.html" role="button" tabindex="0" data-peso="2" data-carga="00:10:00">
+            <div class="ctico" style="background:var(--warn-light)"><i class="ui-icon icon-questions ui-warn" aria-hidden="true"></i></div>
+            <div class="cc-mid">
+              <div class="cc-try cc-try-hl">Tentativa 1/1</div>
+              <div class="pa"><span class="pa-item" style="--pct:100"><span class="lab" title="Progresso: 100%">P</span><span class="pa-pie">100%</span></span><span class="pa-item" style="--pct:100"><span class="lab" title="Aproveitamento: 100%">A</span><span class="pa-pie">100%</span></span></div>
+              <div class="cc-name" title="Avaliação — Registro e classificação de chamados">Avaliação — Registro e classificação de chamados</div><div class="cc-type">Avaliação</div><div class="cc-status approved">Aprovado</div>
+            </div>
+          </div>
+          <div class="conteudo" data-open-avaliacao="avaliacao.html" role="button" tabindex="0" data-peso="2" data-carga="00:10:00">
+            <div class="ctico" style="background:var(--warn-light)"><i class="ui-icon icon-questions ui-warn" aria-hidden="true"></i></div>
+            <div class="cc-mid">
+              <div class="cc-try cc-try-hl">Tentativa 1/1</div>
+              <div class="pa"><span class="pa-item" style="--pct:100"><span class="lab" title="Progresso: 100%">P</span><span class="pa-pie">100%</span></span><span class="pa-item" style="--pct:100"><span class="lab" title="Aproveitamento: 100%">A</span><span class="pa-pie">100%</span></span></div>
+              <div class="cc-name" title="Avaliação — Diagnóstico de problemas frequentes">Avaliação — Diagnóstico de problemas frequentes</div><div class="cc-type">Avaliação</div><div class="cc-status approved">Aprovado</div>
+            </div>
+          </div>
+          <div class="conteudo" data-open-avaliacao="avaliacao.html" role="button" tabindex="0" data-peso="2" data-carga="00:10:00">
+            <div class="ctico" style="background:var(--warn-light)"><i class="ui-icon icon-questions ui-warn" aria-hidden="true"></i></div>
+            <div class="cc-mid">
+              <div class="cc-try cc-try-hl">Tentativa 1/1</div>
+              <div class="pa"><span class="pa-item" style="--pct:100"><span class="lab" title="Progresso: 100%">P</span><span class="pa-pie">100%</span></span><span class="pa-item" style="--pct:100"><span class="lab" title="Aproveitamento: 100%">A</span><span class="pa-pie">100%</span></span></div>
+              <div class="cc-name" title="Avaliação — Comunicação com o cliente">Avaliação — Comunicação com o cliente</div><div class="cc-type">Avaliação</div><div class="cc-status approved">Aprovado</div>
+            </div>
+          </div>
+          <div class="conteudo" data-open-avaliacao="avaliacao.html" role="button" tabindex="0" data-peso="2" data-carga="00:10:00">
+            <div class="ctico" style="background:var(--warn-light)"><i class="ui-icon icon-questions ui-warn" aria-hidden="true"></i></div>
+            <div class="cc-mid">
+              <div class="cc-try cc-try-hl">Tentativa 1/1</div>
+              <div class="pa"><span class="pa-item" style="--pct:100"><span class="lab" title="Progresso: 100%">P</span><span class="pa-pie">100%</span></span><span class="pa-item" style="--pct:100"><span class="lab" title="Aproveitamento: 100%">A</span><span class="pa-pie">100%</span></span></div>
+              <div class="cc-name" title="Avaliação — Escalonamento e resolução de chamados">Avaliação — Escalonamento e resolução de chamados</div><div class="cc-type">Avaliação</div><div class="cc-status approved">Aprovado</div>
+            </div>
+          </div>
+          <div class="conteudo" data-open-pdf="uploads/manual-minha-area.pdf" role="button" tabindex="0" data-peso="1" data-carga="00:10:00">
+            <div class="ctico" style="background:var(--teal-light)"><i class="ui-icon icon-pdf ui-teal" aria-hidden="true"></i></div>
+            <div class="cc-mid"><div class="cc-name" title="Boas práticas no atendimento Lector">Boas práticas no atendimento Lector</div><div class="cc-type">Documento</div><div class="cc-status muted">Não visualizado</div></div>
+          </div>
+          <div class="conteudo" data-open-pdf="uploads/manual-minha-area.pdf" role="button" tabindex="0" data-peso="1" data-carga="00:10:00">
+            <div class="ctico" style="background:var(--teal-light)"><i class="ui-icon icon-pdf ui-teal" aria-hidden="true"></i></div>
+            <div class="cc-mid"><div class="cc-name" title="Base de conhecimento do Suporte Lector">Base de conhecimento do Suporte Lector</div><div class="cc-type">Documento</div><div class="cc-status muted">Não visualizado</div></div>
+          </div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ───────── MAIN ───────── -->
+  <div class="main">
+    <div class="topbar">
+      <button class="reader-back" type="button" id="topbarVoltarTrilha" style="display:none" aria-label="Voltar para a trilha">
+        <i class="ui-icon icon-arrow-left" aria-hidden="true"></i>
+        Voltar para a Trilha
+      </button>
+      <span class="topbar-training-title" id="topbarTrainingTitle"></span>
+    </div>
+
+    <div class="scroll">
+      <div class="pagehead">
+        <section class="trail-summary" aria-label="Resumo do treinamento">
+          <figure class="trail-cover">
+            <img src="uploads/trail-automation-cover.png" alt="Imagem do treinamento">
+          </figure>
+          <div class="trail-copy">
+            <h2>Treinamento Skill Suporte Lector</h2>
+          </div>
+        </section>
+        <!-- Anterior/próximo acima do conteúdo (mobile) -->
+        <div class="inline-content-nav">
+          <button class="inline-content-nav-btn" type="button" id="mobileNavPrev" aria-label="Conteúdo anterior">
+            <i class="ui-icon icon-arrow-left" aria-hidden="true"></i>
+          </button>
+          <button class="inline-content-nav-btn" type="button" id="mobileNavNext" aria-label="Próximo conteúdo">
+            <i class="ui-icon icon-arrow-right" aria-hidden="true"></i>
+          </button>
+        </div>
+        <div class="resource-viewer-wrap">
+          <div class="left-arrow-resource-area">
+            <button class="resource-arrow-btn" id="inlineNavPrev" type="button" aria-label="Conteúdo anterior" disabled>
+              <i class="btn-icon ui-icon icon-left-open" aria-hidden="true"></i>
+              <div class="resource-preview-panel">
+                <i class="resource-preview-icon ui-icon icon-left-open" aria-hidden="true"></i>
+                <div class="resource-preview-text-info">
+                  <div class="resource-preview-label">Conteúdo anterior</div>
+                  <div class="resource-preview-name" id="prevPreviewName">—</div>
+                </div>
+              </div>
+            </button>
+          </div>
+          <section class="inline-media-reader" aria-label="Conteúdo do treinamento">
+            <div class="inline-pdf-head">
+              <button class="inline-reader-back" type="button" id="inlineReaderBack" aria-label="Voltar para os conteúdos">
+                <i class="ui-icon icon-arrow-left" aria-hidden="true"></i>
+              </button>
+              <strong class="inline-pdf-title" id="inlineMediaTitle">Boas-vindas ao Suporte Lector</strong>
+            </div>
+            <iframe class="inline-pdf-frame" id="inlinePdfFrame" title="Boas-vindas ao Suporte Lector"></iframe>
+            <video class="inline-video-frame" id="inlineVideoFrame" controls playsinline></video>
+            <iframe class="inline-avaliacao-frame" id="inlineAvaliacaoFrame" title="Avaliação"></iframe>
+          </section>
+          <div class="right-arrow-resource-area">
+            <button class="resource-arrow-btn" id="inlineNavNext" type="button" aria-label="Próximo conteúdo">
+              <i class="btn-icon ui-icon icon-right-open" aria-hidden="true"></i>
+              <div class="resource-preview-panel">
+                <i class="resource-preview-icon ui-icon icon-right-open" aria-hidden="true"></i>
+                <div class="resource-preview-text-info">
+                  <div class="resource-preview-label">Próximo conteúdo</div>
+                  <div class="resource-preview-name" id="resourcePreviewName">—</div>
+                </div>
+              </div>
+            </button>
+          </div>
+        </div>
+        <p class="inline-media-caption" id="inlineMediaCaption">Boas-vindas ao Suporte Lector</p>
+      </div>
+      <div class="tabs-wrap">
+        <div class="tabs">
+          <div class="tab active" data-tab="descricao">Descrição</div>
+          <div class="tab" data-tab="resumo">Resumo</div>
+          <div class="tab" data-tab="desempenho">Desempenho</div>
+          <div class="tab" data-tab="material">Material Complementar</div>
+          <div class="tab" data-tab="autor">Sobre o Autor</div>
+          <div class="tab" data-tab="tutores">Tutores</div>
+          <div class="tab" data-tab="foruns">Fóruns</div>
+          <div class="tab" data-tab="sugestoes">Sugestões</div>
+        </div>
+        <button type="button" class="tabs-nav-btn prev" aria-label="Aba anterior"><span class="chip"><i class="ui-icon icon-arrow-left" aria-hidden="true"></i></span></button>
+        <button type="button" class="tabs-nav-btn next" aria-label="Próxima aba"><span class="chip"><i class="ui-icon icon-arrow-right" aria-hidden="true"></i></span></button>
+      </div>
+
+      <!-- ===== DESCRIÇÃO ===== -->
+      <section class="panel show" data-panel="descricao">
+        <div class="desc">
+          <p>Descrição preenchida via Cypress.</p>
+          <p>Este conteúdo faz parte do <strong>Treinamento Skill Suporte Lector</strong>. Conclua o vídeo e os documentos de apoio para liberar a avaliação e avançar no treinamento.</p>
+        </div>
+      </section>
+
+      <!-- ===== RESUMO ===== -->
+      <section class="panel" data-panel="resumo">
+        <div class="desc">
+          <p><em>Resumo dos pontos principais abordados nesta lição.</em></p>
+        </div>
+      </section>
+
+      <!-- ===== DESEMPENHO ===== -->
+      <section class="panel" data-panel="desempenho">
+        <div class="kpis">
+          <div class="kpi"><div class="klbl">Aproveitamento requerido</div><div class="kval">20%</div></div>
+          <div class="kpi"><div class="klbl">Aproveitamento parcial</div><div class="kval">12.5%</div></div>
+          <div class="kpi teal"><div class="klbl">Status atual</div><div class="kval">EM ANDAMENTO</div></div>
+          <div class="kpi navy"><div class="klbl">Carga horária</div><div class="kval">01H30M</div></div>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <h3>Desempenho dos conteúdos</h3>
+          </div>
+          <div class="card-body perf-body" id="perfBody"></div>
+        </div>
+      </section>
+
+      <!-- ===== MATERIAL COMPLEMENTAR ===== -->
+      <section class="panel" data-panel="material">
+        <div class="material-wrap">
+          <div class="material-folders">
+            <div class="material-folders-head"><i class="ui-icon icon-folder ui-orange" aria-hidden="true"></i> Pastas disponíveis</div>
+            <div class="material-folder active" role="button" tabindex="0">
+              <i class="ui-icon icon-folder" aria-hidden="true"></i><span>Biblioteca teste</span><i class="ui-icon icon-right-open chev" aria-hidden="true"></i>
+            </div>
+            <div class="material-folder" role="button" tabindex="0">
+              <i class="ui-icon icon-folder" aria-hidden="true"></i><span>Material 2</span><i class="ui-icon icon-right-open chev" aria-hidden="true"></i>
+            </div>
+            <div class="material-folder" role="button" tabindex="0">
+              <i class="ui-icon icon-folder" aria-hidden="true"></i><span>Documentação Técnica</span><i class="ui-icon icon-right-open chev" aria-hidden="true"></i>
+            </div>
+          </div>
+          <div class="material-main">
+            <div class="material-main-head">
+              <span>Conteúdo publicado: <b>Biblioteca teste</b></span>
+              <span class="material-count">2 arquivos</span>
+            </div>
+            <div class="material-files">
+              <div class="material-file">
+                <div class="mf-top"><span class="mf-type">PDF</span><span class="mf-size">692.12 KB</span></div>
+                <div class="mf-name">Capítulo 1 - Concepção e Desenvolvimento.pdf</div>
+                <button class="mf-download" type="button"><i class="ui-icon icon-download" aria-hidden="true"></i> Baixar arquivo</button>
+              </div>
+              <div class="material-file">
+                <div class="mf-top"><span class="mf-type">PDF</span><span class="mf-size">1.2 MB</span></div>
+                <div class="mf-name">Guia de Estilo Adotado.pdf</div>
+                <button class="mf-download" type="button"><i class="ui-icon icon-download" aria-hidden="true"></i> Baixar arquivo</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== SOBRE O AUTOR ===== -->
+      <section class="panel" data-panel="autor">
+        <div class="author-row">
+          <div class="author-avatar"><i class="ui-icon icon-profile" aria-hidden="true"></i></div>
+          <div class="author-info">
+            <h3>Autor do Treinamento</h3>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== TUTORES ===== -->
+      <section class="panel" data-panel="tutores">
+        <div class="tutores-grid">
+          <div class="tutor-card">
+            <div class="tutor-avatar online"><i class="ui-icon icon-profile" aria-hidden="true"></i></div>
+            <div class="tutor-name">Dr. Roberto Silveira</div>
+            <div class="tutor-role">Instrutor Master — Gestão de Fluxos</div>
+            <button class="tutor-btn" type="button" data-tutor="roberto"><i class="ui-icon icon-chat" aria-hidden="true"></i> Falar com tutor</button>
+          </div>
+          <div class="tutor-card">
+            <div class="tutor-avatar offline"><i class="ui-icon icon-profile" aria-hidden="true"></i></div>
+            <div class="tutor-name">Ana Luiza Mello</div>
+            <div class="tutor-role">Especialista em Atendimento</div>
+            <button class="tutor-btn" type="button" data-tutor="ana"><i class="ui-icon icon-chat" aria-hidden="true"></i> Falar com tutor</button>
+          </div>
+          <div class="tutor-card">
+            <div class="tutor-avatar online"><i class="ui-icon icon-profile" aria-hidden="true"></i></div>
+            <div class="tutor-name">Marcos Oliveira</div>
+            <div class="tutor-role">Suporte Técnico e Integrações</div>
+            <button class="tutor-btn" type="button" data-tutor="marcos"><i class="ui-icon icon-chat" aria-hidden="true"></i> Falar com tutor</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== FÓRUNS ===== -->
+      <section class="panel" data-panel="foruns">
+        <div class="forum-carousel-wrap">
+          <div class="forum-carousel" id="forumCarousel">
+            <div class="forum-chip active" data-forum="geral">
+              <i class="ui-icon icon-messaging" aria-hidden="true"></i>
+              <span>Dúvidas gerais</span>
+            </div>
+            <div class="forum-chip" data-forum="praticas">
+              <i class="ui-icon icon-messaging" aria-hidden="true"></i>
+              <span>Boas práticas de atendimento</span>
+            </div>
+            <div class="forum-chip" data-forum="feedback">
+              <i class="ui-icon icon-messaging" aria-hidden="true"></i>
+              <span>Feedback do treinamento</span>
+            </div>
+          </div>
+        </div>
+        <div class="forum-active-label">Publicando em <b id="forumActiveName">Dúvidas gerais</b></div>
+
+        <div class="forum-compose">
+          <div class="forum-compose-top">
+            <div class="forum-avatar">CG</div>
+            <input type="text" class="forum-input" id="forumInput" placeholder="Compartilhe algo com a rede...">
+          </div>
+          <div class="forum-image-preview" id="forumImagePreview">
+            <img id="forumImagePreviewImg" src="" alt="">
+            <button type="button" class="forum-image-remove" id="forumImageRemove" aria-label="Remover imagem">
+              <i class="ui-icon icon-close" aria-hidden="true"></i>
+            </button>
+          </div>
+          <div class="forum-compose-bottom">
+            <div class="forum-actions">
+              <button type="button" class="forum-action" id="forumImageBtn"><i class="ui-icon icon-picture" aria-hidden="true"></i> Imagem</button>
+              <button type="button" class="forum-action"><i class="ui-icon icon-video" aria-hidden="true"></i> Vídeo</button>
+              <button type="button" class="forum-action"><i class="ui-icon icon-attachment" aria-hidden="true"></i> Documento</button>
+            </div>
+            <button type="button" class="forum-publish" id="forumPublish" disabled>Publicar</button>
+          </div>
+          <input type="file" id="forumImageInput" accept="image/*" hidden>
+        </div>
+
+        <div class="forum-pubs-head"><span class="forum-pubs-bar"></span>Publicações</div>
+        <div class="forum-filters">
+          <div class="forum-search">
+            <i class="ui-icon icon-spyglass" aria-hidden="true"></i>
+            <input type="text" placeholder="Pesquisar publicação...">
+          </div>
+          <div class="forum-datefilter-wrap">
+            <div class="forum-datefilter" id="forumDateFilterBtn" role="button" tabindex="0">
+              <i class="ui-icon icon-calendar ui-orange" aria-hidden="true"></i>
+              <span id="forumDateFilterLabel">Filtrar por data</span>
+              <i class="ui-icon icon-pointer-down chev" aria-hidden="true"></i>
+            </div>
+            <div class="forum-date-popover" id="forumDatePopover">
+              <div class="fdp-title">Período de publicação</div>
+              <div class="fdp-field" data-field="inicial">
+                <label>Data inicial</label>
+                <div class="fdp-input"><span class="fdp-value">Selecionar</span></div>
+                <div class="fdp-calendar"></div>
+              </div>
+              <div class="fdp-field" data-field="final">
+                <label>Data final</label>
+                <div class="fdp-input"><span class="fdp-value">Selecionar</span></div>
+                <div class="fdp-calendar"></div>
+              </div>
+              <div class="fdp-actions">
+                <button type="button" class="fdp-cancel" id="fdpCancel">Cancelar</button>
+                <button type="button" class="fdp-confirm" id="fdpConfirm">Confirmar</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="forum-feed" id="forumFeed"></div>
+      </section>
+
+      <!-- ===== SUGESTÕES ===== -->
+      <section class="panel" data-panel="sugestoes">
+        <h3 class="sugestoes-title">Conteúdos sugeridos</h3>
+        <div class="sugestoes-group">
+          <div class="sugestoes-label">Trilhas</div>
+        </div>
+        <div class="sugestoes-group">
+          <div class="sugestoes-label">Treinamentos</div>
+        </div>
+      </section>
+
+    </div>
+  </div>
+</div>
+
+
+<section class="reader-screen" aria-label="Leitor de PDF">
+  <div class="reader-top">
+    <button class="reader-back" type="button" id="readerBack" aria-label="Voltar para o treinamento">
+      <i class="ui-icon icon-arrow-left" aria-hidden="true"></i>
+      <span>Voltar para o treinamento</span>
+    </button>
+    <button class="reader-top-advance" type="button" id="readerTopAdvance" aria-label="Próximo conteúdo">
+      <i class="ui-icon icon-right-open" aria-hidden="true"></i>
+    </button>
+  </div>
+  <iframe class="reader-frame" id="pdfFrame" title="Manual Minha área"></iframe>
+  <div class="reader-video-wrap">
+    <video class="reader-video" id="videoFrame" controls playsinline></video>
+  </div>
+  <!-- Mesma seta de Próximo conteúdo usada no resto do produto -->
+  <div class="right-arrow-resource-area reader-advance-area">
+    <button class="resource-arrow-btn" id="readerAdvance" type="button" aria-label="Próximo conteúdo">
+      <i class="btn-icon ui-icon icon-right-open" aria-hidden="true"></i>
+      <div class="resource-preview-panel">
+        <i class="resource-preview-icon ui-icon icon-right-open" aria-hidden="true"></i>
+        <div class="resource-preview-text-info">
+          <div class="resource-preview-label" id="readerAdvanceLabel">Próximo conteúdo</div>
+          <div class="resource-preview-name" id="readerAdvanceName">—</div>
+        </div>
+      </div>
+    </button>
+  </div>
+</section>
+
+<section class="tutor-chat-screen" id="tutorChatScreen" aria-label="Conversa com tutor">
+  <div class="tutor-chat-top">
+    <button class="tutor-chat-back" type="button" id="tutorChatBack" aria-label="Voltar">
+      <i class="ui-icon icon-arrow-left" aria-hidden="true"></i>
+    </button>
+    <div class="tutor-chat-avatar" id="tutorChatAvatar"></div>
+    <div class="tutor-chat-who">
+      <div class="tutor-chat-name" id="tutorChatName"></div>
+      <div class="tutor-chat-status" id="tutorChatStatus"></div>
+    </div>
+    <div class="tutor-chat-actions">
+      <button type="button" class="tutor-chat-iconbtn" aria-label="Informações da conversa">
+        <i class="ui-icon icon-info" aria-hidden="true"></i>
+      </button>
+      <button type="button" class="tutor-chat-iconbtn" aria-label="Adicionar participantes">
+        <i class="ui-icon icon-profile-plus" aria-hidden="true"></i>
+      </button>
+    </div>
+  </div>
+  <div class="tutor-chat-messages" id="tutorChatMessages"></div>
+  <div class="tutor-chat-inputbar">
+    <button class="tutor-chat-attach" type="button" aria-label="Anexar arquivo">
+      <i class="ui-icon icon-attachment" aria-hidden="true"></i>
+    </button>
+    <input type="text" class="tutor-chat-input" id="tutorChatInput" placeholder="Mensagem">
+    <button class="tutor-chat-send" type="button" id="tutorChatSend" aria-label="Enviar" disabled>
+      <i class="ui-icon icon-arrow-right" aria-hidden="true"></i>
+    </button>
+  </div>
+</section>
+
+<div class="certificate-overlay" role="dialog" aria-modal="true" aria-labelledby="certificateTitle">
+  <div class="certificate-modal">
+    <div class="certificate-modal-head">
+      <h3 id="certificateTitle">Certificado</h3>
+      <button class="certificate-close" type="button" id="certificateClose" aria-label="Fechar">
+        <i class="ui-icon icon-close" aria-hidden="true"></i>
+      </button>
+    </div>
+    <p>Aguarde enquanto seu certificado está sendo gerado.</p>
+  </div>
+</div>
+
+<div class="confirm-overlay" role="dialog" aria-modal="true" aria-labelledby="confirmAdvanceTitle" id="confirmAdvanceOverlay">
+  <div class="confirm-modal">
+    <h3 id="confirmAdvanceTitle">Confirmação</h3>
+    <p id="confirmAdvanceText">Você será direcionado para o próximo conteúdo da trilha. Deseja continuar?</p>
+    <div class="confirm-actions">
+      <button class="confirm-btn confirm-btn-primary" type="button" id="confirmAdvanceYes">Confirmar</button>
+      <button class="confirm-btn confirm-btn-secondary" type="button" id="confirmAdvanceNo">Cancelar</button>
+    </div>
+  </div>
+</div>
+
+<div class="confirm-overlay" role="dialog" aria-modal="true" aria-labelledby="resumeTitle" id="resumeOverlay">
+  <div class="confirm-modal">
+    <h3 id="resumeTitle">Deseja continuar de onde parou?</h3>
+    <div class="confirm-actions confirm-actions-resume">
+      <button class="confirm-btn confirm-btn-blue" type="button" id="resumeNo">Não: Acessar o curso desde o início</button>
+      <button class="confirm-btn confirm-btn-primary" type="button" id="resumeYes">Sim: Continuar de onde parou</button>
+    </div>
+  </div>
+</div>
+
+<div class="locked-overlay" role="dialog" aria-modal="true" aria-labelledby="lockedTitle" id="lockedOverlay">
+  <div class="certificate-modal">
+    <div class="certificate-modal-head">
+      <h3 id="lockedTitle">Acesso não permitido</h3>
+      <button class="certificate-close" type="button" id="lockedClose" aria-label="Fechar">
+        <i class="ui-icon icon-close" aria-hidden="true"></i>
+      </button>
+    </div>
+    <p>Você não possui permissão para acessar esse conteúdo. Conteúdo obrigatório pendente.</p>
+    <div class="confirm-actions">
+      <button class="confirm-btn confirm-btn-secondary" type="button" id="lockedCancel">Cancelar</button>
+    </div>
+  </div>
+</div>
+
+<button class="sidebar-toggle" type="button" id="sidebarToggle" aria-label="Mostrar menu do treinamento">
+  <i class="ui-icon icon-menu-burger" aria-hidden="true"></i>
+</button>
+
+<script>
+  window.addEventListener('load',()=>{
+    window.setTimeout(()=>document.body.classList.add('page-loaded'), 650);
+    if(resumeOverlay) resumeOverlay.classList.add('show');
+  });
+
+  // ── tab switching ──
+  const tabs = document.querySelectorAll('.tab');
+  const panels = document.querySelectorAll('.panel');
+  function activate(name){
+    tabs.forEach(t=>t.classList.toggle('active', t.dataset.tab===name));
+    panels.forEach(p=>p.classList.toggle('show', p.dataset.panel===name));
+    try{ localStorage.setItem('lector-treinamento-tab', name); }catch(e){}
+    if(name==='desempenho') renderPerformance();
+  }
+  tabs.forEach(t=>t.addEventListener('click',()=>activate(t.dataset.tab)));
+
+  // ── navegação das abas (setas < >) ──
+  const tabsEl = document.querySelector('.tabs');
+  const tabsWrap = document.querySelector('.tabs-wrap');
+  const tabsPrevBtn = document.querySelector('.tabs-nav-btn.prev');
+  const tabsNextBtn = document.querySelector('.tabs-nav-btn.next');
+  function syncTabsFade(){
+    if(!tabsEl || !tabsWrap) return;
+    const atStart = tabsEl.scrollLeft <= 2;
+    const atEnd = tabsEl.scrollLeft + tabsEl.clientWidth >= tabsEl.scrollWidth - 2;
+    tabsWrap.classList.toggle('tabs-at-start', atStart);
+    tabsWrap.classList.toggle('tabs-at-end', atEnd);
+  }
+  function scrollTabsBy(dir){
+    if(!tabsEl) return;
+    tabsEl.scrollBy({left: dir * tabsEl.clientWidth * 0.7, behavior:'smooth'});
+  }
+  if(tabsEl){
+    tabsEl.addEventListener('scroll', syncTabsFade);
+    window.addEventListener('resize', syncTabsFade);
+    syncTabsFade();
+  }
+  if(tabsPrevBtn) tabsPrevBtn.addEventListener('click', ()=>scrollTabsBy(-1));
+  if(tabsNextBtn) tabsNextBtn.addEventListener('click', ()=>scrollTabsBy(1));
+
+  // ── recolher/mostrar sidebar ──
+  const sidebarClose = document.querySelector('.side-head .closebtn');
+  const sidebarToggle = document.getElementById('sidebarToggle');
+  const mobileSidebarQuery = window.matchMedia('(max-width: 900px)');
+  function syncSidebarMode(){
+    if(mobileSidebarQuery.matches) document.body.classList.add('sidebar-collapsed');
+    else document.body.classList.remove('sidebar-collapsed');
+  }
+  syncSidebarMode();
+  if(mobileSidebarQuery.addEventListener) mobileSidebarQuery.addEventListener('change', syncSidebarMode);
+  else mobileSidebarQuery.addListener(syncSidebarMode);
+  sidebarClose.addEventListener('click',()=>document.body.classList.add('sidebar-collapsed'));
+  sidebarToggle.addEventListener('click',()=>document.body.classList.remove('sidebar-collapsed'));
+
+  // ── leitor de mídias ──
+  const pdfFrame = document.getElementById('pdfFrame');
+  const inlinePdfFrame = document.getElementById('inlinePdfFrame');
+  const inlineVideoFrame = document.getElementById('inlineVideoFrame');
+  const inlineMediaTitle = document.getElementById('inlineMediaTitle');
+  const inlineMediaCaption = document.getElementById('inlineMediaCaption');
+  // O título aparece abaixo do visualizador; o cabeçalho do leitor só reaparece
+  // no mobile, quando a avaliação ocupa a tela inteira.
+  function setInlineMediaTitle(t){
+    inlineMediaTitle.textContent = t;
+    if(inlineMediaCaption) inlineMediaCaption.textContent = t;
+  }
+  const videoFrame = document.getElementById('videoFrame');
+  const readerBack = document.getElementById('readerBack');
+  const readerBackLabel = readerBack.querySelector('span');
+  const certificateClose = document.getElementById('certificateClose');
+  let certificateTimer;
+  function resetReader(){
+    pdfFrame.src = 'about:blank';
+    videoFrame.pause();
+    videoFrame.removeAttribute('src');
+    videoFrame.load();
+    document.body.classList.remove('pdf-reader','video-reader','certificate-reader');
+  }
+  function openPdfReader(src){
+    closeInlineMedia();
+    resetReader();
+    pdfFrame.src = src + '#toolbar=1&navpanes=1&view=FitH';
+    document.body.classList.add('reader-open','pdf-reader');
+  }
+  function openInlinePdf(src,title){
+    closeInlineMedia();
+    setInlineMediaTitle(title || 'Boas-vindas ao Suporte Lector');
+    inlinePdfFrame.src = src + '#toolbar=1&navpanes=1&view=FitH';
+    document.body.classList.add('inline-pdf-open');
+    document.querySelector('.scroll').scrollTop = 0;
+    if(window.matchMedia('(max-width:900px)').matches){
+      document.body.classList.add('sidebar-collapsed');
+    }
+  }
+  function openInlineVideo(src,title){
+    closeInlineMedia();
+    setInlineMediaTitle(title || 'Visão geral da plataforma Lector');
+    inlineVideoFrame.src = src;
+    document.body.classList.add('inline-video-open');
+    document.querySelector('.scroll').scrollTop = 0;
+    if(window.matchMedia('(max-width:900px)').matches){
+      document.body.classList.add('sidebar-collapsed');
+    }
+    inlineVideoFrame.play().catch(()=>{});
+  }
+  const inlineAvaliacaoFrame = document.getElementById('inlineAvaliacaoFrame');
+  function openInlineAvaliacao(src, title){
+    closeInlineMedia();
+    setInlineMediaTitle(title || 'Avaliação');
+    inlineAvaliacaoFrame.src = src;
+    document.body.classList.add('inline-avaliacao-open');
+    document.querySelector('.scroll').scrollTop = 0;
+    if(window.matchMedia('(max-width:900px)').matches){
+      document.body.classList.add('sidebar-collapsed');
+    }
+  }
+  window.closeInlineMedia = closeInlineMedia;
+  function closeInlineMedia(){
+    document.body.classList.remove('inline-pdf-open','inline-video-open','inline-avaliacao-open');
+    inlinePdfFrame.src = 'about:blank';
+    inlineVideoFrame.pause();
+    inlineVideoFrame.removeAttribute('src');
+    inlineVideoFrame.load();
+    if(inlineAvaliacaoFrame) inlineAvaliacaoFrame.src = 'about:blank';
+  }
+  function openVideoReader(src){
+    closeInlineMedia();
+    resetReader();
+    videoFrame.src = src;
+    document.body.classList.add('reader-open','video-reader');
+  }
+  // Setado só pelo fluxo "Concluir treinamento": ao fechar o certificado,
+  // fecha o treinamento e leva o usuário direto para a tela da trilha.
+  let concludingTraining = false;
+  function closePdfReader(){
+    document.body.classList.remove('reader-open');
+    resetReader();
+    if(concludingTraining){
+      concludingTraining = false;
+      readerBack.setAttribute('aria-label', 'Voltar para o treinamento');
+      if(readerBackLabel) readerBackLabel.textContent = 'Voltar para o treinamento';
+      try{
+        if(window !== window.top && typeof window.parent.closeTraining === 'function'){
+          window.parent.closeTraining();
+        }
+      }catch(e){}
+    }
+  }
+  function closeCertificateModal(){
+    window.clearTimeout(certificateTimer);
+    document.body.classList.remove('certificate-loading');
+  }
+  function openCertificateFlow(){
+    closeCertificateModal();
+    document.body.classList.add('certificate-loading');
+    certificateTimer = window.setTimeout(()=>{
+      document.body.classList.remove('certificate-loading');
+      openPdfReader('uploads/Certificado.pdf');
+      document.body.classList.add('certificate-reader');
+    }, 1400);
+  }
+  // ── navegação anterior/próximo conteúdo ──
+  const navItems = Array.from(document.querySelectorAll('.conteudo[data-open-pdf], .conteudo[data-open-video], .conteudo[data-open-avaliacao]'));
+  let currentContentIndex = -1;
+  // Conteúdo obrigatório: enquanto o item marcado com data-obrigatorio não for
+  // acessado, os conteúdos que vêm depois dele na lista ficam bloqueados.
+  const obrigatorioIndex = navItems.findIndex(item => item.dataset.obrigatorio);
+  function isLocked(i){
+    return obrigatorioIndex >= 0 && i > obrigatorioIndex && !navItems[obrigatorioIndex].classList.contains('checked');
+  }
+  function refreshLocks(){
+    navItems.forEach((item,i)=>item.classList.toggle('locked', isLocked(i)));
+  }
+  refreshLocks();
+  const inlineNavPrev = document.getElementById('inlineNavPrev');
+  const inlineNavNext = document.getElementById('inlineNavNext');
+  const mobileNavPrev = document.getElementById('mobileNavPrev');
+  const mobileNavNext = document.getElementById('mobileNavNext');
+  const resourcePreviewName = document.getElementById('resourcePreviewName');
+  const prevPreviewName = document.getElementById('prevPreviewName');
+  const resourcePreviewLabel = document.querySelector('.right-arrow-resource-area .resource-preview-label');
+  // Com uma avaliação aberta, as mesmas setas de anterior/próximo passam a
+  // navegar pelas questões dela em vez de trocar de conteúdo.
+  function quizApi(){
+    if(!document.body.classList.contains('inline-avaliacao-open')) return null;
+    try{
+      const api = inlineAvaliacaoFrame.contentWindow.quizNav;
+      return (api && api.isActive()) ? api : null;
+    }catch(e){ return null; }
+  }
+  function updateNavButtons(){
+    const quiz = quizApi();
+    const contentAtStart = currentContentIndex <= 0;
+    const contentAtEnd = currentContentIndex < 0 || currentContentIndex >= navItems.length - 1;
+    const nextLocked = isLocked(currentContentIndex + 1);
+    // No quiz: "anterior" volta uma questão (ou sai para o conteúdo anterior na 1ª)
+    // e "próximo" só libera depois de responder.
+    const atStart = quiz ? (!quiz.canPrev() && contentAtStart) : contentAtStart;
+    const atEnd = quiz ? !quiz.canNext() : (contentAtEnd || nextLocked);
+    // No último conteúdo, aberto pela trilha: "Próximo" vira "Concluir treinamento"
+    // (gera o certificado e, ao fechar, leva direto para a tela da trilha).
+    const showFinish = contentAtEnd && currentContentIndex >= 0 && !quiz && abertoPelaTrilha;
+    inlineNavPrev.disabled = atStart;
+    inlineNavNext.disabled = showFinish ? false : atEnd;
+    if(mobileNavPrev) mobileNavPrev.disabled = atStart;
+    if(mobileNavNext){
+      // No topo a seta é sempre redonda, sem texto — no último conteúdo ela
+      // continua sendo o "Concluir treinamento", só que pelo aria-label.
+      mobileNavNext.disabled = showFinish ? false : atEnd;
+      mobileNavNext.setAttribute('aria-label', showFinish ? 'Concluir treinamento' : 'Próximo conteúdo');
+    }
+    if(resourcePreviewLabel) resourcePreviewLabel.textContent = showFinish ? 'Você chegou ao fim' : 'Próximo conteúdo';
+    if(resourcePreviewName){
+      const nextItem = navItems[currentContentIndex + 1];
+      resourcePreviewName.textContent = showFinish
+        ? 'Concluir treinamento'
+        : quiz
+          ? quiz.nextLabel()
+          : (nextItem?.querySelector('.cc-name')?.textContent.trim() || '—');
+    }
+    if(prevPreviewName){
+      const prevItem = navItems[currentContentIndex - 1];
+      prevPreviewName.textContent = (quiz && quiz.canPrev())
+        ? quiz.prevLabel()
+        : (prevItem?.querySelector('.cc-name')?.textContent.trim() || '—');
+    }
+  }
+  // Chamado pela avaliação embutida sempre que o estado dela muda.
+  window.syncQuizNav = updateNavButtons;
+  function handleFinishTraining(){
+    concludingTraining = true;
+    readerBack.setAttribute('aria-label', 'Voltar para a trilha');
+    if(readerBackLabel) readerBackLabel.textContent = 'Voltar para a trilha';
+    updateReaderAdvance();
+    openCertificateFlow();
+  }
+  function goPrevContent(){
+    const quiz = quizApi();
+    if(quiz && quiz.canPrev()){ quiz.prev(); return; }
+    openContentByIndex(currentContentIndex - 1);
+  }
+  function goNextContent(){
+    const quiz = quizApi();
+    if(quiz){ if(quiz.canNext()) quiz.next(); return; }
+    const contentAtEnd = currentContentIndex >= 0 && currentContentIndex >= navItems.length - 1;
+    if(contentAtEnd && abertoPelaTrilha){ handleFinishTraining(); return; }
+    openContentByIndex(currentContentIndex + 1);
+  }
+  // Marca o conteúdo como acessado: some com "Não iniciado" e mostra os
+  // círculos de Progresso/Aproveitamento — disparado por qualquer forma de
+  // abrir (clique na sidebar, setas de anterior/próximo, barra mobile).
+  function markContentAccessed(item){
+    if(!item || item.classList.contains('checked')) return;
+    item.classList.add('checked');
+    const status = item.querySelector('.cc-status');
+    const ccMid = item.querySelector('.cc-mid');
+    if(status?.classList.contains('muted') && !item.querySelector('.pa')){
+      const type = item.querySelector('.cc-type')?.textContent.trim();
+      status.textContent = (type === 'Treinamento' || type === 'Avaliação') ? 'Aprovado' : 'Visualizado';
+      status.classList.replace('muted','approved');
+      const pa = document.createElement('div');
+      pa.className = 'pa pa-new';
+      pa.dataset.dynamic = '1';
+      pa.innerHTML = '<span class="pa-item" style="--pct:100"><span class="lab" title="Progresso: 100%">P</span><span class="pa-pie filling">100%</span></span><span class="pa-item" style="--pct:100"><span class="lab" title="Aproveitamento: 100%">A</span><span class="pa-pie filling">100%</span></span>';
+      ccMid.insertBefore(pa, ccMid.firstChild);
+    }
+    refreshLocks();
+  }
+  function openContentByIndex(i){
+    const item = navItems[i];
+    if(!item) return;
+    currentContentIndex = i;
+    navItems.forEach(el=>el.classList.toggle('active', el === item));
+    markContentAccessed(item);
+    const title = item.querySelector('.cc-name')?.textContent.trim();
+    if(item.dataset.openPdf) openInlinePdf(item.dataset.openPdf, title);
+    else if(item.dataset.openVideo) openInlineVideo(item.dataset.openVideo, title);
+    else if(item.dataset.openAvaliacao) openInlineAvaliacao(item.dataset.openAvaliacao, title);
+    updateNavButtons();
+  }
+  const inlineReaderBack = document.getElementById('inlineReaderBack');
+  if(inlineReaderBack) inlineReaderBack.addEventListener('click', closeInlineMedia);
+  inlineNavPrev.addEventListener('click', goPrevContent);
+  inlineNavNext.addEventListener('click', goNextContent);
+  if(mobileNavPrev) mobileNavPrev.addEventListener('click', goPrevContent);
+  if(mobileNavNext) mobileNavNext.addEventListener('click', goNextContent);
+
+  document.querySelectorAll('[data-open-pdf], [data-open-video], [data-open-avaliacao]').forEach(item=>{
+    item.addEventListener('click',()=>{
+      const i = navItems.indexOf(item);
+      if(isLocked(i)){ openLockedModal(); return; }
+      openContentByIndex(i);
+    });
+    item.addEventListener('keydown',e=>{
+      if(e.key === 'Enter' || e.key === ' '){
+        e.preventDefault();
+        const i = navItems.indexOf(item);
+        if(isLocked(i)){ openLockedModal(); return; }
+        openContentByIndex(i);
+      }
+    });
+  });
+  readerBack.addEventListener('click', closePdfReader);
+  certificateClose.addEventListener('click', closeCertificateModal);
+
+  // Modal "continuar de onde parou" — exibido sempre que o treinamento carrega.
+  const resumeOverlay = document.getElementById('resumeOverlay');
+  const resumeYes = document.getElementById('resumeYes');
+  const resumeNo = document.getElementById('resumeNo');
+  function closeResumeModal(){ if(resumeOverlay) resumeOverlay.classList.remove('show'); }
+  if(resumeYes) resumeYes.addEventListener('click', closeResumeModal);
+  if(resumeNo) resumeNo.addEventListener('click', ()=>{
+    closeResumeModal();
+    try{ localStorage.removeItem('lector-treinamento-tab'); }catch(e){}
+    activate('descricao');
+    openContentByIndex(0);
+  });
+
+  // Modal "acesso não permitido" — exibido ao clicar em conteúdo obrigatório bloqueado.
+  const lockedOverlay = document.getElementById('lockedOverlay');
+  const lockedClose = document.getElementById('lockedClose');
+  const lockedCancel = document.getElementById('lockedCancel');
+  function openLockedModal(){ if(lockedOverlay) lockedOverlay.classList.add('show'); }
+  function closeLockedModal(){ if(lockedOverlay) lockedOverlay.classList.remove('show'); }
+  if(lockedClose) lockedClose.addEventListener('click', closeLockedModal);
+  if(lockedCancel) lockedCancel.addEventListener('click', closeLockedModal);
+  if(lockedOverlay) lockedOverlay.addEventListener('click', (e)=>{
+    if(e.target === lockedOverlay) closeLockedModal();
+  });
+  // Treinamento aberto pela trilha: o pai (index.html, a trilha) expõe closeTraining.
+  // Detectamos pelo pai em vez da query string porque servidores com "clean URLs"
+  // redirecionam /treinamento.html?x → /treinamento e descartam a query.
+  const abertoPelaTrilha = (()=>{
+    try{ return window !== window.top && typeof window.parent.closeTraining === 'function'; }
+    catch(e){ return false; }
+  })();
+  const topbarTrainingTitle = document.getElementById('topbarTrainingTitle');
+  const topbarVoltarTrilha = document.getElementById('topbarVoltarTrilha');
+  if(abertoPelaTrilha){
+    const titulo = window.parent.trainingTitleForFrame
+      || new URLSearchParams(location.search).get('trainingtitle');
+    if(topbarTrainingTitle && titulo) topbarTrainingTitle.textContent = titulo;
+    if(topbarVoltarTrilha){
+      topbarVoltarTrilha.style.display = '';
+      topbarVoltarTrilha.addEventListener('click', ()=>window.parent.closeTraining());
+    }
+  }
+  // Seta de "Próximo conteúdo" na tela do certificado — só faz sentido
+  // quando o treinamento foi aberto pela trilha, pra ir direto pro próximo
+  // conteúdo dela.
+  const readerAdvanceArea = document.querySelector('.reader-advance-area');
+  const readerAdvance = document.getElementById('readerAdvance');
+  const readerAdvanceLabel = document.getElementById('readerAdvanceLabel');
+  const readerAdvanceName = document.getElementById('readerAdvanceName');
+  const readerTopAdvance = document.getElementById('readerTopAdvance');
+  if(readerAdvanceArea && abertoPelaTrilha) readerAdvanceArea.classList.add('show');
+  function nextTrilhaContentLabel(){
+    try{
+      if(window !== window.top && typeof window.parent.nextContentLabel === 'function'){
+        return window.parent.nextContentLabel();
+      }
+    }catch(e){}
+    return null;
+  }
+  // Sem próximo conteúdo na trilha: este é o último treinamento, então a seta
+  // vira o botão de encerrar a trilha e abrir o certificado dela.
+  function updateReaderAdvance(){
+    if(!readerAdvance) return;
+    const label = nextTrilhaContentLabel();
+    const isTrilhaEnd = !label;
+    readerAdvance.disabled = false;
+    readerAdvance.setAttribute('aria-label', isTrilhaEnd ? 'Finalizar trilha' : 'Próximo conteúdo');
+    if(readerAdvanceLabel) readerAdvanceLabel.textContent = isTrilhaEnd ? 'Você concluiu a trilha' : 'Próximo conteúdo';
+    if(readerAdvanceName) readerAdvanceName.textContent = isTrilhaEnd ? 'Finalizar trilha' : label;
+    // Botão redondo do topo (mobile): só aparece quando há um próximo
+    // conteúdo de verdade — no fim da trilha, quem finaliza é o botão
+    // "Voltar para a trilha" + "Finalizar trilha" da barra lateral.
+    if(readerTopAdvance) readerTopAdvance.classList.toggle('has-next', !isTrilhaEnd);
+  }
+  function goToNextTrilhaContent(){
+    const label = nextTrilhaContentLabel();
+    document.body.classList.remove('reader-open');
+    resetReader();
+    concludingTraining = false;
+    readerBack.setAttribute('aria-label', 'Voltar para o treinamento');
+    if(readerBackLabel) readerBackLabel.textContent = 'Voltar para o treinamento';
+    try{
+      if(window === window.top) return;
+      if(label && typeof window.parent.advanceAfterTraining === 'function'){
+        window.parent.advanceAfterTraining();
+      } else if(!label && typeof window.parent.finishTrilha === 'function'){
+        window.parent.finishTrilha();
+      }
+    }catch(e){}
+  }
+  // Antes de avançar, confirma com o usuário (igual ao fluxo de matrícula
+  // do Lector Live).
+  const confirmAdvanceOverlay = document.getElementById('confirmAdvanceOverlay');
+  const confirmAdvanceText = document.getElementById('confirmAdvanceText');
+  const confirmAdvanceYes = document.getElementById('confirmAdvanceYes');
+  const confirmAdvanceNo = document.getElementById('confirmAdvanceNo');
+  function openConfirmAdvance(){
+    if(!confirmAdvanceOverlay) return;
+    const isTrilhaEnd = !nextTrilhaContentLabel();
+    if(confirmAdvanceText){
+      confirmAdvanceText.textContent = isTrilhaEnd
+        ? 'Você tem certeza que deseja finalizar a trilha?'
+        : 'Você será direcionado para o próximo conteúdo da trilha. Deseja continuar?';
+    }
+    if(confirmAdvanceYes) confirmAdvanceYes.textContent = isTrilhaEnd ? 'Finalizar trilha' : 'Confirmar';
+    confirmAdvanceOverlay.classList.add('show');
+  }
+  function closeConfirmAdvance(){ if(confirmAdvanceOverlay) confirmAdvanceOverlay.classList.remove('show'); }
+  if(readerAdvance) readerAdvance.addEventListener('click', openConfirmAdvance);
+  if(readerTopAdvance) readerTopAdvance.addEventListener('click', openConfirmAdvance);
+  if(confirmAdvanceYes) confirmAdvanceYes.addEventListener('click', ()=>{
+    closeConfirmAdvance();
+    goToNextTrilhaContent();
+  });
+  if(confirmAdvanceNo) confirmAdvanceNo.addEventListener('click', closeConfirmAdvance);
+  if(confirmAdvanceOverlay) confirmAdvanceOverlay.addEventListener('click', (e)=>{
+    if(e.target === confirmAdvanceOverlay) closeConfirmAdvance();
+  });
+  const sideMobileBack = document.getElementById('sideMobileBack');
+  if(sideMobileBack) sideMobileBack.addEventListener('click', ()=>{
+    if(window !== window.top && typeof window.parent.closeTraining === 'function'){
+      window.parent.closeTraining();
+    }
+  });
+
+  // ── desempenho dos conteúdos ──
+  // Lido direto do DOM (sem etapas aqui — o treinamento é uma lista única de
+  // conteúdos), pra acompanhar em tempo real conforme o usuário avança.
+  const STATUS_LABELS = { approved:'Aprovado', failed:'Reprovado', progress:'Em andamento', blocked:'Conteúdo bloqueado', muted:'Não visualizado' };
+  let PERF_CONTEUDOS = [];
+
+  // Progresso (1º pa-item, "P") e Aproveitamento (2º pa-item, "A") de um
+  // .conteudo — 0 se ainda não iniciado.
+  function contentPct(el, idx){
+    const item = el.querySelectorAll('.pa-item')[idx];
+    const pct = item?.style.getPropertyValue('--pct');
+    return pct ? (parseInt(pct, 10) || 0) : 0;
+  }
+
+  function contentStatusClass(el){
+    const st = el.querySelector('.cc-status');
+    const cls = st && Array.from(st.classList).find(c=>c!=='cc-status');
+    return cls || 'muted';
+  }
+
+  // "01:30:00" -> "1h30" · "00:45:00" -> "45min"
+  function formatCarga(hms){
+    const m = /^(\d{2}):(\d{2}):\d{2}$/.exec(hms || '');
+    if(!m) return hms || '—';
+    const h = parseInt(m[1], 10), min = parseInt(m[2], 10);
+    if(h > 0) return h + 'h' + (min > 0 ? String(min).padStart(2,'0') : '');
+    return min + 'min';
+  }
+
+  function renderPerformanceRow(el, idx){
+    const statusClass = contentStatusClass(el);
+    const statusText = el.querySelector('.cc-status')?.textContent.trim() || STATUS_LABELS[statusClass];
+    const progresso = contentPct(el, 0);
+    const aproveitamento = contentPct(el, 1);
+    const name = el.querySelector('.cc-name')?.textContent.trim() || '';
+    const type = el.querySelector('.cc-type')?.textContent.trim() || '';
+    const peso = el.dataset.peso || '—';
+    const carga = el.dataset.carga || '';
+    const actionsHTML = type === 'Avaliação'
+      ? '<button type="button" class="perf-action-view" data-perf-idx="'+idx+'" title="Visualizar avaliação"><i class="ui-icon icon-view" aria-hidden="true"></i></button>'
+      : '';
+    return '<div class="perf-row">'
+      + '<div class="perf-row-name" title="'+name+'">'+name+'</div>'
+      + '<div class="perf-row-type">'+type+'</div>'
+      + '<div class="perf-row-peso" title="Peso: '+peso+'">'+peso+'</div>'
+      + '<div class="perf-row-carga" title="Carga horária: '+(carga||'—')+'">'+formatCarga(carga)+'</div>'
+      + '<div class="perf-row-metric">'
+        + '<div class="perf-metric-line line-p" title="Progresso: '+progresso+'%"><span class="perf-metric-lbl">Progresso</span><div class="perf-row-bar"><i data-target="'+progresso+'%" style="width:0%"></i></div><span class="perf-row-pct">'+progresso+'%</span></div>'
+        + '<div class="perf-metric-line line-a" title="Aproveitamento: '+aproveitamento+'%"><span class="perf-metric-lbl">Aproveitamento</span><div class="perf-row-bar"><i class="'+statusClass+'" data-target="'+aproveitamento+'%" style="width:0%"></i></div><span class="perf-row-pct">'+aproveitamento+'%</span></div>'
+      + '</div>'
+      + '<div class="perf-row-status '+statusClass+'">'+statusText+'</div>'
+      + '<div class="perf-row-actions">'+actionsHTML+'</div>'
+      + '</div>';
+  }
+
+  const PERF_HEAD = '<div class="perf-row perf-row-head">'
+    + '<div class="perf-row-name">Conteúdos</div>'
+    + '<div class="perf-row-type">Tipo</div>'
+    + '<div class="perf-row-peso">Peso</div>'
+    + '<div class="perf-row-carga">Carga</div>'
+    + '<div class="perf-row-metric"></div>'
+    + '<div class="perf-row-status">Status</div>'
+    + '<div class="perf-row-actions">Ações</div>'
+    + '</div>';
+
+  function renderPerformance(){
+    const body = document.getElementById('perfBody');
+    if(!body) return;
+    PERF_CONTEUDOS = Array.from(document.querySelectorAll('.conteudos-lista .conteudo'));
+    const rowsHTML = PERF_CONTEUDOS.map(renderPerformanceRow).join('');
+    body.innerHTML = PERF_HEAD + '<div class="perf-rows">'+rowsHTML+'</div>';
+
+    // Animação de preenchimento — em cascata.
+    requestAnimationFrame(()=>requestAnimationFrame(()=>{
+      body.querySelectorAll('.perf-row-bar i').forEach((bar,idx)=>{
+        bar.style.transitionDelay = Math.min(idx*12, 500)+'ms';
+        bar.style.width = bar.dataset.target;
+      });
+    }));
+  }
+
+  document.getElementById('perfBody')?.addEventListener('click', e=>{
+    const btn = e.target.closest('.perf-action-view');
+    if(!btn) return;
+    const el = PERF_CONTEUDOS[parseInt(btn.dataset.perfIdx, 10)];
+    if(el) el.click();
+  });
+
+  // ── fórum: dados iniciais das publicações ──
+  const FORUM_AVATAR_STYLES = {
+    teal:{bg:'var(--teal-light)', color:'var(--teal)'},
+    navy:{bg:'var(--navy-light)', color:'var(--navy)'},
+    green:{bg:'var(--green-light)', color:'var(--green)'},
+    warn:{bg:'var(--warn-light)', color:'var(--warn)'},
+    orange:{bg:'var(--orange-subtle)', color:'var(--orange-dark)'}
+  };
+  const forumPosts = {
+    geral: [
+      { avatar:'LR', style:'teal', name:'Lia do RH', date:'terça-feira, 11/08', text:'Não esqueça de compartilhar sua experiência! Sua opinião é fundamental para tornarmos esse treinamento cada vez melhor.', image:'uploads/trail-automation-cover.png' },
+      { avatar:'MO', style:'navy', name:'Marcos Oliveira', date:'segunda-feira, 10/08', text:'Pessoal, alguém mais teve dúvida na etapa de classificação de chamados? Fiquei em dúvida sobre qual prioridade usar em cada caso.' }
+    ],
+    praticas: [
+      { avatar:'AL', style:'green', name:'Ana Luiza Mello', date:'quinta-feira, 06/08', text:'Uma dica que uso bastante: sempre confirmar o problema com o cliente antes de encerrar o chamado. Evita reabertura e retrabalho.' }
+    ],
+    feedback: [
+      { avatar:'RS', style:'warn', name:'Dr. Roberto Silveira', date:'sexta-feira, 14/08', text:'Treinamento muito completo! A parte de diagnóstico de problemas foi a que mais me ajudou no dia a dia de suporte.' }
+    ]
+  };
+
+  // ── fórum: feed de publicações ──
+  const forumFeed = document.getElementById('forumFeed');
+  function renderForumFeed(key){
+    if(!forumFeed) return;
+    const posts = forumPosts[key] || [];
+    if(!posts.length){
+      forumFeed.innerHTML = '<div class="forum-feed-empty">Nenhuma publicação ainda. Seja o primeiro a compartilhar algo por aqui.</div>';
+      return;
+    }
+    const st = k=>FORUM_AVATAR_STYLES[k] || FORUM_AVATAR_STYLES.orange;
+    forumFeed.innerHTML = posts.map(p=>{
+      const s = st(p.style);
+      return '<article class="forum-post">'
+        + '<div class="forum-post-head">'
+        + '<div class="forum-post-avatar" style="background:'+s.bg+';color:'+s.color+'">'+p.avatar+'</div>'
+        + '<div><div class="forum-post-name">'+p.name+'</div><div class="forum-post-date">'+p.date+'</div></div>'
+        + '</div>'
+        + (p.text ? '<div class="forum-post-text">'+p.text+'</div>' : '')
+        + (p.image ? '<div class="forum-post-image"><img src="'+p.image+'" alt=""></div>' : '')
+        + '</article>';
+    }).join('');
+  }
+
+  // ── fórum: composer (texto + imagem) ──
+  const forumInput = document.getElementById('forumInput');
+  const forumPublish = document.getElementById('forumPublish');
+  const forumImageBtn = document.getElementById('forumImageBtn');
+  const forumImageInput = document.getElementById('forumImageInput');
+  const forumImagePreview = document.getElementById('forumImagePreview');
+  const forumImagePreviewImg = document.getElementById('forumImagePreviewImg');
+  const forumImageRemove = document.getElementById('forumImageRemove');
+  let forumPendingImage = null;
+  let currentForumKey = 'geral';
+  function updatePublishState(){
+    if(forumPublish) forumPublish.disabled = forumInput.value.trim()==='' && !forumPendingImage;
+  }
+  function clearForumImage(){
+    forumPendingImage = null;
+    if(forumImageInput) forumImageInput.value = '';
+    if(forumImagePreview) forumImagePreview.classList.remove('show');
+    if(forumImagePreviewImg) forumImagePreviewImg.src = '';
+  }
+  if(forumInput && forumPublish){
+    forumInput.addEventListener('input', updatePublishState);
+  }
+  if(forumImageBtn && forumImageInput){
+    forumImageBtn.addEventListener('click', ()=> forumImageInput.click());
+    forumImageInput.addEventListener('change', ()=>{
+      const file = forumImageInput.files && forumImageInput.files[0];
+      if(!file) return;
+      const reader = new FileReader();
+      reader.onload = ()=>{
+        forumPendingImage = reader.result;
+        forumImagePreviewImg.src = forumPendingImage;
+        forumImagePreview.classList.add('show');
+        updatePublishState();
+      };
+      reader.readAsDataURL(file);
+    });
+  }
+  if(forumImageRemove){
+    forumImageRemove.addEventListener('click', ()=>{ clearForumImage(); updatePublishState(); });
+  }
+  if(forumPublish){
+    forumPublish.addEventListener('click', ()=>{
+      if(forumPublish.disabled) return;
+      const text = forumInput.value.trim();
+      if(!text && !forumPendingImage) return;
+      if(!forumPosts[currentForumKey]) forumPosts[currentForumKey] = [];
+      const now = new Date();
+      const weekday = now.toLocaleDateString('pt-BR', { weekday:'long' });
+      const dd = String(now.getDate()).padStart(2,'0');
+      const mm = String(now.getMonth()+1).padStart(2,'0');
+      forumPosts[currentForumKey].unshift({
+        avatar:'CG', style:'orange', name:'Você', date: weekday+', '+dd+'/'+mm+' · agora',
+        text: text, image: forumPendingImage
+      });
+      renderForumFeed(currentForumKey);
+      forumInput.value = '';
+      clearForumImage();
+      updatePublishState();
+    });
+  }
+
+  // ── fórum: carrossel de fóruns do treinamento ──
+  const forumCarousel = document.getElementById('forumCarousel');
+  const forumActiveName = document.getElementById('forumActiveName');
+  function setActiveForumChip(chip){
+    forumCarousel.querySelectorAll('.forum-chip[data-forum]').forEach(c=>c.classList.remove('active'));
+    chip.classList.add('active');
+    currentForumKey = chip.dataset.forum;
+    if(forumActiveName) forumActiveName.textContent = chip.querySelector('span').textContent;
+    if(forumInput) forumInput.value='';
+    clearForumImage();
+    updatePublishState();
+    renderForumFeed(currentForumKey);
+  }
+  if(forumCarousel){
+    forumCarousel.addEventListener('click', e=>{
+      const chip = e.target.closest('.forum-chip[data-forum]');
+      if(chip) setActiveForumChip(chip);
+    });
+  }
+  renderForumFeed(currentForumKey);
+
+  // ── chat com tutor ──
+  const TUTORES = {
+    roberto: { nome:'Dr. Roberto Silveira', status:'online', style:'warn', iniciais:'RS',
+      mensagens:[
+        { texto:'Bom dia! Ficou alguma dúvida na etapa de Gestão de Fluxos?', hora:'09:12' },
+        { texto:'Bom dia! Fiquei com uma dúvida sobre a priorização dos chamados.', hora:'09:15', propria:true },
+        { texto:'Consegue me mandar o print da tela que você está vendo?', hora:'09:16' },
+        { texto:'Consegui entender, muito obrigado!', hora:'09:20', propria:true }
+      ] },
+    ana: { nome:'Ana Luiza Mello', status:'offline', style:'green', iniciais:'AL',
+      mensagens:[
+        { texto:'Oi! Vi que você concluiu a avaliação de Comunicação com o cliente, parabéns!', hora:'ontem' },
+        { texto:'Obrigado! Foi bem tranquila.', hora:'ontem', propria:true },
+        { texto:'Qualquer dúvida nas próximas etapas me chama por aqui.', hora:'ontem' }
+      ] },
+    marcos: { nome:'Marcos Oliveira', status:'online', style:'navy', iniciais:'MO',
+      mensagens:[
+        { texto:'Fala! Ficou tudo certo com o acesso à Minha Área?', hora:'14:02' },
+        { texto:'Ficou sim, valeu pela ajuda de mais cedo!', hora:'14:05', propria:true },
+        { texto:'Show, qualquer coisa é só chamar.', hora:'14:06' }
+      ] }
+  };
+  let tutorChatAtivo = null;
+  const tutorChatAvatar = document.getElementById('tutorChatAvatar');
+  const tutorChatName = document.getElementById('tutorChatName');
+  const tutorChatStatus = document.getElementById('tutorChatStatus');
+  const tutorChatMessages = document.getElementById('tutorChatMessages');
+  const tutorChatInput = document.getElementById('tutorChatInput');
+  const tutorChatSend = document.getElementById('tutorChatSend');
+  const tutorChatBack = document.getElementById('tutorChatBack');
+  function renderTutorChatMessages(){
+    const t = TUTORES[tutorChatAtivo];
+    if(!t || !tutorChatMessages) return;
+    tutorChatMessages.innerHTML = '<div class="tutor-chat-day"><span>Hoje</span></div>'
+      + t.mensagens.map(m=>
+          '<div class="tutor-chat-row'+(m.propria ? ' own' : '')+'">'
+          + '<div class="tutor-chat-bubble"><div class="tutor-chat-text">'+m.texto+'</div><div class="tutor-chat-time">'+m.hora+'</div></div>'
+          + '</div>'
+        ).join('');
+    tutorChatMessages.scrollTop = tutorChatMessages.scrollHeight;
+  }
+  function openTutorChat(id){
+    const t = TUTORES[id];
+    if(!t) return;
+    tutorChatAtivo = id;
+    const s = FORUM_AVATAR_STYLES[t.style] || FORUM_AVATAR_STYLES.orange;
+    tutorChatAvatar.style.background = s.color;
+    tutorChatAvatar.style.color = '#fff';
+    tutorChatAvatar.textContent = t.iniciais;
+    tutorChatAvatar.classList.toggle('online', t.status==='online');
+    tutorChatName.textContent = t.nome;
+    tutorChatStatus.textContent = t.status==='online' ? 'Online agora' : 'Offline';
+    tutorChatStatus.classList.toggle('online', t.status==='online');
+    renderTutorChatMessages();
+    document.body.classList.add('tutor-chat-open');
+    tutorChatInput.value = '';
+    tutorChatSend.disabled = true;
+  }
+  function closeTutorChat(){
+    document.body.classList.remove('tutor-chat-open');
+    tutorChatAtivo = null;
+  }
+  document.querySelectorAll('.tutor-btn[data-tutor]').forEach(btn=>{
+    btn.addEventListener('click', ()=> openTutorChat(btn.dataset.tutor));
+  });
+  tutorChatBack?.addEventListener('click', closeTutorChat);
+  tutorChatInput?.addEventListener('input', ()=>{ tutorChatSend.disabled = tutorChatInput.value.trim()===''; });
+  function enviarMensagemTutor(){
+    const texto = tutorChatInput.value.trim();
+    if(!texto || !tutorChatAtivo) return;
+    const hora = new Date().toLocaleTimeString('pt-BR', { hour:'2-digit', minute:'2-digit' });
+    TUTORES[tutorChatAtivo].mensagens.push({ texto, hora, propria:true });
+    renderTutorChatMessages();
+    tutorChatInput.value = '';
+    tutorChatSend.disabled = true;
+  }
+  tutorChatSend?.addEventListener('click', enviarMensagemTutor);
+  tutorChatInput?.addEventListener('keydown', e=>{ if(e.key==='Enter') enviarMensagemTutor(); });
+
+  // ── fórum: filtro por período (popover + calendário) ──
+  const forumDateFilterBtn = document.getElementById('forumDateFilterBtn');
+  const forumDatePopover = document.getElementById('forumDatePopover');
+  const MONTH_NAMES = ['Janeiro','Fevereiro','Março','Abril','Maio','Junho','Julho','Agosto','Setembro','Outubro','Novembro','Dezembro'];
+  function buildCalendar(container, month, selected, onSelect){
+    const year = month.getFullYear(), mon = month.getMonth();
+    const startDow = new Date(year, mon, 1).getDay();
+    const daysInMonth = new Date(year, mon+1, 0).getDate();
+    const today = new Date(); today.setHours(0,0,0,0);
+    let html = '<div class="fdp-cal-head">'
+      + '<button type="button" class="fdp-cal-nav" data-nav="-1"><i class="ui-icon icon-left-open" aria-hidden="true"></i></button>'
+      + '<span>'+MONTH_NAMES[mon]+' '+year+'</span>'
+      + '<button type="button" class="fdp-cal-nav" data-nav="1"><i class="ui-icon icon-right-open" aria-hidden="true"></i></button>'
+      + '</div><div class="fdp-cal-grid">';
+    ['D','S','T','Q','Q','S','S'].forEach(d=>{ html += '<div class="fdp-cal-dow">'+d+'</div>'; });
+    for(let i=0;i<startDow;i++){ html += '<div class="fdp-cal-day empty"></div>'; }
+    for(let d=1; d<=daysInMonth; d++){
+      const dateObj = new Date(year, mon, d);
+      let cls = 'fdp-cal-day';
+      if(dateObj.getTime()===today.getTime()) cls += ' today';
+      if(selected && dateObj.getTime()===selected.getTime()) cls += ' selected';
+      html += '<div class="'+cls+'" data-day="'+d+'">'+d+'</div>';
+    }
+    html += '</div>';
+    container.innerHTML = html;
+    container.querySelector('[data-nav="-1"]').addEventListener('click', e=>{
+      e.stopPropagation(); month.setMonth(month.getMonth()-1); buildCalendar(container, month, selected, onSelect);
+    });
+    container.querySelector('[data-nav="1"]').addEventListener('click', e=>{
+      e.stopPropagation(); month.setMonth(month.getMonth()+1); buildCalendar(container, month, selected, onSelect);
+    });
+    container.querySelectorAll('.fdp-cal-day[data-day]').forEach(el=>{
+      el.addEventListener('click', e=>{ e.stopPropagation(); onSelect(new Date(year, mon, parseInt(el.dataset.day,10))); });
+    });
+  }
+  function closeAllForumCalendars(){
+    forumDatePopover?.querySelectorAll('.fdp-calendar.open').forEach(c=>c.classList.remove('open'));
+    forumDatePopover?.querySelectorAll('.fdp-input.open').forEach(i=>i.classList.remove('open'));
+  }
+  const forumDateFilterLabel = document.getElementById('forumDateFilterLabel');
+  const forumDateFilterDefaultLabel = forumDateFilterLabel ? forumDateFilterLabel.textContent : 'Filtrar por data';
+  const forumDateFieldStates = {};
+  function fmtDate(date){
+    const dd = String(date.getDate()).padStart(2,'0');
+    const mm = String(date.getMonth()+1).padStart(2,'0');
+    return dd+'/'+mm+'/'+date.getFullYear();
+  }
+  if(forumDateFilterBtn && forumDatePopover){
+    forumDatePopover.querySelectorAll('.fdp-field').forEach(field=>{
+      const input = field.querySelector('.fdp-input');
+      const valueEl = field.querySelector('.fdp-value');
+      const calEl = field.querySelector('.fdp-calendar');
+      const state = { month: new Date(), selected: null };
+      forumDateFieldStates[field.dataset.field] = state;
+      const render = ()=> buildCalendar(calEl, state.month, state.selected, date=>{
+        state.selected = date;
+        valueEl.textContent = fmtDate(date);
+        input.classList.add('filled');
+        calEl.classList.remove('open');
+        input.classList.remove('open');
+      });
+      input.addEventListener('click', e=>{
+        e.stopPropagation();
+        const willOpen = !calEl.classList.contains('open');
+        closeAllForumCalendars();
+        if(willOpen){ render(); calEl.classList.add('open'); input.classList.add('open'); }
+      });
+    });
+    forumDateFilterBtn.addEventListener('click', e=>{
+      e.stopPropagation();
+      forumDatePopover.classList.toggle('open');
+      forumDateFilterBtn.classList.toggle('open', forumDatePopover.classList.contains('open'));
+      if(!forumDatePopover.classList.contains('open')) closeAllForumCalendars();
+    });
+    document.getElementById('fdpCancel')?.addEventListener('click', e=>{
+      e.stopPropagation();
+      forumDatePopover.classList.remove('open');
+      forumDateFilterBtn.classList.remove('open');
+      closeAllForumCalendars();
+    });
+    document.getElementById('fdpConfirm')?.addEventListener('click', e=>{
+      e.stopPropagation();
+      forumDatePopover.classList.remove('open');
+      forumDateFilterBtn.classList.remove('open');
+      closeAllForumCalendars();
+      const inicio = forumDateFieldStates.inicial?.selected;
+      const fim = forumDateFieldStates.final?.selected;
+      if(forumDateFilterLabel){
+        if(inicio && fim) forumDateFilterLabel.textContent = fmtDate(inicio)+' – '+fmtDate(fim);
+        else if(inicio) forumDateFilterLabel.textContent = fmtDate(inicio);
+        else forumDateFilterLabel.textContent = forumDateFilterDefaultLabel;
+      }
+      forumDateFilterBtn.classList.toggle('filled', !!(inicio || fim));
+    });
+    document.addEventListener('click', ()=>{
+      forumDatePopover.classList.remove('open');
+      forumDateFilterBtn.classList.remove('open');
+      closeAllForumCalendars();
+    });
+    forumDatePopover.addEventListener('click', e=>e.stopPropagation());
+  }
+
+  // ── init ──
+  renderPerformance();
+  document.querySelectorAll('.ctico').forEach(el=>{el.removeAttribute('style');el.innerHTML='<i class="ui-icon icon-checkbox-2026" aria-hidden="true"></i>';});
+  // A aba salva so vale se ainda existir nesta tela — caso contrario nenhuma aba
+  // ficaria ativa e o painel de conteudo abriria vazio.
+  let saved='descricao';
+  try{ saved = localStorage.getItem('lector-treinamento-tab') || 'descricao'; }catch(e){}
+  if(![...tabs].some(t=>t.dataset.tab===saved)) saved='descricao';
+  activate(saved);
+  openContentByIndex(0);
+</script>
+</body>
+</html>

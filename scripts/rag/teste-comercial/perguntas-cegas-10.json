@@ -1,0 +1,219 @@
+{
+ "descricao": "Leva CEGA 10 (2026-09-18): escrita antes do protótipo de busca semântica; só para medir.",
+ "casos": [
+  {
+   "id": "CX01",
+   "pergunta": "Oi, sou gerente de pessoas numa rede de farmácias com 70 lojas e preciso padronizar o atendimento dos balconistas. Vocês conseguem ajudar?",
+   "faq": [
+    "sobre-lector",
+    "ferramentas",
+    "vitrines",
+    "trilhas"
+   ]
+  },
+  {
+   "id": "CX02",
+   "pergunta": "quanto sai o pacote completo?",
+   "faq": [
+    "preco"
+   ]
+  },
+  {
+   "id": "CX03",
+   "pergunta": "tem free trial?",
+   "faq": [
+    "teste-gratis"
+   ]
+  },
+  {
+   "id": "CX04",
+   "pergunta": "dá pra marcar uma reunião com vocês amanhã?",
+   "faq": [
+    "demonstracao"
+   ]
+  },
+  {
+   "id": "CX05",
+   "pergunta": "tem algum número pra eu ligar?",
+   "faq": [
+    "falar-humano"
+   ]
+  },
+  {
+   "id": "CX06",
+   "pergunta": "consigo dar aula online sem precisar do zoom?",
+   "faq": [
+    "webconferencia"
+   ]
+  },
+  {
+   "id": "CX07",
+   "pergunta": "fica registrado quanto tempo cada um assistiu da transmissão?",
+   "faq": [
+    "gravacao-presenca"
+   ]
+  },
+  {
+   "id": "CX08",
+   "pergunta": "as perguntas da avaliação podem mudar de ordem pra cada aluno?",
+   "faq": [
+    "avaliacoes"
+   ]
+  },
+  {
+   "id": "CX09",
+   "pergunta": "o certificado tem código de validação?",
+   "faq": [
+    "certificados"
+   ]
+  },
+  {
+   "id": "CX10",
+   "pergunta": "dá pra montar um caminho de cursos obrigatório pro cargo de supervisor?",
+   "faq": [
+    "trilhas"
+   ]
+  },
+  {
+   "id": "CX11",
+   "pergunta": "cada loja pode ter um catálogo de cursos diferente?",
+   "faq": [
+    "vitrines"
+   ]
+  },
+  {
+   "id": "CX12",
+   "pergunta": "o colaborador recebe email antes do curso expirar?",
+   "faq": [
+    "lembretes"
+   ]
+  },
+  {
+   "id": "CX13",
+   "pergunta": "a ia gera um curso inteiro a partir de uma apresentação que eu já tenho?",
+   "faq": [
+    "ia"
+   ]
+  },
+  {
+   "id": "CX14",
+   "pergunta": "vocês garantem que a ia não compartilha nossos dados?",
+   "faq": [
+    "ia-privacidade"
+   ]
+  },
+  {
+   "id": "CX15",
+   "pergunta": "tem ranking e medalha pra quem concluir mais cursos?",
+   "faq": [
+    "engajamento-treinamentos",
+    "gamificacao"
+   ]
+  },
+  {
+   "id": "CX16",
+   "pergunta": "existe um mural onde o pessoal pode postar conquistas?",
+   "faq": [
+    "rede-social"
+   ]
+  },
+  {
+   "id": "CX17",
+   "pergunta": "consigo registrar o plano de desenvolvimento de cada liderado?",
+   "faq": [
+    "talentos-pdi"
+   ]
+  },
+  {
+   "id": "CX18",
+   "pergunta": "dá pra guardar as normas internas com controle de versão?",
+   "faq": [
+    "documentos"
+   ]
+  },
+  {
+   "id": "CX19",
+   "pergunta": "o pessoal consegue fazer os cursos no celular sem instalar nada da play store?",
+   "faq": [
+    "app-mobile"
+   ]
+  },
+  {
+   "id": "CX20",
+   "pergunta": "tem api pra conectar com nosso sistema interno?",
+   "faq": [
+    "integracoes"
+   ]
+  },
+  {
+   "id": "CX21",
+   "pergunta": "os servidores têm backup e criptografia?",
+   "faq": [
+    "seguranca-lgpd"
+   ]
+  },
+  {
+   "id": "CX22",
+   "pergunta": "dá pra usar um endereço tipo universidade.nossaempresa.com.br?",
+   "faq": [
+    "white-label"
+   ]
+  },
+  {
+   "id": "CX23",
+   "pergunta": "depois de contratar, tem alguém que acompanha a gente?",
+   "faq": [
+    "suporte"
+   ]
+  },
+  {
+   "id": "CX24",
+   "pergunta": "vocês criam os cursos do zero pra nós?",
+   "faq": [
+    "conteudo-sob-demanda"
+   ]
+  },
+  {
+   "id": "CX25",
+   "pergunta": "estou falando com uma pessoa ou com um bot?",
+   "faq": [
+    "assistente-virtual"
+   ]
+  },
+  {
+   "id": "CX26",
+   "pergunta": "valeu pela ajuda, até mais",
+   "faq": [
+    "agradecimento"
+   ]
+  },
+  {
+   "id": "CX27",
+   "pergunta": "qual o melhor celular pra comprar?",
+   "faq": [
+    "desconhecido"
+   ]
+  },
+  {
+   "id": "CX28",
+   "pergunta": "me ajuda com a lição de matemática do meu filho",
+   "faq": [
+    "desconhecido"
+   ]
+  },
+  {
+   "id": "CX29",
+   "pergunta": "que horas abre o banco?",
+   "faq": [
+    "desconhecido"
+   ]
+  },
+  {
+   "id": "CX30",
+   "pergunta": "vocês consertam ar condicionado?",
+   "faq": [
+    "desconhecido"
+   ]
+  }
+ ]
+}

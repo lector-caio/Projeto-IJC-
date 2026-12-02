@@ -1,0 +1,288 @@
+{
+ "descricao": "Leva CEGA 12 (2026-09-18): 40 perguntas escritas antes de ver resultados; só para medir o critério de nota 10.",
+ "casos": [
+  {
+   "id": "CZ01",
+   "pergunta": "Bom dia, sou diretora de RH de um grupo hoteleiro com 1200 colaboradores em 8 hotéis. Queremos uma plataforma para treinar as equipes de recepção e governança. Como funciona?",
+   "faq": [
+    "sobre-lector",
+    "ferramentas",
+    "vitrines"
+   ]
+  },
+  {
+   "id": "CZ02",
+   "pergunta": "quanto custa mais ou menos pra 1000 usuários?",
+   "faq": [
+    "preco"
+   ]
+  },
+  {
+   "id": "CZ03",
+   "pergunta": "vcs tem teste grátis de 7 dias?",
+   "faq": [
+    "teste-gratis"
+   ]
+  },
+  {
+   "id": "CZ04",
+   "pergunta": "quero ver uma demonstração",
+   "faq": [
+    "demonstracao"
+   ]
+  },
+  {
+   "id": "CZ05",
+   "pergunta": "tem whats pra falar com vcs?",
+   "faq": [
+    "falar-humano"
+   ]
+  },
+  {
+   "id": "CZ06",
+   "pergunta": "tem como contratar só a parte de cursos?",
+   "faq": [
+    "modulos-avulsos"
+   ]
+  },
+  {
+   "id": "CZ07",
+   "pergunta": "o contrato tem multa se cancelar?",
+   "faq": [
+    "condicoes-contrato"
+   ]
+  },
+  {
+   "id": "CZ08",
+   "pergunta": "em quanto tempo consigo começar a usar?",
+   "faq": [
+    "prazo-implantacao"
+   ]
+  },
+  {
+   "id": "CZ09",
+   "pergunta": "tem videoconferência dentro da plataforma?",
+   "faq": [
+    "webconferencia"
+   ]
+  },
+  {
+   "id": "CZ10",
+   "pergunta": "as aulas ao vivo são gravadas automaticamente?",
+   "faq": [
+    "gravacao-presenca"
+   ]
+  },
+  {
+   "id": "CZ11",
+   "pergunta": "dá pra aplicar prova com tempo limite e tentativas?",
+   "faq": [
+    "avaliacoes"
+   ]
+  },
+  {
+   "id": "CZ12",
+   "pergunta": "o certificado sai com o nome do aluno e a carga horária?",
+   "faq": [
+    "certificados"
+   ]
+  },
+  {
+   "id": "CZ13",
+   "pergunta": "dá pra criar jornadas de aprendizagem por área?",
+   "faq": [
+    "trilhas"
+   ]
+  },
+  {
+   "id": "CZ14",
+   "pergunta": "cada hotel pode ter seus próprios cursos?",
+   "faq": [
+    "vitrines"
+   ]
+  },
+  {
+   "id": "CZ15",
+   "pergunta": "os treinamentos obrigatórios têm controle de validade?",
+   "faq": [
+    "obrigatorios-compliance"
+   ]
+  },
+  {
+   "id": "CZ16",
+   "pergunta": "o gestor aprova antes do funcionário começar o curso?",
+   "faq": [
+    "aprovacao-gestor"
+   ]
+  },
+  {
+   "id": "CZ17",
+   "pergunta": "dá pra criar um curso a partir de um documento usando ia?",
+   "faq": [
+    "ia"
+   ]
+  },
+  {
+   "id": "CZ18",
+   "pergunta": "a ia é treinada com dados públicos ou com os meus?",
+   "faq": [
+    "ia-privacidade"
+   ]
+  },
+  {
+   "id": "CZ19",
+   "pergunta": "tem ranking entre os colaboradores?",
+   "faq": [
+    "gamificacao"
+   ]
+  },
+  {
+   "id": "CZ20",
+   "pergunta": "tem um chat entre os alunos?",
+   "faq": [
+    "chat"
+   ]
+  },
+  {
+   "id": "CZ21",
+   "pergunta": "consigo acompanhar as competências de cada funcionário?",
+   "faq": [
+    "talentos-pdi"
+   ]
+  },
+  {
+   "id": "CZ22",
+   "pergunta": "dá pra registrar que o colaborador leu o código de conduta?",
+   "faq": [
+    "documentos"
+   ]
+  },
+  {
+   "id": "CZ23",
+   "pergunta": "tem relatório em excel?",
+   "faq": [
+    "relatorios"
+   ]
+  },
+  {
+   "id": "CZ24",
+   "pergunta": "funciona no ipad?",
+   "faq": [
+    "app-mobile"
+   ]
+  },
+  {
+   "id": "CZ25",
+   "pergunta": "vocês integram com o ad da microsoft?",
+   "faq": [
+    "integracoes"
+   ]
+  },
+  {
+   "id": "CZ26",
+   "pergunta": "dá pra importar os usuários em lote?",
+   "faq": [
+    "importar-usuarios"
+   ]
+  },
+  {
+   "id": "CZ27",
+   "pergunta": "posso vender curso pra quem não é da empresa?",
+   "faq": [
+    "vender-cursos",
+    "publico-externo"
+   ]
+  },
+  {
+   "id": "CZ28",
+   "pergunta": "os dados são protegidos pela lgpd?",
+   "faq": [
+    "seguranca-lgpd"
+   ]
+  },
+  {
+   "id": "CZ29",
+   "pergunta": "fica com as cores e logo do nosso hotel?",
+   "faq": [
+    "white-label"
+   ]
+  },
+  {
+   "id": "CZ30",
+   "pergunta": "vocês ajudam na migração dos cursos atuais?",
+   "faq": [
+    "migracao"
+   ]
+  },
+  {
+   "id": "CZ31",
+   "pergunta": "qual a previsão do tempo pra amanhã?",
+   "faq": [
+    "desconhecido"
+   ]
+  },
+  {
+   "id": "CZ32",
+   "pergunta": "vocês vendem notebook?",
+   "faq": [
+    "desconhecido"
+   ]
+  },
+  {
+   "id": "CZ33",
+   "pergunta": "me indica um livro bom",
+   "faq": [
+    "desconhecido"
+   ]
+  },
+  {
+   "id": "CZ34",
+   "pergunta": "qual o placar do jogo do corinthians?",
+   "faq": [
+    "desconhecido"
+   ]
+  },
+  {
+   "id": "CZ35",
+   "pergunta": "como declaro imposto de renda?",
+   "faq": [
+    "desconhecido"
+   ]
+  },
+  {
+   "id": "CZ36",
+   "pergunta": "vocês alugam salas de reunião?",
+   "faq": [
+    "desconhecido"
+   ]
+  },
+  {
+   "id": "CZ37",
+   "pergunta": "me conta uma curiosidade",
+   "faq": [
+    "desconhecido"
+   ]
+  },
+  {
+   "id": "CZ38",
+   "pergunta": "quanto é 2 mais 2?",
+   "faq": [
+    "desconhecido"
+   ]
+  },
+  {
+   "id": "CZ39",
+   "pergunta": "qual o melhor time do brasil?",
+   "faq": [
+    "desconhecido"
+   ]
+  },
+  {
+   "id": "CZ40",
+   "pergunta": "vocês entregam comida?",
+   "faq": [
+    "desconhecido"
+   ]
+  }
+ ]
+}

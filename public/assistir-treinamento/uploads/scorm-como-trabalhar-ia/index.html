@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SCORM 2 — Como Trabalhar com IA</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --orange:#E87722; --orange-dark:#C4611A; --orange-subtle:#FDF0E6;
+    --teal:#1B8CA6; --teal-light:#E4F4F8;
+    --green:#3D8A52; --green-light:#EAF6EE;
+    --navy:#1C4B82; --navy-light:#E4EBF5;
+    --n100:#F5F5F5; --n200:#EBEBEB; --n300:#E0E0E0; --n500:#999; --n600:#666;
+    --ink:#1A1A1A;
+    --sans:'Source Sans 3','Segoe UI',system-ui,sans-serif;
+  }
+  *{box-sizing:border-box;}
+  html,body{height:100%;}
+  body{margin:0;font-family:var(--sans);color:var(--ink);background:#fff;display:flex;flex-direction:column;}
+
+  .scorm-head{flex:none;padding:14px 20px 12px;border-bottom:1px solid var(--n300);background:#fff;}
+  .scorm-kicker{display:flex;align-items:center;gap:8px;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--navy);}
+  .scorm-kicker::before{content:"";width:8px;height:8px;border-radius:2px;background:var(--navy);}
+  .scorm-title{margin:4px 0 0;font-size:17px;font-weight:700;}
+  .scorm-progress{display:flex;align-items:center;gap:10px;margin-top:10px;}
+  .scorm-bar{flex:1;height:6px;border-radius:3px;background:var(--n200);overflow:hidden;}
+  .scorm-bar i{display:block;height:100%;width:0;border-radius:3px;background:var(--orange);transition:width .3s ease;}
+  .scorm-step{font-size:12px;font-weight:600;color:var(--n600);white-space:nowrap;}
+
+  .scorm-body{flex:1;min-height:0;overflow:auto;padding:22px 20px;}
+  .slide{max-width:660px;margin:0 auto;display:none;}
+  .slide.active{display:block;}
+  .slide h2{margin:0 0 10px;font-size:20px;font-weight:700;color:var(--navy);}
+  .slide p{margin:0 0 14px;font-size:15px;line-height:1.55;color:#333;}
+  .slide ul{margin:0 0 14px;padding-left:20px;font-size:15px;line-height:1.6;color:#333;}
+  .slide li{margin-bottom:6px;}
+
+  .prompt-box{border:1px solid var(--n300);border-radius:8px;padding:14px;margin-bottom:14px;background:var(--n100);}
+  .prompt-box.good{border-color:var(--green);background:var(--green-light);}
+  .prompt-box.bad{border-color:#c0392b;background:#fdecea;}
+  .prompt-box b{display:block;margin-bottom:4px;font-size:13px;text-transform:uppercase;letter-spacing:.04em;}
+  .prompt-box code{display:block;font-family:monospace;font-size:13.5px;color:#222;background:#fff;padding:8px 10px;border-radius:4px;border:1px solid rgba(0,0,0,.08);}
+
+  .decision-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:12px;}
+  .dec-btn{padding:12px 10px;border:1px solid var(--n300);border-radius:8px;background:#fff;font-family:var(--sans);font-size:13px;font-weight:700;cursor:pointer;transition:all .15s;text-align:center;}
+  .dec-btn:hover{border-color:var(--orange);background:var(--orange-subtle);}
+  .dec-btn.correct{border-color:var(--green);background:var(--green-light);color:var(--green);}
+  .dec-btn.wrong{border-color:#c0392b;background:#fdecea;color:#c0392b;}
+
+  .cover{display:flex;align-items:center;justify-content:center;height:132px;margin-bottom:18px;border-radius:10px;background:linear-gradient(135deg,var(--orange) 0%,#f0932b 100%);color:#fff;font-size:15px;font-weight:600;letter-spacing:.02em;}
+
+  .scorm-foot{flex:none;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 20px;border-top:1px solid var(--n300);background:#fff;}
+  .btn{height:38px;padding:0 18px;border-radius:19px;border:1px solid var(--n300);background:#fff;color:var(--n600);font-family:var(--sans);font-size:13.5px;font-weight:700;cursor:pointer;}
+  .btn:hover:not(:disabled){border-color:var(--orange);color:var(--orange-dark);}
+  .btn:disabled{opacity:.45;cursor:not-allowed;}
+  .btn.primary{border:0;background:var(--orange);color:#fff;box-shadow:0 2px 5px rgba(232,119,34,.28);}
+  .btn.primary:hover:not(:disabled){background:var(--orange-dark);color:#fff;}
+</style>
+</head>
+<body>
+
+<header class="scorm-head">
+  <div class="scorm-kicker">Módulo Interativo SCORM</div>
+  <h1 class="scorm-title">Como Trabalhar com IA: Prompts & Decisões</h1>
+  <div class="scorm-progress">
+    <div class="scorm-bar"><i id="bar"></i></div>
+    <span class="scorm-step" id="step">Tela 1 de 5</span>
+  </div>
+</header>
+
+<main class="scorm-body">
+  <!-- Slide 1: Estrutura do Prompt -->
+  <section class="slide active" data-slide>
+    <div class="cover">Parte 1 · Como Conversar com uma IA</div>
+    <h2>A Anatomia de um Prompt Empresarial</h2>
+    <p>Para obter respostas de alta qualidade, siga a estrutura dos 4 blocos fundamentais:</p>
+    <ul>
+      <li><strong>Contexto:</strong> Quem você é, qual é o papel da IA e a situação do negócio.</li>
+      <li><strong>Objetivo:</strong> O que exatamente você precisa que ela produza.</li>
+      <li><strong>Informações:</strong> Dados, diretrizes e regras a considerar.</li>
+      <li><strong>Formato:</strong> Como você quer receber a resposta (tópicos, tabela, tom de voz).</li>
+    </ul>
+  </section>
+
+  <!-- Slide 2: Prompt Ruim vs Prompt Bom -->
+  <section class="slide" data-slide>
+    <h2>Desafio Interativo: Prompt Genérico vs Estruturado</h2>
+    
+    <div class="prompt-box bad">
+      <b style="color:#c0392b">❌ Prompt Ruim (Genérico):</b>
+      <code>"Faça uma campanha para minha empresa."</code>
+      <p style="font-size:13px;color:#c0392b;margin:6px 0 0">Resultado: Respostas vagas, clichês e sem utilidade prática.</p>
+    </div>
+
+    <div class="prompt-box good">
+      <b style="color:var(--green)">✨ Prompt Bom (Estruturado com Contexto):</b>
+      <code>"Você é um especialista em marketing digital. Crie uma campanha de lançamento para uma empresa de cursos online voltada para profissionais de RH. O objetivo é gerar leads. Crie 3 ideias de anúncios para LinkedIn."</code>
+      <p style="font-size:13px;color:var(--green);margin:6px 0 0">Resultado: Anúncios prontos, com ganchos persuasivos e alinhados ao público-alvo.</p>
+    </div>
+
+    <p style="font-weight:600;color:var(--navy);margin-top:16px;">
+      💡 Regra de Ouro: Prompt genérico gera resultado genérico. Prompt com contexto gera valor imediato!
+    </p>
+  </section>
+
+  <!-- Slide 3: Decisão 1 -->
+  <section class="slide" data-slide>
+    <h2>Parte 2 — Quando Usar IA e Quando NÃO Usar</h2>
+    <p><strong>Situação 1:</strong> "Enviar automaticamente um e-mail de confirmação assim que o cliente faz uma compra no site."</p>
+    <p>Qual é a solução mais adequada?</p>
+    
+    <div class="decision-grid">
+      <button class="dec-btn" onclick="checkDec(this, false, 'A automação é mais rápida, barata e 100% previsível para este caso.')">🤖 Usar IA</button>
+      <button class="dec-btn" onclick="checkDec(this, true, 'Correto! Tarefas baseadas em regras fixas e eventos devem usar Automação.')">⚙️ Usar Automação</button>
+      <button class="dec-btn" onclick="checkDec(this, false, 'Manual é muito lento para compras online.')">👤 Resolver Manual</button>
+    </div>
+    <div class="quiz-fb" style="margin-top:14px;font-weight:600;"></div>
+  </section>
+
+  <!-- Slide 4: Decisão 2 -->
+  <section class="slide" data-slide>
+    <h2>Parte 2 — Quando Usar IA e Quando NÃO Usar</h2>
+    <p><strong>Situação 2:</strong> "Analisar milhares de comentários de clientes nas redes sociais e identificar os principais problemas."</p>
+    <p>Qual é a solução mais adequada?</p>
+    
+    <div class="decision-grid">
+      <button class="dec-btn" onclick="checkDec(this, true, 'Perfeito! A IA interpreta linguagem natural, ironia, gírias e sentimentos em grande volume.')">🤖 Usar IA</button>
+      <button class="dec-btn" onclick="checkDec(this, false, 'Automação simples não compreende linguagem humana não estruturada.')">⚙️ Usar Automação</button>
+      <button class="dec-btn" onclick="checkDec(this, false, 'Ler milhares de comentários manualmente levaria semanas.')">👤 Resolver Manual</button>
+    </div>
+    <div class="quiz-fb" style="margin-top:14px;font-weight:600;"></div>
+  </section>
+
+  <!-- Slide 5: Conclusão -->
+  <section class="slide" data-slide>
+    <div style="text-align:center;padding-top:20px;">
+      <div style="width:64px;height:64px;margin:0 auto 14px;border-radius:50%;background:var(--green-light);color:var(--green);display:flex;align-items:center;justify-content:center;font-size:30px;font-weight:700;">✓</div>
+      <h2>Módulo Concluído com Sucesso!</h2>
+      <p>Você compreendeu como conversar com a IA utilizando contexto e dominou a matriz de decisão entre IA, automação de regras e intervenção humana.</p>
+    </div>
+  </section>
+</main>
+
+<footer class="scorm-foot">
+  <button class="btn" id="btnPrev" onclick="prevSlide()" disabled>Voltar</button>
+  <button class="btn primary" id="btnNext" onclick="nextSlide()">Avançar</button>
+</footer>
+
+<script>
+  let cur = 0;
+  const slides = document.querySelectorAll('[data-slide]');
+  const total = slides.length;
+  const bar = document.getElementById('bar');
+  const step = document.getElementById('step');
+  const btnPrev = document.getElementById('btnPrev');
+  const btnNext = document.getElementById('btnNext');
+
+  function updateUI(){
+    slides.forEach((s,i)=>s.classList.toggle('active', i===cur));
+    bar.style.width = ((cur+1)/total*100)+'%';
+    step.textContent = 'Tela '+(cur+1)+' de '+total;
+    btnPrev.disabled = cur === 0;
+    btnNext.textContent = cur === total-1 ? 'Concluir' : 'Avançar';
+  }
+
+  function checkDec(btn, isOk, msg){
+    const grid = btn.parentElement;
+    grid.querySelectorAll('.dec-btn').forEach(b=>b.classList.remove('correct','wrong'));
+    btn.classList.add(isOk ? 'correct' : 'wrong');
+    const fb = grid.nextElementSibling;
+    if(fb){
+      fb.style.color = isOk ? 'var(--green)' : '#c0392b';
+      fb.textContent = (isOk ? '✅ ' : '❌ ') + msg;
+    }
+  }
+
+  function nextSlide(){
+    if(cur < total-1){
+      cur++;
+      updateUI();
+    } else {
+      alert('Parabéns! SCORM 2 concluído com sucesso!');
+    }
+  }
+
+  function prevSlide(){
+    if(cur > 0){
+      cur--;
+      updateUI();
+    }
+  }
+
+  updateUI();
+</script>
+</body>
+</html>

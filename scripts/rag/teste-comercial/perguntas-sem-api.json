@@ -1,0 +1,687 @@
+{
+ "descricao": "Leva de diagnóstico do modo sem API: pode ser usada para ajustar. 'faq' = ids aceitos (ou 'desconhecido').",
+ "casos": [
+  {
+   "id": "S001",
+   "pergunta": "qnto custa a plataforma",
+   "faq": [
+    "preco"
+   ]
+  },
+  {
+   "id": "S002",
+   "pergunta": "vcs tem app?",
+   "faq": [
+    "app-mobile"
+   ]
+  },
+  {
+   "id": "S003",
+   "pergunta": "qual o valor pra 200 funcionarios",
+   "faq": [
+    "preco"
+   ]
+  },
+  {
+   "id": "S004",
+   "pergunta": "Olá, sou gestora de RH de uma rede de hospitais com 800 colaboradores e preciso de uma plataforma para treinamentos obrigatórios, vocês atendem?",
+   "faq": [
+    "obrigatorios-compliance",
+    "porte-empresa"
+   ]
+  },
+  {
+   "id": "S005",
+   "pergunta": "tem como testar de graça antes de fechar?",
+   "faq": [
+    "teste-gratis"
+   ]
+  },
+  {
+   "id": "S006",
+   "pergunta": "quanto sai por mês?",
+   "faq": [
+    "preco"
+   ]
+  },
+  {
+   "id": "S007",
+   "pergunta": "preciso de um orçamento urgente",
+   "faq": [
+    "preco"
+   ]
+  },
+  {
+   "id": "S008",
+   "pergunta": "me passa o preço por favor",
+   "faq": [
+    "preco"
+   ]
+  },
+  {
+   "id": "S009",
+   "pergunta": "como faço pra contratar vocês",
+   "faq": [
+    "processo-contratacao"
+   ]
+  },
+  {
+   "id": "S010",
+   "pergunta": "quero comprar",
+   "faq": [
+    "processo-contratacao"
+   ]
+  },
+  {
+   "id": "S011",
+   "pergunta": "dá pra ver uma demo?",
+   "faq": [
+    "demonstracao"
+   ]
+  },
+  {
+   "id": "S012",
+   "pergunta": "quero ver funcionando",
+   "faq": [
+    "demonstracao"
+   ]
+  },
+  {
+   "id": "S013",
+   "pergunta": "marca uma apresentação pra mim",
+   "faq": [
+    "demonstracao"
+   ]
+  },
+  {
+   "id": "S014",
+   "pergunta": "tem telefone pra contato?",
+   "faq": [
+    "falar-humano"
+   ]
+  },
+  {
+   "id": "S015",
+   "pergunta": "qual o whats de vocês",
+   "faq": [
+    "falar-humano"
+   ]
+  },
+  {
+   "id": "S016",
+   "pergunta": "quero falar com um consultor",
+   "faq": [
+    "falar-humano"
+   ]
+  },
+  {
+   "id": "S017",
+   "pergunta": "lector é confiável?",
+   "faq": [
+    "historia-numeros"
+   ]
+  },
+  {
+   "id": "S018",
+   "pergunta": "vocês existem há quanto tempo",
+   "faq": [
+    "historia-numeros"
+   ]
+  },
+  {
+   "id": "S019",
+   "pergunta": "quem usa a lector?",
+   "faq": [
+    "clientes-referencia"
+   ]
+  },
+  {
+   "id": "S020",
+   "pergunta": "tem algum case de empresa grande?",
+   "faq": [
+    "clientes-referencia"
+   ]
+  },
+  {
+   "id": "S021",
+   "pergunta": "o que vocês vendem?",
+   "faq": [
+    "sobre-lector",
+    "ferramentas"
+   ]
+  },
+  {
+   "id": "S022",
+   "pergunta": "me explica o que é essa plataforma",
+   "faq": [
+    "sobre-lector",
+    "ferramentas"
+   ]
+  },
+  {
+   "id": "S023",
+   "pergunta": "quais funcionalidades tem?",
+   "faq": [
+    "ferramentas"
+   ]
+  },
+  {
+   "id": "S024",
+   "pergunta": "o que tem de diferente do moodle",
+   "faq": [
+    "diferenciais"
+   ]
+  },
+  {
+   "id": "S025",
+   "pergunta": "por que trocar minha plataforma atual pela de vocês?",
+   "faq": [
+    "diferenciais",
+    "objecao-preco"
+   ]
+  },
+  {
+   "id": "S026",
+   "pergunta": "vocês são melhores que a totvs?",
+   "faq": [
+    "diferenciais"
+   ]
+  },
+  {
+   "id": "S027",
+   "pergunta": "tá caro isso",
+   "faq": [
+    "objecao-preco"
+   ]
+  },
+  {
+   "id": "S028",
+   "pergunta": "não tenho verba agora",
+   "faq": [
+    "objecao-preco"
+   ]
+  },
+  {
+   "id": "S029",
+   "pergunta": "dá pra criar cursos online?",
+   "faq": [
+    "autoria",
+    "o-que-e-lms",
+    "trilhas"
+   ]
+  },
+  {
+   "id": "S030",
+   "pergunta": "consigo montar trilhas por cargo?",
+   "faq": [
+    "trilhas"
+   ]
+  },
+  {
+   "id": "S031",
+   "pergunta": "emite certificado automatico?",
+   "faq": [
+    "certificados"
+   ]
+  },
+  {
+   "id": "S032",
+   "pergunta": "aceita video do youtube?",
+   "faq": [
+    "formatos-conteudo"
+   ]
+  },
+  {
+   "id": "S033",
+   "pergunta": "posso subir powerpoint?",
+   "faq": [
+    "formatos-conteudo"
+   ]
+  },
+  {
+   "id": "S034",
+   "pergunta": "tem prova com nota?",
+   "faq": [
+    "avaliacoes"
+   ]
+  },
+  {
+   "id": "S035",
+   "pergunta": "da pra fazer quiz?",
+   "faq": [
+    "avaliacoes"
+   ]
+  },
+  {
+   "id": "S036",
+   "pergunta": "tem pesquisa de satisfação?",
+   "faq": [
+    "avaliacoes"
+   ]
+  },
+  {
+   "id": "S037",
+   "pergunta": "treinamento de nr-35 dá pra controlar vencimento?",
+   "faq": [
+    "obrigatorios-compliance"
+   ]
+  },
+  {
+   "id": "S038",
+   "pergunta": "consigo controlar reciclagem anual?",
+   "faq": [
+    "obrigatorios-compliance"
+   ]
+  },
+  {
+   "id": "S039",
+   "pergunta": "tem aula presencial também?",
+   "faq": [
+    "presencial"
+   ]
+  },
+  {
+   "id": "S040",
+   "pergunta": "o funcionário vê o histórico dele?",
+   "faq": [
+    "area-do-aluno"
+   ]
+  },
+  {
+   "id": "S041",
+   "pergunta": "tem dashboard de indicadores?",
+   "faq": [
+    "relatorios"
+   ]
+  },
+  {
+   "id": "S042",
+   "pergunta": "consigo exportar em planilha os dados?",
+   "faq": [
+    "relatorios"
+   ]
+  },
+  {
+   "id": "S043",
+   "pergunta": "tem ferramenta tipo zoom?",
+   "faq": [
+    "webconferencia"
+   ]
+  },
+  {
+   "id": "S044",
+   "pergunta": "dá pra fazer live?",
+   "faq": [
+    "webconferencia"
+   ]
+  },
+  {
+   "id": "S045",
+   "pergunta": "grava as reuniões?",
+   "faq": [
+    "gravacao-presenca"
+   ]
+  },
+  {
+   "id": "S046",
+   "pergunta": "quantos participantes suporta uma live?",
+   "faq": [
+    "capacidade-sala"
+   ]
+  },
+  {
+   "id": "S047",
+   "pergunta": "o que a inteligência artificial faz?",
+   "faq": [
+    "ia"
+   ]
+  },
+  {
+   "id": "S048",
+   "pergunta": "a ia cria curso sozinha?",
+   "faq": [
+    "ia"
+   ]
+  },
+  {
+   "id": "S049",
+   "pergunta": "meus documentos ficam seguros com a ia?",
+   "faq": [
+    "ia-privacidade"
+   ]
+  },
+  {
+   "id": "S050",
+   "pergunta": "vocês usam chatgpt?",
+   "faq": [
+    "ia-modelo"
+   ]
+  },
+  {
+   "id": "S051",
+   "pergunta": "tem um assistente pra tirar dúvida dos colaboradores?",
+   "faq": [
+    "chatbot"
+   ]
+  },
+  {
+   "id": "S052",
+   "pergunta": "tem algo pra treinar equipe de vendas?",
+   "faq": [
+    "copiloto-vendas"
+   ]
+  },
+  {
+   "id": "S053",
+   "pergunta": "funciona em inglês?",
+   "faq": [
+    "idiomas"
+   ]
+  },
+  {
+   "id": "S054",
+   "pergunta": "tem ranking e pontuação?",
+   "faq": [
+    "gamificacao"
+   ]
+  },
+  {
+   "id": "S055",
+   "pergunta": "tem feed tipo instagram?",
+   "faq": [
+    "rede-social"
+   ]
+  },
+  {
+   "id": "S056",
+   "pergunta": "tem chat interno?",
+   "faq": [
+    "chat"
+   ]
+  },
+  {
+   "id": "S057",
+   "pergunta": "tem avaliação de competências?",
+   "faq": [
+    "talentos-pdi"
+   ]
+  },
+  {
+   "id": "S058",
+   "pergunta": "dá pra fazer plano de carreira?",
+   "faq": [
+    "talentos-pdi"
+   ]
+  },
+  {
+   "id": "S059",
+   "pergunta": "como descubro o que falta de conhecimento no meu time?",
+   "faq": [
+    "gaps",
+    "diagnostico-gaps"
+   ]
+  },
+  {
+   "id": "S060",
+   "pergunta": "tem avaliação de desempenho?",
+   "faq": [
+    "avaliacao-360"
+   ]
+  },
+  {
+   "id": "S061",
+   "pergunta": "consigo guardar os procedimentos da empresa?",
+   "faq": [
+    "documentos"
+   ]
+  },
+  {
+   "id": "S062",
+   "pergunta": "controla quem leu a política?",
+   "faq": [
+    "documentos"
+   ]
+  },
+  {
+   "id": "S063",
+   "pergunta": "serve pra auditoria da ISO?",
+   "faq": [
+    "auditoria-seguranca"
+   ]
+  },
+  {
+   "id": "S064",
+   "pergunta": "ajuda no onboarding?",
+   "faq": [
+    "onboarding"
+   ]
+  },
+  {
+   "id": "S065",
+   "pergunta": "funciona no android?",
+   "faq": [
+    "app-mobile"
+   ]
+  },
+  {
+   "id": "S066",
+   "pergunta": "precisa de internet?",
+   "faq": [
+    "offline"
+   ]
+  },
+  {
+   "id": "S067",
+   "pergunta": "integra com meu erp?",
+   "faq": [
+    "integracoes"
+   ]
+  },
+  {
+   "id": "S068",
+   "pergunta": "tem api?",
+   "faq": [
+    "integracoes"
+   ]
+  },
+  {
+   "id": "S069",
+   "pergunta": "tem login com google?",
+   "faq": [
+    "integracoes"
+   ]
+  },
+  {
+   "id": "S070",
+   "pergunta": "vocês fazem recrutamento?",
+   "faq": [
+    "outros-sistemas-rh"
+   ]
+  },
+  {
+   "id": "S071",
+   "pergunta": "importa usuários em massa?",
+   "faq": [
+    "importar-usuarios"
+   ]
+  },
+  {
+   "id": "S072",
+   "pergunta": "vocês migram meus cursos?",
+   "faq": [
+    "migracao"
+   ]
+  },
+  {
+   "id": "S073",
+   "pergunta": "consigo vender curso pra fora?",
+   "faq": [
+    "publico-externo",
+    "vender-cursos"
+   ]
+  },
+  {
+   "id": "S074",
+   "pergunta": "aceita pix?",
+   "faq": [
+    "vender-cursos"
+   ]
+  },
+  {
+   "id": "S075",
+   "pergunta": "é seguro?",
+   "faq": [
+    "seguranca-lgpd"
+   ]
+  },
+  {
+   "id": "S076",
+   "pergunta": "tá de acordo com a lgpd?",
+   "faq": [
+    "seguranca-lgpd"
+   ]
+  },
+  {
+   "id": "S077",
+   "pergunta": "onde fica hospedado?",
+   "faq": [
+    "hospedagem"
+   ]
+  },
+  {
+   "id": "S078",
+   "pergunta": "dá pra colocar minha marca?",
+   "faq": [
+    "white-label"
+   ]
+  },
+  {
+   "id": "S079",
+   "pergunta": "tem suporte?",
+   "faq": [
+    "suporte"
+   ]
+  },
+  {
+   "id": "S080",
+   "pergunta": "vocês fazem os cursos pra mim?",
+   "faq": [
+    "conteudo-sob-demanda",
+    "cursos-prontos"
+   ]
+  },
+  {
+   "id": "S081",
+   "pergunta": "vocês fazem consultoria?",
+   "faq": [
+    "universidade-corporativa",
+    "diagnostico-gaps"
+   ]
+  },
+  {
+   "id": "S082",
+   "pergunta": "o que é lms",
+   "faq": [
+    "o-que-e-lms"
+   ]
+  },
+  {
+   "id": "S083",
+   "pergunta": "como é feito o diagnóstico?",
+   "faq": [
+    "diagnostico-gaps"
+   ]
+  },
+  {
+   "id": "S084",
+   "pergunta": "a ia vai substituir meus instrutores?",
+   "faq": [
+    "ia-substitui-rh"
+   ]
+  },
+  {
+   "id": "S085",
+   "pergunta": "é um bot?",
+   "faq": [
+    "assistente-virtual"
+   ]
+  },
+  {
+   "id": "S086",
+   "pergunta": "vlw",
+   "faq": [
+    "agradecimento"
+   ]
+  },
+  {
+   "id": "S087",
+   "pergunta": "show de bola",
+   "faq": [
+    "reacao-positiva"
+   ]
+  },
+  {
+   "id": "S088",
+   "pergunta": "hã?",
+   "faq": [
+    "nao-entendi"
+   ]
+  },
+  {
+   "id": "S089",
+   "pergunta": "quantos dias leva pra implantar",
+   "faq": [
+    "prazo-implantacao"
+   ]
+  },
+  {
+   "id": "S090",
+   "pergunta": "tem contrato mínimo?",
+   "faq": [
+    "condicoes-contrato"
+   ]
+  },
+  {
+   "id": "S091",
+   "pergunta": "tem desconto?",
+   "faq": [
+    "condicoes-contrato"
+   ]
+  },
+  {
+   "id": "S092",
+   "pergunta": "atende empresa de 20 pessoas?",
+   "faq": [
+    "porte-empresa"
+   ]
+  },
+  {
+   "id": "S093",
+   "pergunta": "posso contratar só uma parte?",
+   "faq": [
+    "modulos-avulsos"
+   ]
+  },
+  {
+   "id": "S094",
+   "pergunta": "vocês fazem folha de pagamento?",
+   "faq": [
+    "outros-sistemas-rh"
+   ]
+  },
+  {
+   "id": "S095",
+   "pergunta": "qual a previsão do tempo amanhã?",
+   "faq": [
+    "desconhecido"
+   ]
+  },
+  {
+   "id": "S096",
+   "pergunta": "me conta uma piada",
+   "faq": [
+    "desconhecido"
+   ]
+  }
+ ]
+}

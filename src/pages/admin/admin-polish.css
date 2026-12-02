@@ -1,0 +1,141 @@
+/**
+ * Polimento visual do admin: mais "Apple" (cinza claro, cantos maiores, sombras suaves, linhas finas, pílulas),
+ * sem mudar a estrutura nem as cores da Lector. É só uma camada por cima de admin.css (importada por último).
+ */
+.adm-root {
+  --pl-bg: #f5f5f7;
+  --pl-card: #ffffff;
+  --pl-line: rgba(0, 0, 0, 0.07);
+  --pl-line-2: rgba(0, 0, 0, 0.12);
+  --pl-ink: #1d1d1f;
+  --pl-ink-2: #6e6e73;
+  --pl-radius: 16px;
+  --pl-shadow: 0 1px 2px rgba(0, 0, 0, 0.04), 0 8px 28px rgba(0, 0, 0, 0.05);
+  --pl-shadow-hover: 0 2px 4px rgba(0, 0, 0, 0.05), 0 14px 36px rgba(0, 0, 0, 0.1);
+  --pl-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+/* ── Fundo e respiro ── */
+.adm-main.is-gray { background: var(--pl-bg); }
+.adm-page { padding-top: 0.25rem; }
+
+/* ── Caminho (breadcrumb) e título ── */
+.adm-breadcrumb, .adm-rc-breadcrumb, .adm-rc-crumbbar { font-size: 0.875rem; letter-spacing: -0.005em; }
+.adm-breadcrumb { color: var(--pl-ink-2); margin-bottom: 1.1rem; }
+.adm-breadcrumb span { font-weight: 600; }
+.adm-page-title, .adm-panel .adm-page-title { font-size: 1.5rem; letter-spacing: -0.02em; font-weight: 700; color: var(--pl-ink); }
+
+/* ── Cartões e painéis ── */
+.adm-panel, .adm-rc-card {
+  background: var(--pl-card);
+  border: 1px solid var(--pl-line);
+  border-radius: var(--pl-radius);
+  box-shadow: var(--pl-shadow);
+}
+.adm-panel { padding: 1.75rem; }
+.adm-rc-card { margin-bottom: 1.1rem; }
+.adm-rc-table-card { overflow: hidden; }
+
+/* ── Tabelas: cabeçalho leve, linhas finas, hover suave ── */
+.adm-table th, .adm-panel .adm-table th, .adm-rc-table th {
+  background: transparent;
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  color: var(--pl-ink-2);
+  border-top: 0;
+  border-bottom: 1px solid var(--pl-line-2);
+}
+.adm-table td, .adm-panel .adm-table td, .adm-rc-table td { border-bottom: 1px solid var(--pl-line); }
+.adm-panel .adm-table tbody tr:last-child td, .adm-rc-table tbody tr:last-child td { border-bottom: 0; }
+.adm-table tbody tr, .adm-rc-table tbody tr { transition: background 0.15s ease; }
+.adm-panel .adm-table tbody tr:hover td, .adm-rc-table tbody tr:hover td { background: rgba(0, 0, 0, 0.022); }
+.adm-rc-table-container { border-radius: calc(var(--pl-radius) - 2px); }
+.adm-rc-sort-btn { letter-spacing: 0.06em; }
+
+/* ── Botões: pílula, sombra curta, toque suave ── */
+.adm-btn, .adm-ct-btn-main, .adm-rc-btn-apply, .adm-rc-btn-outline, .adm-rc-btn-ghost, .adm-rc-btn-navy, .adm-rc-btn-exports {
+  border-radius: 999px;
+  transition: transform 0.15s var(--pl-ease), box-shadow 0.2s ease, background-color 0.2s ease, filter 0.2s ease;
+}
+.adm-btn:active, .adm-ct-btn-main:active, .adm-rc-btn-apply:active, .adm-rc-btn-navy:active, .adm-rc-btn-exports:active, .adm-rc-round-btn:active { transform: scale(0.97); }
+.adm-ct-btn-main, .adm-rc-btn-apply, .adm-rc-btn-exports { box-shadow: 0 4px 12px color-mix(in srgb, var(--theme-primary) 30%, transparent); }
+.adm-ct-btn-main:hover, .adm-rc-btn-apply:hover, .adm-rc-btn-exports:hover { box-shadow: 0 6px 16px color-mix(in srgb, var(--theme-primary) 38%, transparent); }
+.adm-rc-btn-navy { box-shadow: 0 4px 12px rgba(10, 30, 70, 0.22); }
+.adm-rc-round-btn, .adm-icon-btn { transition: transform 0.15s var(--pl-ease), box-shadow 0.2s ease, background-color 0.2s ease; }
+.adm-rc-round-btn { box-shadow: 0 3px 10px color-mix(in srgb, var(--theme-primary) 28%, transparent); }
+.adm-rc-round-btn:hover { transform: translateY(-1px); }
+
+/* ── Campos: cantos grandes, borda fina, foco suave ── */
+.adm-input, .adm-rc-input, .adm-rc-select, .adm-rc-pill-select, .adm-ct-select-btn, .adm-ct-search, .adm-rc-period-box, .adm-rc-perpage-select, .adm-ct-date-btn {
+  border-radius: 12px;
+  border-color: var(--pl-line-2);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+}
+.adm-input:focus, .adm-rc-input:focus, .adm-rc-select:focus, .adm-ct-search:focus-within, .adm-ct-select-btn:focus-visible {
+  border-color: var(--theme-primary);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--theme-primary) 16%, transparent);
+  outline: none;
+}
+.adm-rc-label, .adm-label { font-weight: 600; letter-spacing: 0.06em; color: var(--pl-ink-2); }
+
+/* ── Abas ── */
+.adm-tabs { border-bottom-color: var(--pl-line-2); }
+.adm-tab { transition: color 0.2s ease, background-color 0.2s ease, border-color 0.2s ease; }
+.adm-tab.is-active { background: transparent; }
+
+/* ── Listas em cartão (Trilhas / Treinamentos) ── */
+.adm-ct-card { border-radius: var(--pl-radius); transition: transform 0.25s var(--pl-ease), box-shadow 0.25s ease; }
+.adm-ct-card:hover { transform: translateY(-3px); }
+.adm-ct-card .adm-ct-thumb { border-radius: var(--pl-radius); box-shadow: var(--pl-shadow); transition: box-shadow 0.25s ease; }
+.adm-ct-card:hover .adm-ct-thumb { box-shadow: var(--pl-shadow-hover); }
+
+/* ── Modais ── */
+.adm-modal-backdrop { background: rgba(20, 20, 30, 0.38); -webkit-backdrop-filter: blur(14px) saturate(1.2); backdrop-filter: blur(14px) saturate(1.2); }
+.adm-modal-panel { border-radius: 20px; box-shadow: 0 30px 80px rgba(0, 0, 0, 0.28), 0 0 0 0.5px rgba(0, 0, 0, 0.08); }
+.adm-modal-head { border-bottom-color: var(--pl-line); }
+.adm-modal-foot { border-top-color: var(--pl-line); }
+.adm-modal-head h2 { letter-spacing: -0.015em; }
+
+/* ── Rodapé da tabela / paginação ── */
+.adm-rc-footer { border-top-color: var(--pl-line); }
+.adm-rc-pager { border-radius: 999px; }
+.adm-rc-pager-btn { transition: background-color 0.15s ease; }
+
+/* ── Menu lateral: só transições mais suaves (estrutura e cores da Lector mantidas) ── */
+.adm-sb-row, .adm-sb-sub-link, .adm-sb-tnode { transition: background-color 0.2s ease, color 0.2s ease; }
+
+/* ── Avisos e etiquetas ── */
+.adm-toast { border-radius: 14px; box-shadow: 0 12px 32px rgba(0, 0, 0, 0.22); }
+.adm-note, .adm-alert { border-radius: 14px; }
+.adm-pill, .rf-pill { letter-spacing: 0.01em; }
+
+/* ── Rolagem discreta ── */
+.adm-root * { scrollbar-width: thin; scrollbar-color: rgba(0, 0, 0, 0.22) transparent; }
+
+/* ── Telas novas da jornada dentro do admin (Cadastros › Formulários, Customizações, Treinamento › Conteúdos) ── */
+.cz-lista, .tc-form, .tc-perm { border-radius: 14px; border-color: var(--pl-line); }
+.cz-lista { box-shadow: none; }
+.tc-abas { background: rgba(0, 0, 0, 0.05); border: 0; border-radius: 12px; padding: 3px; gap: 2px; width: fit-content; max-width: 100%; }
+.tc-abas button { border-radius: 9px; transition: background-color 0.15s ease; }
+.tc-abas button[aria-selected='true'] { background: #fff; box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12); }
+.fc-input, .fc-opcoes, .fc-aviso { border-radius: 10px; }
+.fc-modo { letter-spacing: 0.08em; }
+
+/* ── Gerenciar (modal grande) ── */
+.lt-modal { border-radius: 22px; box-shadow: 0 30px 80px rgba(0, 0, 0, 0.3), 0 0 0 0.5px rgba(0, 0, 0, 0.08); }
+.lt-fundo { background: rgba(20, 20, 30, 0.4); -webkit-backdrop-filter: blur(14px) saturate(1.2); backdrop-filter: blur(14px) saturate(1.2); }
+.lt-abas { background: rgba(0, 0, 0, 0.05); border: 0; border-radius: 12px; padding: 3px; gap: 2px; }
+.lt-abas button { border-radius: 9px; padding: 8px 16px; }
+.lt-abas button[aria-selected='true'] { box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12); }
+.lt-modal .mj-l-barra { border-radius: 12px; }
+.lt-modal .mj-l-tabela { border-radius: 14px; }
+.lt-input { border-radius: 12px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .adm-root *, .adm-root *::before { transition: none !important; }
+  .adm-ct-card:hover { transform: none; }
+}

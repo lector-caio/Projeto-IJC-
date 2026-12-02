@@ -1,0 +1,111 @@
+{
+ "descricao": "Leva CEGA 4 (2026-09-17): só para medir. Não ajuste olhando para ela.",
+ "casos": [
+  {
+   "id": "R001",
+   "pergunta": "valor?",
+   "faq": [
+    "preco"
+   ]
+  },
+  {
+   "id": "R002",
+   "pergunta": "aplicativo?",
+   "faq": [
+    "app-mobile"
+   ]
+  },
+  {
+   "id": "R003",
+   "pergunta": "vocês são confiáveis?",
+   "faq": [
+    "historia-numeros"
+   ]
+  },
+  {
+   "id": "R004",
+   "pergunta": "gera sertificado com qr code?",
+   "faq": [
+    "certificados"
+   ]
+  },
+  {
+   "id": "R005",
+   "pergunta": "dá pra embaralhar as perguntas da prova?",
+   "faq": [
+    "avaliacoes"
+   ]
+  },
+  {
+   "id": "R006",
+   "pergunta": "funciona pra funcionário de obra que só tem celular?",
+   "faq": [
+    "app-mobile"
+   ]
+  },
+  {
+   "id": "R007",
+   "pergunta": "vocês atendem bancos?",
+   "faq": [
+    "clientes-referencia"
+   ]
+  },
+  {
+   "id": "R008",
+   "pergunta": "tem como integrar com a agenda do google?",
+   "faq": [
+    "calendario"
+   ]
+  },
+  {
+   "id": "R009",
+   "pergunta": "o pagamento da plataforma pode ser parcelado?",
+   "faq": [
+    "condicoes-contrato"
+   ]
+  },
+  {
+   "id": "R010",
+   "pergunta": "tem um vídeo de demonstração?",
+   "faq": [
+    "demonstracao"
+   ]
+  },
+  {
+   "id": "R011",
+   "pergunta": "quero montar a integração dos novos contratados",
+   "faq": [
+    "onboarding"
+   ]
+  },
+  {
+   "id": "R012",
+   "pergunta": "mostra quanto tempo o aluno assistiu da live?",
+   "faq": [
+    "gravacao-presenca"
+   ]
+  },
+  {
+   "id": "R013",
+   "pergunta": "a plataforma é acessível para pessoas com deficiência?",
+   "faq": [
+    "acessibilidade"
+   ]
+  },
+  {
+   "id": "R014",
+   "pergunta": "ok entendi",
+   "faq": [
+    "reacao-positiva"
+   ]
+  },
+  {
+   "id": "R015",
+   "pergunta": "é verdade que a microsoft é cliente?",
+   "faq": [
+    "microsoft",
+    "clientes-referencia"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rotina de atendimento na prática — Módulo SCORM</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --orange:#E87722; --orange-dark:#C4611A; --orange-subtle:#FDF0E6;
+    --teal:#1B8CA6; --teal-light:#E4F4F8;
+    --green:#3D8A52; --green-light:#EAF6EE;
+    --navy:#1C4B82; --navy-light:#E4EBF5;
+    --n100:#F5F5F5; --n200:#EBEBEB; --n300:#E0E0E0; --n500:#999; --n600:#666;
+    --ink:#1A1A1A;
+    --sans:'Source Sans 3','Segoe UI',system-ui,sans-serif;
+  }
+  *{box-sizing:border-box;}
+  html,body{height:100%;}
+  body{margin:0;font-family:var(--sans);color:var(--ink);background:#fff;display:flex;flex-direction:column;}
+
+  .scorm-head{flex:none;padding:14px 20px 12px;border-bottom:1px solid var(--n300);background:#fff;}
+  .scorm-kicker{display:flex;align-items:center;gap:8px;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--navy);}
+  .scorm-kicker::before{content:"";width:8px;height:8px;border-radius:2px;background:var(--navy);}
+  .scorm-title{margin:4px 0 0;font-size:17px;font-weight:700;}
+  .scorm-progress{display:flex;align-items:center;gap:10px;margin-top:10px;}
+  .scorm-bar{flex:1;height:6px;border-radius:3px;background:var(--n200);overflow:hidden;}
+  .scorm-bar i{display:block;height:100%;width:0;border-radius:3px;background:var(--orange);transition:width .3s ease;}
+  .scorm-step{font-size:12px;font-weight:600;color:var(--n600);white-space:nowrap;}
+
+  .scorm-body{flex:1;min-height:0;overflow:auto;padding:22px 20px;}
+  .slide{max-width:660px;margin:0 auto;}
+  .slide h2{margin:0 0 10px;font-size:20px;font-weight:700;}
+  .slide p{margin:0 0 14px;font-size:15px;line-height:1.55;color:#333;}
+  .slide ul{margin:0 0 14px;padding-left:20px;font-size:15px;line-height:1.6;color:#333;}
+  .slide li{margin-bottom:6px;}
+  .callout{display:flex;gap:12px;padding:14px 16px;border-radius:8px;background:var(--teal-light);border-left:3px solid var(--teal);font-size:14px;line-height:1.5;}
+  .callout b{display:block;margin-bottom:2px;}
+  .cover{display:flex;align-items:center;justify-content:center;height:132px;margin-bottom:18px;border-radius:10px;background:linear-gradient(135deg,var(--navy) 0%,#2f6fae 100%);color:#fff;font-size:15px;font-weight:600;letter-spacing:.02em;}
+
+  .quiz-opt{display:flex;align-items:flex-start;gap:10px;width:100%;text-align:left;margin-bottom:8px;padding:12px 14px;border:1px solid var(--n300);border-radius:8px;background:#fff;font-family:var(--sans);font-size:14.5px;color:var(--ink);cursor:pointer;transition:border-color .15s,background .15s;}
+  .quiz-opt:hover{border-color:var(--orange);background:var(--orange-subtle);}
+  .quiz-opt[data-state="correct"]{border-color:var(--green);background:var(--green-light);}
+  .quiz-opt[data-state="wrong"]{border-color:#c0392b;background:#fdecea;}
+  .quiz-opt .mark{flex:none;width:20px;height:20px;border-radius:50%;border:1px solid var(--n300);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;color:var(--n600);background:#fff;}
+  .quiz-fb{margin-top:10px;font-size:14px;font-weight:600;min-height:20px;}
+  .quiz-fb.ok{color:var(--green);}
+  .quiz-fb.no{color:#c0392b;}
+
+  .done{text-align:center;padding-top:16px;}
+  .done .badge{width:64px;height:64px;margin:0 auto 14px;border-radius:50%;background:var(--green-light);color:var(--green);display:flex;align-items:center;justify-content:center;font-size:30px;font-weight:700;}
+  .done h2{margin-bottom:6px;}
+  .score{display:inline-flex;gap:22px;margin-top:12px;padding:12px 22px;border:1px solid var(--n300);border-radius:10px;}
+  .score div{font-size:12px;font-weight:600;color:var(--n600);text-transform:uppercase;letter-spacing:.06em;}
+  .score b{display:block;margin-top:2px;font-size:20px;color:var(--ink);letter-spacing:0;}
+
+  .scorm-foot{flex:none;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 20px;border-top:1px solid var(--n300);background:#fff;}
+  .btn{height:38px;padding:0 18px;border-radius:19px;border:1px solid var(--n300);background:#fff;color:var(--n600);font-family:var(--sans);font-size:13.5px;font-weight:700;cursor:pointer;}
+  .btn:hover:not(:disabled){border-color:var(--orange);color:var(--orange-dark);}
+  .btn:disabled{opacity:.45;cursor:not-allowed;}
+  .btn.primary{border:0;background:var(--orange);color:#fff;box-shadow:0 2px 5px rgba(232,119,34,.28);}
+  .btn.primary:hover:not(:disabled){background:var(--orange-dark);color:#fff;}
+
+  @media (max-width:700px){
+    .scorm-body{padding:16px 14px;}
+    .scorm-head{padding:12px 14px 10px;}
+    .scorm-foot{padding:10px 14px;}
+    .cover{height:104px;font-size:14px;}
+  }
+</style>
+</head>
+<body>
+
+<header class="scorm-head">
+  <div class="scorm-kicker">Conteúdo SCORM</div>
+  <h1 class="scorm-title">Rotina de atendimento na prática</h1>
+  <div class="scorm-progress">
+    <div class="scorm-bar"><i id="bar"></i></div>
+    <span class="scorm-step" id="step">Tela 1 de 4</span>
+  </div>
+</header>
+
+<main class="scorm-body">
+  <section class="slide" data-slide>
+    <div class="cover">Módulo interativo · 8 min</div>
+    <h2>O que você vai treinar aqui</h2>
+    <p>Este módulo reúne as práticas que sustentam um atendimento consistente no
+      Suporte Lector: como abrir a conversa, como conduzir o diagnóstico e como
+      fechar o chamado sem deixar pontas soltas.</p>
+    <ul>
+      <li>Acolher o cliente e confirmar o contexto antes de agir.</li>
+      <li>Registrar o que foi feito enquanto você faz — não depois.</li>
+      <li>Encerrar com o próximo passo combinado e explícito.</li>
+    </ul>
+    <div class="callout">
+      <div><b>Antes de começar</b>Percorra as quatro telas até o fim. O progresso é
+        devolvido para a trilha automaticamente.</div>
+    </div>
+  </section>
+
+  <section class="slide" data-slide hidden>
+    <h2>1. Abertura do atendimento</h2>
+    <p>Os primeiros trinta segundos definem o tom do chamado. Confirme com quem
+      você está falando, repita o problema com as suas palavras e diga o que vai
+      fazer em seguida.</p>
+    <ul>
+      <li><b>Identifique-se</b> e confirme o nome e a instituição do cliente.</li>
+      <li><b>Reformule o problema</b> — isso evita diagnosticar a queixa errada.</li>
+      <li><b>Combine o tempo</b> que você vai levar na primeira verificação.</li>
+    </ul>
+    <div class="callout">
+      <div><b>Exemplo</b>"Então o relatório de turmas está saindo sem os alunos
+        transferidos, certo? Vou verificar o filtro do período agora, me dá dois
+        minutos."</div>
+    </div>
+  </section>
+
+  <section class="slide" data-slide hidden>
+    <h2>2. Diagnóstico e registro</h2>
+    <p>O registro não é burocracia: é o que permite outra pessoa continuar o
+      chamado sem começar do zero. Escreva enquanto investiga.</p>
+    <ul>
+      <li>Anote o que foi testado e o resultado de cada teste.</li>
+      <li>Anexe evidência — print, ID do registro, horário do erro.</li>
+      <li>Classifique o chamado assim que a causa ficar clara, não no fim.</li>
+    </ul>
+    <div class="callout">
+      <div><b>Sinal de alerta</b>Se você não consegue descrever o problema em uma
+        frase, ainda não tem o diagnóstico — volte a perguntar.</div>
+    </div>
+  </section>
+
+  <section class="slide" data-slide hidden>
+    <h2>3. Verificação rápida</h2>
+    <p>O cliente relata um erro intermitente e você já reproduziu o problema.
+      Qual é o próximo passo antes de escalar para o time técnico?</p>
+    <div id="opts">
+      <button class="quiz-opt" type="button" data-i="0"><span class="mark">A</span><span>Escalar imediatamente, já que o erro foi reproduzido.</span></button>
+      <button class="quiz-opt" type="button" data-i="1"><span class="mark">B</span><span>Registrar os passos de reprodução e a evidência no chamado, e só então escalar.</span></button>
+      <button class="quiz-opt" type="button" data-i="2"><span class="mark">C</span><span>Pedir que o cliente tente novamente mais tarde e encerrar o atendimento.</span></button>
+    </div>
+    <div class="quiz-fb" id="fb"></div>
+  </section>
+
+  <section class="slide done" data-slide hidden>
+    <div class="badge">✓</div>
+    <h2>Módulo concluído</h2>
+    <p>O resultado foi enviado para a trilha de treinamento.</p>
+    <div class="score">
+      <div>Progresso<b>100%</b></div>
+      <div>Aproveitamento<b id="finalScore">100%</b></div>
+    </div>
+  </section>
+</main>
+
+<footer class="scorm-foot">
+  <button class="btn" type="button" id="prev" disabled>Anterior</button>
+  <button class="btn primary" type="button" id="next">Próxima tela</button>
+</footer>
+
+<script>
+(function(){
+  var slides = Array.prototype.slice.call(document.querySelectorAll('[data-slide]'));
+  var TOTAL  = slides.length;
+  var TELAS  = TOTAL - 1;    // a última seção é o resultado, não uma tela de conteúdo
+  var QUIZ   = 3;            // índice da tela de verificação
+  var CORRECT= 1;            // alternativa correta
+  var bar = document.getElementById('bar');
+  var step = document.getElementById('step');
+  var prev = document.getElementById('prev');
+  var next = document.getElementById('next');
+  var fb = document.getElementById('fb');
+  var i = 0, answered = false, score = 100;
+
+  // Comunicação com o LMS (aqui, a tela de treinamento que embute este pacote).
+  // Um pacote SCORM real falaria com a API do LMS; o protótipo usa postMessage.
+  function report(status){
+    var pct = Math.min(100, Math.round(((i + 1) / TELAS) * 100));
+    try{
+      parent.postMessage({
+        source: 'scorm-module',
+        title: 'Rotina de atendimento na prática',
+        status: status,                       // 'incomplete' | 'completed'
+        progress: status === 'completed' ? 100 : pct,
+        score: status === 'completed' ? score : null
+      }, '*');
+    }catch(e){}
+  }
+
+  function render(){
+    slides.forEach(function(s, n){ s.hidden = n !== i; });
+    var concluido = i === TOTAL - 1;
+    bar.style.width = (concluido ? 100 : Math.round(((i + 1) / TELAS) * 100)) + '%';
+    step.textContent = concluido ? 'Concluído' : 'Tela ' + (i + 1) + ' de ' + TELAS;
+    prev.disabled = i === 0;
+    next.disabled = (i === QUIZ && !answered);
+    next.textContent = i === TOTAL - 1 ? 'Refazer módulo'
+                     : i === TOTAL - 2 ? 'Concluir módulo'
+                     : 'Próxima tela';
+    document.querySelector('.scorm-body').scrollTop = 0;
+    report(concluido ? 'completed' : 'incomplete');
+  }
+
+  document.getElementById('opts').addEventListener('click', function(e){
+    var btn = e.target.closest('.quiz-opt');
+    if(!btn || answered) return;
+    answered = true;
+    var pick = Number(btn.dataset.i);
+    var ok = pick === CORRECT;
+    btn.dataset.state = ok ? 'correct' : 'wrong';
+    if(!ok){
+      score = 60;
+      document.querySelector('.quiz-opt[data-i="' + CORRECT + '"]').dataset.state = 'correct';
+    }
+    fb.textContent = ok
+      ? 'Correto — a evidência registrada é o que permite ao time técnico continuar.'
+      : 'Ainda não. Escalar sem registro devolve o chamado para você.';
+    fb.className = 'quiz-fb ' + (ok ? 'ok' : 'no');
+    document.getElementById('finalScore').textContent = score + '%';
+    next.disabled = false;
+  });
+
+  prev.addEventListener('click', function(){ if(i > 0){ i--; render(); } });
+  next.addEventListener('click', function(){
+    if(i === TOTAL - 1){                 // refazer
+      i = 0; answered = false; score = 100;
+      fb.textContent = ''; fb.className = 'quiz-fb';
+      document.querySelectorAll('.quiz-opt').forEach(function(b){ delete b.dataset.state; });
+      document.getElementById('finalScore').textContent = '100%';
+      render();
+      return;
+    }
+    i++; render();
+  });
+
+  render();
+})();
+</script>
+</body>
+</html>

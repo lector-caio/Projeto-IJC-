@@ -1,0 +1,321 @@
+{
+ "descricao": "Leva CEGA do modo sem API: NÃO ajuste olhando para ela. Rode só para medir. Quando for usada para diagnóstico, escreva uma nova leva cega.",
+ "casos": [
+  {
+   "id": "B001",
+   "pergunta": "qual o investimento pra ter a lector na minha empresa?",
+   "faq": [
+    "preco"
+   ]
+  },
+  {
+   "id": "B002",
+   "pergunta": "vcs tem aplicativo pra celular",
+   "faq": [
+    "app-mobile"
+   ]
+  },
+  {
+   "id": "B003",
+   "pergunta": "gostaria de agendar uma reunião com o comercial",
+   "faq": [
+    "demonstracao"
+   ]
+  },
+  {
+   "id": "B004",
+   "pergunta": "tem como falar com alguém agora?",
+   "faq": [
+    "falar-humano"
+   ]
+  },
+  {
+   "id": "B005",
+   "pergunta": "vocês trabalham com quais empresas?",
+   "faq": [
+    "clientes-referencia"
+   ]
+  },
+  {
+   "id": "B006",
+   "pergunta": "desde quando a lector existe?",
+   "faq": [
+    "historia-numeros"
+   ]
+  },
+  {
+   "id": "B007",
+   "pergunta": "o que exatamente vocês oferecem?",
+   "faq": [
+    "sobre-lector",
+    "ferramentas"
+   ]
+  },
+  {
+   "id": "B008",
+   "pergunta": "qual a vantagem em relação ao moodle?",
+   "faq": [
+    "diferenciais"
+   ]
+  },
+  {
+   "id": "B009",
+   "pergunta": "achei caro",
+   "faq": [
+    "objecao-preco"
+   ]
+  },
+  {
+   "id": "B010",
+   "pergunta": "dá pra organizar os cursos em trilhas?",
+   "faq": [
+    "trilhas"
+   ]
+  },
+  {
+   "id": "B011",
+   "pergunta": "gera certificado no final?",
+   "faq": [
+    "certificados"
+   ]
+  },
+  {
+   "id": "B012",
+   "pergunta": "posso usar scorm?",
+   "faq": [
+    "formatos-conteudo"
+   ]
+  },
+  {
+   "id": "B013",
+   "pergunta": "consigo aplicar avaliação depois do treinamento?",
+   "faq": [
+    "avaliacoes"
+   ]
+  },
+  {
+   "id": "B014",
+   "pergunta": "controla validade dos treinamentos obrigatórios?",
+   "faq": [
+    "obrigatorios-compliance"
+   ]
+  },
+  {
+   "id": "B015",
+   "pergunta": "dá pra agendar treinamento presencial?",
+   "faq": [
+    "presencial"
+   ]
+  },
+  {
+   "id": "B016",
+   "pergunta": "tem relatório de quem fez os cursos?",
+   "faq": [
+    "relatorios"
+   ]
+  },
+  {
+   "id": "B017",
+   "pergunta": "tem videoconferência integrada?",
+   "faq": [
+    "webconferencia"
+   ]
+  },
+  {
+   "id": "B018",
+   "pergunta": "fica gravado o treinamento ao vivo?",
+   "faq": [
+    "gravacao-presenca"
+   ]
+  },
+  {
+   "id": "B019",
+   "pergunta": "a ia gera questões de prova?",
+   "faq": [
+    "ia"
+   ]
+  },
+  {
+   "id": "B020",
+   "pergunta": "vocês treinam a ia com meus dados?",
+   "faq": [
+    "ia-privacidade"
+   ]
+  },
+  {
+   "id": "B021",
+   "pergunta": "tem robozinho de atendimento pros alunos?",
+   "faq": [
+    "chatbot"
+   ]
+  },
+  {
+   "id": "B022",
+   "pergunta": "tem gamificação com medalhas?",
+   "faq": [
+    "gamificacao"
+   ]
+  },
+  {
+   "id": "B023",
+   "pergunta": "tem rede social corporativa?",
+   "faq": [
+    "rede-social"
+   ]
+  },
+  {
+   "id": "B024",
+   "pergunta": "dá pra fazer pdi?",
+   "faq": [
+    "talentos-pdi"
+   ]
+  },
+  {
+   "id": "B025",
+   "pergunta": "consigo registrar ciência de leitura das normas?",
+   "faq": [
+    "documentos"
+   ]
+  },
+  {
+   "id": "B026",
+   "pergunta": "funciona no iphone?",
+   "faq": [
+    "app-mobile"
+   ]
+  },
+  {
+   "id": "B027",
+   "pergunta": "integra com sap?",
+   "faq": [
+    "integracoes"
+   ]
+  },
+  {
+   "id": "B028",
+   "pergunta": "consigo subir os usuários por planilha?",
+   "faq": [
+    "importar-usuarios"
+   ]
+  },
+  {
+   "id": "B029",
+   "pergunta": "vocês ajudam na migração do sistema antigo?",
+   "faq": [
+    "migracao"
+   ]
+  },
+  {
+   "id": "B030",
+   "pergunta": "dá pra cobrar pelos cursos?",
+   "faq": [
+    "vender-cursos"
+   ]
+  },
+  {
+   "id": "B031",
+   "pergunta": "os dados são criptografados?",
+   "faq": [
+    "seguranca-lgpd"
+   ]
+  },
+  {
+   "id": "B032",
+   "pergunta": "fica com a identidade visual da minha empresa?",
+   "faq": [
+    "white-label"
+   ]
+  },
+  {
+   "id": "B033",
+   "pergunta": "tem suporte depois da implantação?",
+   "faq": [
+    "suporte"
+   ]
+  },
+  {
+   "id": "B034",
+   "pergunta": "vocês produzem videoaula?",
+   "faq": [
+    "conteudo-sob-demanda"
+   ]
+  },
+  {
+   "id": "B035",
+   "pergunta": "como funciona o diagnóstico de gaps de vocês?",
+   "faq": [
+    "diagnostico-gaps"
+   ]
+  },
+  {
+   "id": "B036",
+   "pergunta": "isso é uma ia respondendo?",
+   "faq": [
+    "assistente-virtual"
+   ]
+  },
+  {
+   "id": "B037",
+   "pergunta": "obrigada pela ajuda",
+   "faq": [
+    "agradecimento"
+   ]
+  },
+  {
+   "id": "B038",
+   "pergunta": "entendi, legal",
+   "faq": [
+    "reacao-positiva"
+   ]
+  },
+  {
+   "id": "B039",
+   "pergunta": "tem teste gratuito?",
+   "faq": [
+    "teste-gratis"
+   ]
+  },
+  {
+   "id": "B040",
+   "pergunta": "quanto tempo pra colocar no ar?",
+   "faq": [
+    "prazo-implantacao"
+   ]
+  },
+  {
+   "id": "B041",
+   "pergunta": "vocês fazem controle de ponto?",
+   "faq": [
+    "outros-sistemas-rh"
+   ]
+  },
+  {
+   "id": "B042",
+   "pergunta": "qual o melhor time de futebol?",
+   "faq": [
+    "desconhecido"
+   ]
+  },
+  {
+   "id": "B043",
+   "pergunta": "o que é learning management system?",
+   "faq": [
+    "o-que-e-lms"
+   ]
+  },
+  {
+   "id": "B044",
+   "pergunta": "serve pra empresa pequena?",
+   "faq": [
+    "porte-empresa"
+   ]
+  },
+  {
+   "id": "B045",
+   "pergunta": "quantas pessoas cabem numa live?",
+   "faq": [
+    "capacidade-sala"
+   ]
+  }
+ ]
+}

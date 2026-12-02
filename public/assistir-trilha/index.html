@@ -1,0 +1,1621 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="/favicon.ico" sizes="any" />
+<title>Onboarding do Suporte Lector — Trilha</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/lector-icons/css/lector-icons.css">
+<style>
+  :root{
+    --orange:#E87722; --orange-dark:#C4611A; --orange-subtle:#FDF0E6;
+    --teal:#1B8CA6; --teal-light:#E4F4F8;
+    --green:#3D8A52; --green-light:#EAF6EE; --success:#2E7D32;
+    --navy:#1C4B82; --navy-light:#E4EBF5;
+    --warn:#B45309; --warn-light:#FEF8EC;
+    --n0:#fff; --n50:#F9F9F9; --n100:#F5F5F5; --n200:#EBEBEB; --n300:#E0E0E0;
+    --n400:#CCCCCC; --n500:#999999; --n600:#666666; --n700:#444444; --n900:#1A1A1A;
+    --ink:#1A1A1A; --muted:#666; --sub:#999;
+    --sans:'Source Sans 3','Segoe UI',system-ui,sans-serif;
+    --r-sm:4px; --r-md:6px; --r-lg:8px;
+    --shadow-sm:0 1px 3px rgba(0,0,0,.08),0 1px 2px rgba(0,0,0,.04);
+    --shadow-md:0 4px 6px rgba(0,0,0,.07),0 2px 4px rgba(0,0,0,.05);
+    --side-w:clamp(400px,22vw,640px);
+    --ease-panel:cubic-bezier(.33,1,.68,1); --dur-panel:.3s;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;height:100%;}
+  body{font-family:var(--sans);color:var(--ink);background:var(--n0);font-size:14px;-webkit-font-smoothing:antialiased;}
+  .ui-icon{display:inline-flex;align-items:center;justify-content:center;line-height:1;flex:none;}
+  .ui-icon:before{width:auto;margin:0;}
+  .ui-teal{color:var(--teal);}
+  .ui-orange{color:var(--orange);}
+  .ui-warn{color:var(--warn);}
+  .ui-green{color:var(--green);}
+  .ui-navy{color:var(--navy);}
+  .page-loader{position:fixed;inset:0;z-index:240;background:#fff;display:flex;align-items:center;justify-content:center;transition:opacity .32s ease,visibility .32s ease;}
+  body.page-loaded .page-loader{opacity:0;visibility:hidden;pointer-events:none;}
+  .lector-spinner{--size:56px;--blade-width:calc(var(--size)*.06);position:relative;width:var(--size);height:var(--size);transform:rotateZ(45deg);perspective:1000px;}
+  .ls-blade{position:absolute;inset:0;border-radius:50%;animation:lsSpin 1s linear infinite;}
+  .ls-blade-a{color:var(--orange);transform:rotateX(70deg);}
+  .ls-blade-b{color:var(--navy);transform:rotateY(70deg);animation-delay:.4s;}
+  @keyframes lsSpin{
+    0%,100%{box-shadow:var(--blade-width) 0 0 0 currentcolor;}
+    12%{box-shadow:var(--blade-width) var(--blade-width) 0 0 currentcolor;}
+    25%{box-shadow:0 var(--blade-width) 0 0 currentcolor;}
+    37%{box-shadow:calc(var(--blade-width) * -1) var(--blade-width) 0 0 currentcolor;}
+    50%{box-shadow:calc(var(--blade-width) * -1) 0 0 0 currentcolor;}
+    62%{box-shadow:calc(var(--blade-width) * -1) calc(var(--blade-width) * -1) 0 0 currentcolor;}
+    75%{box-shadow:0 calc(var(--blade-width) * -1) 0 0 currentcolor;}
+    87%{box-shadow:var(--blade-width) calc(var(--blade-width) * -1) 0 0 currentcolor;}
+  }
+  .app{display:flex;height:100vh;overflow:hidden;}
+  body.sidebar-collapsed .side{margin-left:calc(var(--side-w) * -1);visibility:hidden;transition:margin-left var(--dur-panel) var(--ease-panel),visibility 0s linear var(--dur-panel);}
+
+  /* ───── Left panel (trilha context) ───── */
+  .side{width:var(--side-w);flex:none;background:var(--n50);border-right:1px solid var(--n300);display:flex;flex-direction:column;margin-left:0;visibility:visible;transition:margin-left var(--dur-panel) var(--ease-panel),visibility 0s;}
+  .side-head{padding:11px 16px 4px;background:#ff8033;display:flex;align-items:flex-start;gap:12px;border:0;color:#fff;}
+  .side-head > div{order:2;min-width:0;padding-top:1px;}
+  .side-head .lbl{display:none;}
+  .side-head h1{max-width:170px;font-size:18px;font-weight:700;color:#fff;margin:0;line-height:1.15;}
+  .closebtn{width:34px;height:34px;border-radius:50%;border:1.5px solid var(--n300);background:#fff;color:var(--muted);display:flex;align-items:center;justify-content:center;cursor:pointer;flex:none;transition:.12s;}
+  .closebtn:hover{border-color:var(--orange);color:var(--orange);}
+  .side-head .closebtn{order:1;width:34px;height:34px;margin:0;border:0;border-radius:4px;background:transparent;color:#fff;}
+  .side-head .closebtn svg{width:20px;height:20px;}
+  .side-head .closebtn .ui-icon{font-size:18px;}
+  .side-head .closebtn:hover{background:rgba(255,255,255,.14);color:#fff;border-color:transparent;}
+
+  .progress-box{padding:2px 16px 16px;background:#ff8033;border-bottom:0;display:block;}
+  .progress-box .pm{display:block;margin-top:14px;}
+  .progress-box .pm:first-child{margin-top:0;}
+  .ring{ --p:26; width:56px;height:56px;flex:none;border-radius:50%;position:relative;
+    background:conic-gradient(var(--orange) calc(var(--p)*1%), var(--n200) 0);}
+  .ring.teal{background:conic-gradient(var(--teal) calc(var(--p)*1%), var(--n200) 0);}
+  .ring::after{content:'';position:absolute;inset:6px;background:var(--n50);border-radius:50%;}
+  .ring b{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;z-index:1;font-size:14px;font-weight:700;color:var(--ink);}
+  .progress-box .ring{display:none;}
+  .pm .pt{font-size:12px;font-weight:700;letter-spacing:0;text-transform:uppercase;color:#fff;line-height:1;display:flex;align-items:center;justify-content:space-between;margin-bottom:7px;}
+  .pm .pt b{font-size:12px;font-weight:700;color:#fff;}
+  .meter{height:5px;border-radius:99px;background:rgba(255,255,255,.34);overflow:hidden;}
+  .meter i{display:block;width:calc(var(--p)*1%);height:100%;border-radius:inherit;background:#fff;}
+  .side-finish{width:100%;height:34px;margin-top:18px;border:1px solid rgba(255,255,255,.35);border-radius:10px;background:rgba(255,255,255,.18);color:#fff;font-family:var(--sans);font-size:13.5px;font-weight:800;letter-spacing:.03em;text-transform:uppercase;display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:inset 0 1px 0 rgba(255,255,255,.16);}
+  .side-finish:hover{background:rgba(255,255,255,.25);}
+  .side-mobile-back{display:none;}
+
+  .etapas{flex:1;overflow-y:auto;padding:8px 6px;}
+  .etapa{margin-bottom:6px;border:1px solid var(--n300);border-radius:var(--r-md);background:#fff;overflow:hidden;transition:border-color .12s;}
+  .etapa.open{border-color:var(--orange);}
+  .etapa-h{height:64px;display:flex;align-items:center;gap:12px;padding:12px 10px;cursor:pointer;user-select:none;}
+  .etapa-h:hover{background:var(--n50);}
+  .node{width:28px;height:28px;border-radius:var(--r-md);flex:none;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;border:2px solid var(--n400);color:var(--n600);background:#fff;}
+  .etapa.done .node{background:var(--green-light);border-color:var(--green);color:var(--green);}
+  .etapa.open .node{background:var(--orange);border-color:var(--orange);color:#fff;}
+  .etapa-h .name{font-size:14px;font-weight:600;color:var(--ink);}
+  .eh-mid{flex:1;min-width:0;}
+  .eh-date{font-size:11px;font-weight:500;color:var(--muted);margin-top:2px;display:flex;align-items:center;gap:4px;}
+  .eh-date svg{flex:none;opacity:.7;}
+  .eh-date .ui-icon{font-size:12px;opacity:.7;}
+  .eh-date.none{color:var(--sub);font-style:italic;}
+  .etapa.open .etapa-h .name{color:var(--orange-dark);}
+  .etapa-h .chev{color:var(--sub);transition:transform .2s;}
+  .etapa-h .chev .ui-icon{font-size:14px;}
+  .etapa.open .etapa-h .chev{transform:rotate(180deg);}
+  .etapa-body{border-top:1px solid var(--n200);display:none;}
+  .etapa.open .etapa-body{display:block;animation:fade .16s ease;}
+  .conteudo{display:flex;align-items:flex-start;gap:8px;padding:10px 8px;border-bottom:1px solid var(--n100);cursor:pointer;transition:background .1s;}
+  .conteudo:last-child{border-bottom:none;}
+  .conteudo:hover{background:var(--n50);}
+  .conteudo.checked:not(.active){background:rgba(61,138,82,.05);}
+  .conteudo.checked .ctico{color:var(--green);transition:color .15s;}
+  .ctico{transition:color .15s;}
+  @property --fpct{syntax:'<number>';initial-value:0;inherits:false;}
+  @keyframes fillDonut{from{--fpct:0}to{--fpct:100}}
+  @keyframes paAppear{from{opacity:0;transform:scale(.7)}to{opacity:1;transform:scale(1)}}
+  .pa-pie.filling{background:radial-gradient(circle at center,var(--n0) 0 54%,transparent 56%),conic-gradient(var(--orange) calc(var(--fpct)*1%),var(--n300) 0);animation:fillDonut .8s cubic-bezier(.25,.8,.25,1) forwards;}
+  .pa.pa-new{animation:paAppear .25s ease-out;}
+  .conteudo.active{background:var(--orange-subtle);border-left:3px solid var(--orange);padding-left:5px;}
+  .conteudo.locked{background:#f7f7f7;cursor:not-allowed;opacity:.74;}
+  .conteudo.locked:hover{background:#f7f7f7;}
+  .conteudo.locked .ctico{background:#eceff1!important;}
+  .conteudo.locked svg{stroke:#a8adb4!important;}
+  .conteudo.locked svg [fill]{fill:#a8adb4!important;}
+  .conteudo.locked .ui-icon{color:#a8adb4!important;}
+  .conteudo.locked .cc-name{color:#858b94;}
+  .conteudo.locked .cc-type{color:#a0a5ad;}
+  .ctico{width:18px;flex:none;display:flex;align-items:flex-start;padding-top:2px;color:var(--n400);}
+  .ctico .ui-icon{font-size:15px;}
+  .ctico .ui-icon{font-size:16px;}
+  .conteudo .cc-mid{flex:1;min-width:0;display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"try try" "name name" "type type" "meta pa";column-gap:10px;row-gap:1px;align-items:center;align-content:start;min-height:72px;}
+  .conteudo .cc-name{grid-area:name;font-size:13px;font-weight:600;color:var(--ink);line-height:1.3;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;white-space:normal;overflow:hidden;text-overflow:ellipsis;overflow-wrap:anywhere;cursor:default;}
+  .conteudo.active .cc-name{font-weight:600;}
+  .conteudo .cc-type{grid-area:type;font-size:10px;font-weight:500;letter-spacing:.04em;text-transform:uppercase;color:var(--sub);margin-top:0;display:flex;align-items:center;gap:5px;min-width:0;}
+  .pa{grid-area:pa;display:flex;justify-content:flex-end;align-items:center;gap:7px;margin-top:0;padding-right:2px;align-self:center;white-space:nowrap;}
+  .pa-item{display:inline-flex;align-items:center;gap:4px;color:var(--orange-dark);}
+  .pa .lab{min-width:8px;text-align:center;font-size:12px;font-weight:700;color:var(--orange);line-height:1;}
+  .pa-pie{width:32px;height:32px;border-radius:50%;background:radial-gradient(circle at center, var(--n0) 0 56%, transparent 58%), conic-gradient(var(--orange) calc(var(--pct,100)*1%), var(--n300) 0);color:var(--orange-dark);display:inline-flex;align-items:center;justify-content:center;font-size:9.5px;font-weight:800;letter-spacing:0;line-height:1;box-shadow:inset 0 0 0 1px rgba(0,0,0,.06);}
+  .conteudo.active .pa-pie{background:radial-gradient(circle at center, var(--orange-subtle) 0 56%, transparent 58%), conic-gradient(var(--orange) calc(var(--pct,100)*1%), #f3c8a1 0);}
+  .conteudo.locked .pa-pie{background:radial-gradient(circle at center, #f7f7f7 0 56%, transparent 58%), conic-gradient(#a8adb4 calc(var(--pct,100)*1%), #d9dde2 0);color:#7a8089;}
+  .pa .lab-hint{position:relative;display:inline-flex;align-items:center;justify-content:center;cursor:help;outline:none;}
+  .pa .lab-hint::before,.pa .lab-hint::after{position:absolute;left:50%;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .12s ease,transform .12s ease,visibility .12s ease;z-index:30;}
+  .pa .lab-hint::before{content:"";bottom:calc(100% + 2px);transform:translateX(-50%) translateY(3px);border:5px solid transparent;border-top-color:#1f2937;}
+  .pa .lab-hint::after{content:attr(data-hint);bottom:calc(100% + 12px);transform:translateX(-50%) translateY(3px);background:#1f2937;color:#fff;border-radius:4px;padding:5px 7px;font-size:11px;font-weight:700;line-height:1;white-space:nowrap;box-shadow:0 4px 12px rgba(0,0,0,.16);}
+  .pa .lab-hint:hover::before,.pa .lab-hint:hover::after,.pa .lab-hint:focus-visible::before,.pa .lab-hint:focus-visible::after{opacity:1;visibility:visible;transform:translateX(-50%) translateY(0);}
+  .cc-status{grid-area:meta;font-size:11px;font-weight:700;margin-top:0;line-height:1.2;}
+  .cc-status.approved{color:var(--green);}
+  .cc-status.failed{color:#c2410c;}
+  .cc-status.progress{color:var(--teal);}
+  .cc-status.muted{color:var(--sub);}
+  .cc-status.blocked{color:#7a8089;}
+  .cc-try{grid-area:try;font-size:10px;font-weight:400;color:var(--sub);white-space:nowrap;align-self:center;}
+  /* Destaque sutil de tentativas — só para conteúdos de Avaliação e Treinamento, onde o número de tentativas é acionável */
+  .cc-try.cc-try-hl{color:var(--orange-dark);font-weight:700;}
+  .cc-meta-row{grid-area:meta;display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:0;}
+  .cc-meta-row .cc-status,.cc-meta-row .cc-try{margin-top:0;}
+
+  /* ───── Main column ───── */
+  .main{flex:1;display:flex;flex-direction:column;min-width:0;}
+  .topbar{height:56px;flex:none;display:flex;align-items:center;gap:14px;padding:0 24px;border-bottom:1px solid var(--n300);background:#fff;transition:padding-left var(--dur-panel) var(--ease-panel);}
+  .btn-accent{width:38px;height:38px;border-radius:50%;border:none;background:var(--orange);color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;flex:none;transition:.12s;box-shadow:0 2px 6px rgba(232,119,34,.32);padding:0;}
+  .btn-accent:hover{background:var(--orange-dark);}
+  .btn-accent.center.middle{align-items:center;justify-content:center;}
+  .btn-accent[class*=" icon-"]:before{width:auto;margin:0;font-size:18px;line-height:1;}
+  .crumbs{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--muted);flex-wrap:wrap;min-width:0;}
+  .crumbs .sep{color:var(--n400);}
+  .crumbs a{color:var(--muted);text-decoration:none;cursor:pointer;}
+  .crumbs a:hover{color:var(--orange);}
+  .crumbs .cur{color:var(--orange);font-weight:600;}
+  .mobile-crumbs{display:none;}
+  .topbar-actions{margin-left:auto;display:flex;align-items:center;gap:16px;}
+  .iconbtn{color:var(--sub);cursor:pointer;display:flex;}
+  .iconbtn:hover{color:var(--muted);}
+  .avatar{width:32px;height:32px;border-radius:50%;background:var(--orange);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:600;font-size:13px;cursor:pointer;}
+
+  .scroll{flex:1;overflow-y:auto;}
+  .pagehead{padding:14px 24px 0;}
+  .trail-summary{min-height:146px;background:#fff;border:1px solid #dcdcdc;border-radius:6px;box-shadow:0 1px 3px rgba(0,0,0,.14);display:flex;align-items:center;gap:24px;padding:20px 24px;}
+  .trail-cover{width:196px;height:112px;margin:0;border:1px solid #ececec;border-radius:7px;overflow:hidden;background:#f6f7f8;flex:none;}
+  .trail-cover img{display:block;width:100%;height:100%;object-fit:cover;}
+  .trail-copy{min-width:0;flex:1;}
+  .trail-copy h2{font-size:22px;font-weight:700;margin:0;color:#111;line-height:1.2;}
+
+  /* ── Conteúdo da trilha: sempre abre fora da tela, num overlay cheio ── */
+  body.training-open .app,body.inline-pdf-open .app,body.inline-video-open .app,body.inline-scorm-open .app,body.inline-avaliacao-open .app{display:none;}
+  .inline-media-reader{display:none;position:fixed;inset:0;z-index:200;flex-direction:column;background:#252525;}
+  body.inline-pdf-open .inline-media-reader,body.inline-video-open .inline-media-reader,body.inline-scorm-open .inline-media-reader,body.inline-avaliacao-open .inline-media-reader{display:flex;}
+  body.inline-scorm-open .inline-media-reader,body.inline-avaliacao-open .inline-media-reader{background:#fff;}
+  .inline-pdf-head{display:flex;height:48px;flex:none;background:#fff;border-bottom:1px solid var(--n300);align-items:center;padding:0 16px;gap:10px;}
+  .inline-pdf-title{font-size:13px;font-weight:700;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+  .inline-media-caption{display:none;flex:none;margin:0;padding:12px 16px calc(12px + env(safe-area-inset-bottom));background:#fff;border-top:1px solid var(--n300);font-size:15px;font-weight:700;color:var(--ink);line-height:1.3;}
+  .reader-back.inline-reader-back{flex:none;}
+  /* resource nav lateral (Lector Live style) — flutua sobre qualquer overlay de conteúdo */
+  .content-nav-arrows{display:none;position:fixed;inset:0;z-index:210;pointer-events:none;}
+  body.inline-pdf-open .content-nav-arrows,body.inline-video-open .content-nav-arrows,body.inline-scorm-open .content-nav-arrows,body.inline-avaliacao-open .content-nav-arrows{display:block;}
+  .left-arrow-resource-area,.right-arrow-resource-area{position:absolute;top:0;bottom:0;width:80px;display:flex;align-items:center;justify-content:center;pointer-events:auto;}
+  .left-arrow-resource-area{left:0;}
+  .right-arrow-resource-area{right:0;}
+  /* Botão invisível em 60×60 até o hover (ou o hint de abertura), expande para
+     375×110 com o nome do próximo/anterior */
+  .resource-arrow-btn{
+    cursor:pointer;position:absolute;overflow:hidden;
+    width:375px;height:110px;
+    max-width:60px;max-height:60px;
+    display:flex;align-items:center;justify-content:center;
+    border-radius:20px;border:2px solid #fff;
+    background:#eb6200;color:#fff;
+    transition:opacity .16s ease-out, max-width .12s ease-in-out, max-height .12s ease-in-out, border-radius .12s, box-shadow .12s;
+    opacity:0;
+  }
+  /* Prev: left-anchored (expands rightward); Next: right-anchored (expands leftward) */
+  .left-arrow-resource-area .resource-arrow-btn{left:10px;}
+  .right-arrow-resource-area .resource-arrow-btn{right:10px;}
+  /* Disabled: gray, no pointer events */
+  .resource-arrow-btn[disabled]{background:#d2d2d2;color:#888;pointer-events:none;cursor:not-allowed;}
+  /* Aparecem com o ponteiro sobre o conteúdo e somem quando ele sai. O estado
+     vem do JS (`body.content-nav-visible`) porque o conteúdo é um iframe: com o
+     cursor dentro dele o documento desta página perde o :hover por completo, e
+     uma regra de CSS sozinha nunca chegaria a valer. */
+  body.content-nav-visible .resource-arrow-btn,
+  .content-nav-arrows:hover .resource-arrow-btn{opacity:1;box-shadow:0 4px 14px rgba(0,0,0,.36);}
+  /* Expand on button hover (only non-disabled) */
+  .resource-arrow-btn:not([disabled]):hover{max-width:375px;max-height:110px;}
+  /* Collapse icon when expanded, reveal preview panel */
+  .resource-arrow-btn > .btn-icon{font-size:30px;transition:opacity .15s;}
+  .resource-arrow-btn:not([disabled]):hover > .btn-icon{display:none;}
+  /* Preview panel — lives inside the button, hidden until expanded */
+  .resource-preview-panel{
+    display:none;
+    width:375px;min-width:375px;height:110px;padding:20px;
+    color:#fff;flex:0 0 auto;
+    flex-direction:row-reverse;justify-content:space-between;align-items:center;
+  }
+  .resource-arrow-btn:not([disabled]):hover .resource-preview-panel{display:flex;}
+  /* Prev: icon on left, text on right */
+  .left-arrow-resource-area .resource-preview-panel{flex-direction:row;}
+  .left-arrow-resource-area .resource-preview-text-info{align-items:flex-end;}
+  .resource-preview-icon{font-size:45px;flex:none;}
+  .resource-preview-text-info{display:flex;flex-direction:column;}
+  .resource-preview-label{font-size:14px;opacity:.5;text-align:start;}
+  .resource-preview-name{font-weight:600;font-size:16px;line-height:26px;text-align:start;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;text-overflow:ellipsis;word-break:break-all;}
+  /* Nav anterior/próximo no topo do leitor — escondida por padrão, aparece ≤760px com um overlay de conteúdo aberto */
+  .inline-content-nav{display:none;align-items:center;gap:10px;margin-left:auto;flex:none;}
+  .inline-content-nav-btn{display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:50%;border:0;background:var(--orange);color:#fff;cursor:pointer;transition:.12s;}
+  .inline-content-nav-btn:hover{background:var(--orange-dark);}
+  .inline-content-nav-btn:disabled{opacity:.35;cursor:default;pointer-events:none;}
+  .inline-content-nav-btn .ui-icon{font-size:15px;}
+  /* Training overlay (módulo de treinamento embutido) */
+  .training-overlay{display:none;position:fixed;inset:0;z-index:200;background:#fff;flex-direction:column;}
+  body.training-open .training-overlay{display:flex;}
+  .training-frame{flex:1;border:0;width:100%;background:#f5f5f5;}
+  .inline-pdf-frame{width:100%;flex:1;min-height:0;border:0;background:#252525;}
+  .inline-video-frame{display:none;width:100%;flex:1;min-height:0;background:#111;object-fit:contain;}
+  body.inline-video-open .inline-pdf-frame{display:none;}
+  body.inline-video-open .inline-video-frame{display:block;}
+  .inline-avaliacao-frame{display:none;width:100%;flex:1;min-height:0;border:0;background:#fff;}
+  .inline-scorm-frame{display:none;width:100%;flex:1;min-height:0;border:0;background:#fff;}
+  body.inline-scorm-open .inline-pdf-frame{display:none;}
+  body.inline-scorm-open .inline-scorm-frame{display:block;}
+  body.inline-avaliacao-open .inline-pdf-frame{display:none;}
+  body.inline-avaliacao-open .inline-avaliacao-frame{display:block;}
+  .tabs-wrap{position:relative;}
+  .tabs{display:flex;border-bottom:1px solid var(--n300);padding:0 32px;margin-top:0;position:sticky;top:0;background:#fff;z-index:10;cursor:grab;user-select:none;}
+  .tabs.dragging{cursor:grabbing;}
+  .tab{padding:11px 0;margin-right:28px;font-size:14px;font-weight:500;color:var(--muted);border-bottom:2px solid transparent;margin-bottom:-1px;cursor:pointer;letter-spacing:.04em;text-transform:uppercase;transition:color .12s;white-space:nowrap;}
+  .tab:hover{color:var(--ink);}
+  .tab.active{color:var(--orange);font-weight:600;border-bottom-color:var(--orange);}
+  .tabs-nav-btn{display:none;position:absolute;top:0;bottom:1px;width:38px;align-items:center;z-index:11;border:0;padding:0;margin:0;cursor:pointer;background:transparent;opacity:1;transition:opacity .15s;}
+  .tabs-nav-btn.prev{left:0;justify-content:flex-start;background:linear-gradient(to left, rgba(255,255,255,0), #fff 60%);}
+  .tabs-nav-btn.next{right:0;justify-content:flex-end;background:linear-gradient(to right, rgba(255,255,255,0), #fff 60%);}
+  .tabs-nav-btn .chip{display:flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:50%;background:#fff;border:1px solid var(--n300);box-shadow:var(--shadow-sm);color:var(--sub);transition:background .15s,border-color .15s,color .15s,transform .1s;}
+  .tabs-nav-btn.prev .chip{margin-left:3px;}
+  .tabs-nav-btn.next .chip{margin-right:3px;}
+  .tabs-nav-btn .chip .ui-icon{font-size:10px;}
+  .tabs-nav-btn:hover .chip{background:var(--orange-subtle);border-color:var(--orange);color:var(--orange-dark);}
+  .tabs-nav-btn:active .chip{transform:scale(.88);}
+  .tabs-wrap.tabs-at-start .tabs-nav-btn.prev{opacity:0;pointer-events:none;}
+  .tabs-wrap.tabs-at-end .tabs-nav-btn.next{opacity:0;pointer-events:none;}
+
+  .panel{padding:24px 32px 56px;display:none;}
+  .panel.show{display:block;animation:fade .2s ease;}
+  @keyframes fade{from{opacity:0;transform:translateY(4px);}to{opacity:1;transform:none;}}
+
+  /* KPI */
+  .kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:18px;}
+  .kpi{background:#fff;border:1px solid var(--n300);border-top:3px solid var(--orange);border-radius:var(--r-md);padding:16px 18px;box-shadow:var(--shadow-sm);}
+  .kpi.teal{border-top-color:var(--teal);}
+  .kpi.navy{border-top-color:var(--navy);}
+  .kpi .klbl{font-size:11px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--sub);}
+  .kpi .kval{font-size:28px;font-weight:700;color:var(--ink);margin-top:8px;line-height:1;}
+  .kpi.teal .kval{color:var(--teal);font-size:20px;}
+  .kpi.navy .kval{color:var(--navy);}
+  .kpi .ksub{font-size:12px;color:var(--muted);margin-top:6px;}
+
+  .card{background:#fff;border:1px solid var(--n300);border-radius:var(--r-md);box-shadow:var(--shadow-sm);}
+  .card-head{display:flex;align-items:center;justify-content:space-between;padding:16px 18px 12px;border-bottom:1px solid var(--n200);gap:12px;flex-wrap:wrap;}
+  .card-head h3{font-size:16px;font-weight:600;margin:0;color:var(--ink);}
+  .card-body{padding:18px;}
+
+  /* Desempenho por etapa */
+  .perf-body{display:flex;flex-direction:column;gap:22px;}
+  .perf-group:not(:last-child){padding-bottom:22px;border-bottom:1px solid var(--n200);}
+  .perf-row.perf-row-head{padding:0 0 8px;margin-bottom:2px;border-top:none;border-bottom:1px solid var(--n300);}
+  .perf-row-head > div{font-size:10px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--sub);}
+  .perf-row-head .perf-row-name{display:flex;align-items:baseline;gap:8px;white-space:nowrap;overflow:visible;}
+  .perf-row-head .perf-row-name .label{color:#808080;}
+  .perf-row-head .perf-row-type,.perf-row-head .perf-row-peso,.perf-row-head .perf-row-carga{white-space:nowrap;}
+  .perf-row-head .perf-row-metric{font-size:10px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--sub);}
+  .perf-rows{display:flex;flex-direction:column;}
+  .perf-row{display:flex;align-items:center;gap:16px;padding:10px 0;border-top:1px solid var(--n100);min-height:38px;}
+  .perf-row:first-child{border-top:none;}
+  .perf-row-name{flex:1 1 260px;max-width:560px;min-width:120px;font-size:13px;font-weight:600;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+  .perf-row-type{flex:0 0 100px;font-size:11px;font-weight:500;letter-spacing:.03em;text-transform:uppercase;color:var(--sub);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+  .perf-row-peso{flex:0 0 50px;font-size:12px;font-weight:600;color:var(--ink);text-align:center;}
+  .perf-row-carga{flex:0 0 72px;font-size:12px;font-weight:600;color:var(--ink);text-align:center;white-space:nowrap;}
+  .perf-row-metric{flex:1 1 240px;display:flex;flex-direction:column;gap:5px;}
+  .perf-metric-line{display:flex;align-items:center;gap:6px;}
+  .perf-metric-lbl{flex:none;width:84px;font-size:10px;font-weight:600;color:var(--sub);text-align:left;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+  .perf-row-bar{flex:1;height:5px;border-radius:99px;background:var(--n200);overflow:hidden;}
+  .perf-row-bar i{display:block;height:100%;border-radius:99px;background:var(--orange);transition:width .5s cubic-bezier(.16,.85,.24,1);}
+  .perf-metric-line.line-a .perf-row-bar i.approved{background:var(--green);}
+  .perf-metric-line.line-a .perf-row-bar i.failed{background:#c2410c;}
+  .perf-metric-line.line-a .perf-row-bar i.progress{background:var(--teal);}
+  .perf-metric-line.line-a .perf-row-bar i.muted,.perf-metric-line.line-a .perf-row-bar i.blocked{background:var(--n400);}
+  .perf-row-pct{font-size:11px;font-weight:700;color:var(--muted);width:32px;text-align:right;flex:none;}
+  .perf-row-status{flex:0 0 96px;font-size:11px;font-weight:700;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+  .perf-row-status.approved{color:var(--green);}
+  .perf-row-status.failed{color:#c2410c;}
+  .perf-row-status.progress{color:var(--teal);}
+  .perf-row-status.muted{color:var(--sub);}
+  .perf-row-status.blocked{color:#7a8089;}
+  .perf-row-actions{flex:0 0 40px;display:flex;justify-content:center;}
+  .perf-action-view{width:30px;height:30px;border-radius:50%;border:1px solid var(--n300);background:#fff;color:var(--muted);display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0;transition:.12s;}
+  .perf-action-view:hover{border-color:var(--orange);color:var(--orange);background:var(--orange-subtle);}
+  .perf-action-view .ui-icon{font-size:14px;}
+  @media (max-width:1360px){
+    .perf-row-head{padding-bottom:10px;}
+    .perf-row-head .perf-row-type,.perf-row-head .perf-row-peso,.perf-row-head .perf-row-carga,.perf-row-head .perf-row-metric,.perf-row-head .perf-row-status,.perf-row-head .perf-row-actions{display:none;}
+    .perf-row{display:grid;grid-template-columns:minmax(0,1fr) 88px;grid-template-areas:"name status" "metric metric";row-gap:4px;column-gap:9px;}
+    .perf-row-name{grid-area:name;flex:none;}
+    .perf-row-type,.perf-row-peso,.perf-row-carga,.perf-row-actions{display:none;}
+    .perf-row-metric{grid-area:metric;flex:none;}
+    .perf-row-status{grid-area:status;flex:none;font-size:10px;}
+  }
+
+  /* Descrição */
+  .desc{width:100%;}
+  .desc p{font-size:14px;line-height:1.6;color:var(--n700);margin:0 0 14px;}
+  .desc h3{font-size:15px;font-weight:700;color:var(--ink);margin:22px 0 10px;}
+
+  /* Relatórios */
+  .toolbar{display:flex;gap:10px;margin-bottom:18px;flex-wrap:wrap;}
+  .tool{width:40px;height:40px;border-radius:50%;background:var(--orange);color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:background .12s;box-shadow:0 2px 5px rgba(232,119,34,.28);}
+  .tool:hover{background:var(--orange-dark);}
+  .tool .ui-icon{font-size:18px;}
+  table{width:100%;border-collapse:collapse;font-size:13px;}
+  th{text-align:left;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--sub);padding:12px 14px;border-bottom:2px solid var(--n300);}
+  th .sort{color:var(--orange);margin-left:4px;}
+  td{padding:14px;border-bottom:1px solid var(--n200);color:var(--n700);vertical-align:middle;}
+  tr:hover td{background:var(--n50);}
+  td.a-good{color:var(--success);font-weight:600;}
+  td.a-zero{color:var(--n500);}
+  td.a-bad{color:#c2410c;font-weight:600;}
+  .ct-inline{display:flex;align-items:center;gap:10px;}
+  .ct-inline a{color:var(--orange);text-decoration:none;}
+  .ct-inline a:hover{text-decoration:underline;}
+
+  /* Leitor de PDF */
+  body.reader-open{overflow:hidden!important;background:#252525;}
+  body.reader-open .app{display:none!important;}
+  .reader-screen{display:none;position:fixed;inset:0;z-index:200;height:100%;background:#252525;flex-direction:column;}
+  body.reader-open .reader-screen{display:flex;}
+  .reader-top{height:50px;flex:none;background:#fff;display:flex;align-items:center;padding:0 0 0 14px;}
+  .reader-back{height:34px;border:0;border-radius:18px;background:#ff8033;color:#fff;font-family:var(--sans);font-size:13px;font-weight:700;padding:0 17px 0 13px;display:inline-flex;align-items:center;gap:8px;cursor:pointer;box-shadow:0 2px 5px rgba(232,119,34,.24);white-space:nowrap;flex-shrink:0;}
+  .reader-back:hover{background:var(--orange-dark);}
+  .reader-back svg{width:17px;height:17px;flex:none;}
+  .reader-back .ui-icon{font-size:17px;}
+  /* Certificado da trilha: mesmo botão redondo "Voltar" do topbar da trilha
+     (.btn-accent.icon-undo) em vez da pílula usada nos demais leitores. */
+  body.certificate-reader .reader-top{padding-left:14px;}
+  body.certificate-reader #readerBack{width:38px;height:38px;flex:none;padding:0;border-radius:50%;gap:0;justify-content:center;box-shadow:0 2px 6px rgba(232,119,34,.32);}
+  body.certificate-reader #readerBack:hover{background:var(--orange-dark);}
+  body.certificate-reader #readerBack span{display:none;}
+  body.certificate-reader #readerBack .ui-icon{font-size:18px;}
+  body.certificate-reader #readerBack .ui-icon:before{content:'\e949';}
+  .reader-frame{flex:1;width:100%;border:0;background:#252525;}
+  .reader-video-wrap{display:none;flex:1;min-height:0;background:#202020;padding:28px;align-items:center;justify-content:center;}
+  .reader-video{width:min(100%,1180px);max-height:calc(100vh - 106px);background:#000;box-shadow:0 18px 42px rgba(0,0,0,.34);}
+  body.video-reader .reader-frame{display:none;}
+  body.video-reader .reader-video-wrap{display:flex;}
+  body.pdf-reader .reader-video-wrap{display:none;}
+  body.pdf-reader .reader-frame{display:block;}
+
+  .certificate-overlay{position:fixed;inset:0;z-index:160;background:rgba(0,0,0,.5);display:none;align-items:flex-start;justify-content:center;padding-top:37px;}
+  body.certificate-loading .certificate-overlay{display:flex;}
+  .certificate-modal{width:min(346px,calc(100vw - 32px));min-height:120px;background:#fff;border-radius:16px;box-shadow:0 18px 42px rgba(0,0,0,.18);padding:22px 20px 22px;}
+  .certificate-modal-head{display:flex;align-items:flex-start;justify-content:space-between;gap:18px;margin-bottom:16px;}
+  .certificate-modal h3{margin:0;color:#003b79;font-size:20px;font-weight:700;line-height:1.1;}
+  .certificate-close{width:28px;height:28px;border:0;background:transparent;color:#667085;display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0;}
+  .certificate-close:hover{color:#1f2937;}
+  .certificate-close .ui-icon{font-size:22px;}
+  .certificate-modal p{margin:0;color:#001b3f;font-size:13px;line-height:1.45;}
+
+  /* Modal "continuar de onde parou", exibido ao carregar/recarregar a trilha */
+  .confirm-overlay{position:fixed;inset:0;z-index:260;background:rgba(0,0,0,.5);display:none;align-items:flex-start;justify-content:center;padding:16px;padding-top:80px;}
+  .confirm-overlay.show{display:flex;}
+  .confirm-modal{width:min(420px,100%);background:#fff;border-radius:16px;box-shadow:0 18px 42px rgba(0,0,0,.18);padding:24px 24px 20px;}
+  .confirm-modal h3{margin:0 0 18px;color:#003b79;font-size:19px;font-weight:700;}
+  .confirm-actions{display:flex;gap:10px;justify-content:flex-end;}
+  .confirm-btn{height:auto;min-height:40px;padding:7px 14px;border-radius:19px;font-family:var(--sans);font-size:13px;font-weight:700;cursor:pointer;border:0;flex:1;white-space:normal;line-height:1.25;}
+  .confirm-btn-primary{background:var(--orange);color:#fff;box-shadow:0 2px 6px rgba(232,119,34,.3);}
+  .confirm-btn-primary:hover{background:var(--orange-dark);}
+  .confirm-btn-blue{background:var(--navy);color:#fff;box-shadow:0 2px 6px rgba(28,75,130,.3);}
+  .confirm-btn-blue:hover{background:#163d6b;}
+  .confirm-btn-secondary{background:#eceff1;color:#455a64;}
+  .confirm-btn-secondary:hover{background:#dfe3e6;}
+
+  /* Modal de confirmação ao finalizar a trilha pelo botão da barra lateral */
+  #finishTrilhaOverlay .confirm-modal{width:min(420px,100%);}
+  #finishTrilhaOverlay .confirm-modal p{margin:0 0 18px;color:#001b3f;font-size:13.5px;line-height:1.5;}
+  #finishTrilhaOverlay .confirm-btn{flex:none;height:38px;min-height:0;padding:0 22px;}
+
+  /* Modal de confirmação ao reabrir um treinamento já aprovado */
+  #reenrollOverlay .confirm-modal{width:min(600px,100%);}
+  #reenrollOverlay .confirm-modal p{margin:0 0 18px;color:#001b3f;font-size:13.5px;line-height:1.5;}
+  #reenrollOverlay .confirm-btn{flex:none;height:38px;min-height:0;padding:0 22px;}
+
+  /* Modal "Acesso não permitido", exibido ao clicar em conteúdo bloqueado */
+  .locked-overlay{position:fixed;inset:0;z-index:260;background:rgba(0,0,0,.5);display:none;align-items:flex-start;justify-content:center;padding:16px;padding-top:80px;}
+  .locked-overlay.show{display:flex;}
+  #lockedOverlay .certificate-modal{width:min(600px,100%);}
+  #lockedOverlay .certificate-modal p{color:#c2410c;font-weight:700;margin-bottom:16px;}
+  #lockedOverlay .confirm-btn{flex:none;height:42px;min-height:0;padding:0 28px;}
+
+  .sidebar-toggle{position:fixed;left:14px;top:9px;z-index:80;width:38px;height:38px;border:0;border-radius:50%;background:#ff8033;color:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 6px rgba(232,119,34,.32);cursor:pointer;opacity:0;visibility:hidden;transform:scale(.86);transition:opacity .14s ease,transform .14s ease,visibility 0s linear .14s;}
+  .sidebar-toggle:hover{background:var(--orange-dark);}
+  .sidebar-toggle .ui-icon{font-size:24px;}
+  body.sidebar-collapsed .sidebar-toggle{opacity:1;visibility:visible;transform:none;transition:opacity .2s ease .16s,transform .26s var(--ease-panel) .16s,visibility 0s;}
+  body.sidebar-collapsed .topbar{padding-left:64px;}
+  body.reader-open .sidebar-toggle{display:none;}
+
+  @media (min-width:1440px){
+    .pagehead{padding:22px 40px 0;}
+    .tabs{padding:0 40px;}
+    .panel{padding:28px 40px 64px;}
+    .trail-summary{min-height:150px;padding-left:30px;padding-right:28px;}
+    .kpis{gap:20px;}
+    .bars{gap:22px;}
+    .bar{max-width:64px;}
+  }
+
+  @media (max-width:1100px){
+    .side{width:400px;}
+    .kpis{grid-template-columns:repeat(2,1fr);}
+    .trail-summary{gap:14px;}
+    .trail-cover{width:174px;height:98px;}
+    .trail-copy h2{font-size:21px;}
+  }
+
+  @media (max-width:900px){
+    html,body{height:auto;min-height:100%;}
+    body{overflow:auto;overflow-x:hidden;background:var(--n50);}
+    .app{height:auto;min-height:100vh;overflow:visible;flex-direction:column;}
+    body.sidebar-collapsed .app{display:flex;}
+    .side{position:fixed;left:0;top:0;bottom:0;z-index:90;width:min(86vw,340px);max-width:340px;height:100vh;border-right:1px solid var(--n300);border-bottom:0;box-shadow:0 18px 42px rgba(0,0,0,.18);margin-left:0;transform:none;transition:transform var(--dur-panel) var(--ease-panel),visibility 0s;}
+    body.sidebar-collapsed .side{margin-left:0;transform:translateX(-100%);transition:transform var(--dur-panel) var(--ease-panel),visibility 0s linear var(--dur-panel);}
+    .side-head{padding:11px 16px 4px;}
+    .side-head h1{max-width:none;}
+    .progress-box{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 18px;padding:2px 16px 16px;}
+    .progress-box .pm{margin-top:0;}
+    .side-finish{grid-column:1 / -1;margin-top:2px;}
+    .side-mobile-back{display:flex;align-items:center;justify-content:center;gap:8px;margin:10px 12px 0;height:38px;border:1px solid #f0c79a;border-radius:8px;background:#fff;color:var(--orange-dark);font-family:var(--sans);font-size:13px;font-weight:700;cursor:pointer;}
+    .side-mobile-back:hover{background:var(--orange-subtle);}
+    .etapas{flex:1;max-height:none;overflow-y:auto;padding:8px 6px 10px;}
+    .main{flex:none;min-height:0;background:#fff;}
+    .topbar{position:sticky;top:0;z-index:30;padding:0 14px;}
+    .topbar .btn-accent,.crumbs{display:none;}
+    .mobile-crumbs{display:flex;flex-wrap:wrap;align-items:center;gap:4px 6px;margin:12px 14px 0;font-size:12px;color:var(--muted);}
+    .mobile-crumbs a{color:var(--muted);text-decoration:none;}
+    .mobile-crumbs .sep{color:var(--n400);}
+    .mobile-crumbs .cur{color:var(--orange);font-weight:600;}
+    .pagehead{display:block;padding:14px 14px 0;}
+    .scroll{overflow:visible;}
+    .tabs{top:56px;overflow-x:auto;scrollbar-width:none;}
+    .tabs::-webkit-scrollbar{display:none;}
+    .tabs-nav-btn{display:flex;}
+    .panel{padding:20px 24px 44px;}
+    .chart-wrap{min-width:0;}
+    .panel[data-panel="relatorios"] .card{overflow-x:auto!important;}
+    table{min-width:720px;}
+  }
+
+  @media (max-width:760px){
+    /* Mobile: hide desktop side arrows, show bottom nav */
+    .content-nav-arrows{display:none!important;}
+    body.inline-pdf-open .inline-content-nav,body.inline-video-open .inline-content-nav,body.inline-avaliacao-open .inline-content-nav,body.inline-scorm-open .inline-content-nav{display:flex;}
+    .inline-pdf-head{padding:0 12px;}
+    .inline-pdf-title{display:none;}
+    body.inline-pdf-open .inline-media-caption,body.inline-video-open .inline-media-caption,body.inline-avaliacao-open .inline-media-caption,body.inline-scorm-open .inline-media-caption{display:block;}
+    .pagehead{padding:14px 14px 0;}
+    .trail-summary{display:grid;grid-template-columns:180px minmax(0,1fr);align-items:center;gap:12px 16px;min-height:0;padding:14px;}
+    .trail-cover{width:180px;height:106px;}
+    .trail-copy{min-width:0;}
+    .trail-copy h2{font-size:18px;}
+    .tabs{padding:0 14px;margin-top:14px;}
+    .tab{font-size:12px;margin-right:22px;padding:10px 0;}
+    .panel{padding:18px 14px 40px;}
+    .kpis{grid-template-columns:1fr;gap:12px;}
+    .kpi{padding:14px 15px;}
+    .kpi .kval{font-size:24px;}
+    .kpi.teal .kval{font-size:18px;}
+    .card-head{align-items:flex-start;padding:14px 15px 11px;}
+    .card-body{padding:14px;}
+    .bars{gap:10px;height:220px;}
+    .yaxis{height:220px;}
+    .toolbar{gap:8px;}
+    .tool{width:38px;height:38px;}
+    .reader-top{height:48px;padding-left:10px;}
+  }
+
+  @media (max-width:520px){
+    .side-head{gap:8px;}
+    .side-head .closebtn{width:32px;height:32px;}
+    .side-head .closebtn svg{width:19px;height:19px;}
+    .side-head .closebtn .ui-icon{font-size:17px;}
+    .side-head h1{font-size:17px;}
+    .progress-box{grid-template-columns:1fr;gap:12px;padding-bottom:14px;}
+    .side-finish{margin-top:0;}
+    .etapas{max-height:none;padding:6px;}
+    .etapa-h{height:64px;padding:11px 9px;}
+    .conteudo{padding:10px 8px;}
+    .topbar{height:52px;gap:10px;padding:0 10px;}
+    .btn-accent{width:34px;height:34px;}
+    .crumbs{font-size:12px;}
+    .topbar-actions{gap:10px;}
+    .iconbtn{display:none;}
+    .avatar{width:30px;height:30px;}
+    .trail-summary{grid-template-columns:152px minmax(0,1fr);padding:12px;}
+    .trail-cover{width:152px;height:90px;}
+    .trail-copy h2{font-size:17px;}
+    .tabs{top:52px;}
+    .plot-scroll{padding-bottom:2px;}
+    .bar-col .blabel{font-size:12px;}
+    .reader-back{height:34px;font-size:12px;padding:0 14px 0 12px;white-space:nowrap;flex-shrink:0;}
+    .reader-video-wrap{padding:12px;background:#111;}
+    .reader-video{max-height:calc(100vh - 72px);}
+  }
+
+  @media (max-width:420px){
+    .conteudo{display:grid;grid-template-columns:28px minmax(0,1fr);gap:8px 9px;}
+    .conteudo .ctico{grid-column:1;grid-row:1;}
+    .conteudo .cc-mid{grid-column:2;grid-row:1;min-width:0;}
+    .pa{flex-wrap:wrap;gap:5px 7px;padding-right:0;}
+    .pa-item{gap:3px;}
+    .pa-pie{width:30px;height:30px;font-size:9px;}
+    .trail-summary{grid-template-columns:130px minmax(0,1fr);gap:10px 12px;}
+    .trail-cover{width:130px;height:76px;}
+    .trail-copy h2{font-size:16px;}
+  }
+  @media (prefers-reduced-motion:reduce){
+    :root{--dur-panel:0s;}
+    .side,body.sidebar-collapsed .side,.topbar,.sidebar-toggle,body.sidebar-collapsed .sidebar-toggle{transition-duration:0s;transition-delay:0s;}
+  }
+</style>
+</head>
+<body>
+<div class="page-loader" id="pageLoader" role="status" aria-label="Carregando">
+  <div class="lector-spinner">
+    <span class="ls-blade ls-blade-a"></span>
+    <span class="ls-blade ls-blade-b"></span>
+  </div>
+</div>
+<div class="app">
+
+  <!-- ───────── LEFT PANEL ───────── -->
+  <aside class="side">
+    <div class="side-head">
+      <button class="closebtn" title="Sair da trilha" aria-label="Sair">
+        <i class="ui-icon icon-close" aria-hidden="true"></i>
+      </button>
+    </div>
+
+    <div class="progress-box">
+      <div class="pm">
+        <div class="pt"><span>Progresso</span><b>21%</b></div>
+        <div class="meter" style="--p:21;"><i></i></div>
+      </div>
+      <div class="pm">
+        <div class="pt"><span>Aproveitamento</span><b>68%</b></div>
+        <div class="meter" style="--p:68;"><i></i></div>
+      </div>
+      <button class="side-finish" type="button">
+        <span>Finalizar trilha</span>
+      </button>
+    </div>
+
+    <button class="side-mobile-back" type="button" aria-label="Voltar">
+      <i class="ui-icon icon-arrow-left" aria-hidden="true"></i>
+      <span>Voltar</span>
+    </button>
+
+    <div class="etapas">
+      <!-- Etapa 1 — Boas-vindas (concluída) -->
+      <div class="etapa done">
+        <div class="etapa-h">
+          <div class="node">1</div>
+          <div class="eh-mid">
+            <div class="name">Etapa 1 · Boas-vindas</div>
+            <div class="eh-date"><i class="ui-icon icon-clock" aria-hidden="true"></i>Concluída · 09/07/2026 15:20</div>
+          </div>
+          <span class="chev"><i class="ui-icon icon-pointer-down" aria-hidden="true"></i></span>
+        </div>
+        <div class="etapa-body">
+          <div class="conteudo" data-open-pdf="uploads/manual-minha-area.pdf" role="button" tabindex="0" data-peso="1" data-carga="00:30:00">
+            <div class="ctico" style="background:var(--teal-light)"><i class="ui-icon icon-pdf ui-teal" aria-hidden="true"></i></div>
+            <div class="cc-mid">
+              <div class="pa">
+                <span class="pa-item" style="--pct:100"><span class="lab" title="Progresso: 100%">P</span><span class="pa-pie">100%</span></span>
+                <span class="pa-item" style="--pct:100"><span class="lab" title="Aproveitamento: 100%">A</span><span class="pa-pie">100%</span></span>
+              </div>
+              <div class="cc-name" title="Manual de boas-vindas e primeiros passos do time de Suporte Lector: cultura, rotina e ferramentas">Manual de boas-vindas e primeiros passos do time de Suporte Lector: cultura, rotina e ferramentas</div>
+              <div class="cc-type">Documento</div>
+              <div class="cc-meta-row"><div class="cc-status approved">Aprovado</div></div>
+            </div>
+          </div>
+          <div class="conteudo" data-open-scorm="uploads/scorm-boas-vindas.html" role="button" tabindex="0" data-peso="1" data-carga="00:25:00">
+            <div class="ctico" style="background:var(--navy-light)"><i class="ui-icon icon-questions ui-navy" aria-hidden="true"></i></div>
+            <div class="cc-mid">
+              <div class="pa">
+                <span class="pa-item" style="--pct:100"><span class="lab" title="Progresso: 100%">P</span><span class="pa-pie">100%</span></span>
+                <span class="pa-item" style="--pct:100"><span class="lab" title="Aproveitamento: 100%">A</span><span class="pa-pie">100%</span></span>
+              </div>
+              <div class="cc-name" title="Conhecendo a estrutura, os rituais e as ferramentas do Suporte Lector no dia a dia do atendimento">Conhecendo a estrutura, os rituais e as ferramentas do Suporte Lector no dia a dia do atendimento</div>
+              <div class="cc-type">SCORM</div>
+              <div class="cc-meta-row"><div class="cc-status approved">Aprovado</div></div>
+            </div>
+          </div>
+          <div class="conteudo" data-open-training="treinamento.html" role="button" tabindex="0" data-peso="1" data-carga="01:30:00">
+            <div class="ctico" style="background:var(--navy-light)"><i class="ui-icon icon-play ui-navy" aria-hidden="true"></i></div>
+            <div class="cc-mid">
+              <div class="cc-try cc-try-hl">Tentativa 1/1</div>
+              <div class="pa">
+                <span class="pa-item" style="--pct:100"><span class="lab" title="Progresso: 100%">P</span><span class="pa-pie">100%</span></span>
+                <span class="pa-item" style="--pct:100"><span class="lab" title="Aproveitamento: 100%">A</span><span class="pa-pie">100%</span></span>
+              </div>
+              <div class="cc-name" title="Treinamento de skills essenciais para o atendimento do Suporte Lector em chamados de alta complexidade">Treinamento de skills essenciais para o atendimento do Suporte Lector em chamados de alta complexidade</div>
+              <div class="cc-type">Treinamento</div>
+              <div class="cc-meta-row"><div class="cc-status approved">Aprovado</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Etapa 2 — Plataforma Lector (etapa atual) -->
+      <div class="etapa open">
+        <div class="etapa-h">
+          <div class="node">2</div>
+          <div class="eh-mid">
+            <div class="name">Etapa 2 · Plataforma Lector</div>
+          </div>
+          <span class="chev"><i class="ui-icon icon-pointer-down" aria-hidden="true"></i></span>
+        </div>
+        <div class="etapa-body">
+          <div class="conteudo active" data-open-video="/midia/linguagens-programacao.mp4" role="button" tabindex="0" data-peso="1" data-carga="00:45:00">
+            <div class="ctico" style="background:var(--orange-subtle)"><i class="ui-icon icon-play-media ui-orange" aria-hidden="true"></i></div>
+            <div class="cc-mid">
+              <div class="pa">
+                <span class="pa-item" style="--pct:100"><span class="lab" title="Progresso: 100%">P</span><span class="pa-pie">100%</span></span>
+                <span class="pa-item" style="--pct:100"><span class="lab" title="Aproveitamento: 100%">A</span><span class="pa-pie">100%</span></span>
+              </div>
+              <div class="cc-name" title="Visão geral da plataforma Lector e dos módulos de atendimento ao cliente disponíveis para o suporte">Visão geral da plataforma Lector e dos módulos de atendimento ao cliente disponíveis para o suporte</div>
+              <div class="cc-type">Vídeo</div>
+              <div class="cc-meta-row"><div class="cc-status progress">Em andamento</div></div>
+            </div>
+          </div>
+          <div class="conteudo" data-open-pdf="uploads/manual-minha-area.pdf" role="button" tabindex="0" data-peso="1" data-carga="00:30:00">
+            <div class="ctico" style="background:var(--teal-light)"><i class="ui-icon icon-pdf ui-teal" aria-hidden="true"></i></div>
+            <div class="cc-mid"><div class="cc-name" title="Acesso, navegação e personalização da Minha Área na plataforma Lector para o time de suporte técnico">Acesso, navegação e personalização da Minha Área na plataforma Lector para o time de suporte técnico</div><div class="cc-type">Documento</div><div class="cc-status muted">Não visualizado</div></div>
+          </div>
+          <div class="conteudo" data-open-pdf="uploads/manual-minha-area.pdf" role="button" tabindex="0" data-peso="1" data-carga="00:30:00">
+            <div class="ctico" style="background:var(--teal-light)"><i class="ui-icon icon-pdf ui-teal" aria-hidden="true"></i></div>
+            <div class="cc-mid"><div class="cc-name" title="Gestão de usuários, perfis de acesso e permissões na plataforma Lector: boas práticas e limites de uso">Gestão de usuários, perfis de acesso e permissões na plataforma Lector: boas práticas e limites de uso</div><div class="cc-type">Documento</div><div class="cc-status muted">Não visualizado</div></div>
+          </div>
+          <div class="conteudo" data-open-pdf="uploads/manual-minha-area.pdf" role="button" tabindex="0" data-peso="1" data-carga="00:30:00">
+            <div class="ctico" style="background:var(--teal-light)"><i class="ui-icon icon-pdf ui-teal" aria-hidden="true"></i></div>
+            <div class="cc-mid"><div class="cc-name" title="Configurações essenciais da plataforma para o time de suporte técnico: parâmetros, alertas e integrações">Configurações essenciais da plataforma para o time de suporte técnico: parâmetros, alertas e integrações</div><div class="cc-type">Documento</div><div class="cc-status muted">Não visualizado</div></div>
+          </div>
+          <div class="conteudo" data-open-avaliacao="avaliacao.html" role="button" tabindex="0" data-peso="2" data-carga="00:20:00">
+            <div class="ctico" style="background:var(--warn-light)"><i class="ui-icon icon-questions ui-warn" aria-hidden="true"></i></div>
+            <div class="cc-mid">
+              <div class="cc-try cc-try-hl">Tentativa 1/2</div>
+              <div class="pa">
+                <span class="pa-item" style="--pct:100"><span class="lab" title="Progresso: 100%">P</span><span class="pa-pie">100%</span></span>
+                <span class="pa-item" style="--pct:40"><span class="lab" title="Aproveitamento: 40%">A</span><span class="pa-pie">40%</span></span>
+              </div>
+              <div class="cc-name" title="Avaliação — Fundamentos da plataforma Lector e da Minha Área do usuário: navegação, perfis e permissões">Avaliação — Fundamentos da plataforma Lector e da Minha Área do usuário: navegação, perfis e permissões</div>
+              <div class="cc-type">Avaliação</div>
+              <div class="cc-meta-row"><div class="cc-status failed">Reprovado</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Etapa 3 — Atendimento e chamados (liberada ao aprovar a Etapa 2) -->
+      <div class="etapa">
+        <div class="etapa-h">
+          <div class="node">3</div>
+          <div class="eh-mid">
+            <div class="name">Etapa 3 · Atendimento e chamados</div>
+          </div>
+          <span class="chev"><i class="ui-icon icon-pointer-down" aria-hidden="true"></i></span>
+        </div>
+        <div class="etapa-body">
+          <div class="conteudo locked" aria-disabled="true" data-peso="1" data-carga="00:40:00">
+            <div class="ctico" style="background:var(--teal-light)"><i class="ui-icon icon-pdf ui-teal" aria-hidden="true"></i></div>
+            <div class="cc-mid"><div class="cc-name" title="Registro, triagem e classificação de chamados no atendimento Lector: categorias, urgência e impacto">Registro, triagem e classificação de chamados no atendimento Lector: categorias, urgência e impacto</div><div class="cc-type">Documento</div><div class="cc-status blocked">Conteúdo bloqueado</div></div>
+          </div>
+          <div class="conteudo locked" aria-disabled="true" data-peso="1" data-carga="00:30:00">
+            <div class="ctico" style="background:var(--teal-light)"><i class="ui-icon icon-pdf ui-teal" aria-hidden="true"></i></div>
+            <div class="cc-mid"><div class="cc-name" title="SLA, prazos de atendimento e priorização de chamados críticos na operação diária do Suporte Lector">SLA, prazos de atendimento e priorização de chamados críticos na operação diária do Suporte Lector</div><div class="cc-type">Documento</div><div class="cc-status blocked">Conteúdo bloqueado</div></div>
+          </div>
+          <div class="conteudo locked" aria-disabled="true" data-peso="1" data-carga="00:35:00">
+            <div class="ctico" style="background:var(--teal-light)"><i class="ui-icon icon-pdf ui-teal" aria-hidden="true"></i></div>
+            <div class="cc-mid"><div class="cc-name" title="Escalonamento de chamados: quando, como e para quem acionar o time de engenharia e o time de produto">Escalonamento de chamados: quando, como e para quem acionar o time de engenharia e o time de produto</div><div class="cc-type">Documento</div><div class="cc-status blocked">Conteúdo bloqueado</div></div>
+          </div>
+          <div class="conteudo locked" aria-disabled="true" data-peso="2" data-carga="00:20:00">
+            <div class="ctico" style="background:var(--warn-light)"><i class="ui-icon icon-questions ui-warn" aria-hidden="true"></i></div>
+            <div class="cc-mid"><div class="cc-try cc-try-hl">Tentativa 1/2</div><div class="cc-name" title="Avaliação — Registro, triagem e classificação de chamados de suporte segundo os critérios da Lector">Avaliação — Registro, triagem e classificação de chamados de suporte segundo os critérios da Lector</div><div class="cc-type">Avaliação</div><div class="cc-status blocked">Conteúdo bloqueado</div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Etapa 4 — Comunicação com o cliente -->
+      <div class="etapa">
+        <div class="etapa-h">
+          <div class="node">4</div>
+          <div class="eh-mid">
+            <div class="name">Etapa 4 · Comunicação com o cliente</div>
+          </div>
+          <span class="chev"><i class="ui-icon icon-pointer-down" aria-hidden="true"></i></span>
+        </div>
+        <div class="etapa-body">
+          <div class="conteudo" data-open-pdf="uploads/manual-minha-area.pdf" role="button" tabindex="0" data-peso="1" data-carga="00:25:00">
+            <div class="ctico" style="background:var(--teal-light)"><i class="ui-icon icon-pdf ui-teal" aria-hidden="true"></i></div>
+            <div class="cc-mid"><div class="cc-name" title="Tom de voz e postura na comunicação com o cliente no atendimento Lector: clareza, empatia e limites">Tom de voz e postura na comunicação com o cliente no atendimento Lector: clareza, empatia e limites</div><div class="cc-type">Documento</div><div class="cc-status muted">Não visualizado</div></div>
+          </div>
+          <div class="conteudo" data-open-pdf="uploads/manual-minha-area.pdf" role="button" tabindex="0" data-peso="1" data-carga="00:25:00">
+            <div class="ctico" style="background:var(--teal-light)"><i class="ui-icon icon-pdf ui-teal" aria-hidden="true"></i></div>
+            <div class="cc-mid"><div class="cc-name" title="Modelos de resposta e uso da base de conhecimento durante o atendimento a chamados recorrentes">Modelos de resposta e uso da base de conhecimento durante o atendimento a chamados recorrentes</div><div class="cc-type">Documento</div><div class="cc-status muted">Não visualizado</div></div>
+          </div>
+          <div class="conteudo" data-open-avaliacao="avaliacao.html" role="button" tabindex="0" data-peso="2" data-carga="00:25:00">
+            <div class="ctico" style="background:var(--warn-light)"><i class="ui-icon icon-questions ui-warn" aria-hidden="true"></i></div>
+            <div class="cc-mid"><div class="cc-try cc-try-hl">Tentativa 1/2</div><div class="cc-name" title="Avaliação final — Onboarding completo do time de Suporte Lector: plataforma, chamados e comunicação">Avaliação final — Onboarding completo do time de Suporte Lector: plataforma, chamados e comunicação</div><div class="cc-type">Avaliação</div><div class="cc-status muted">Não visualizado</div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Etapa 5 — Apenas treinamentos -->
+      <div class="etapa">
+        <div class="etapa-h">
+          <div class="node">5</div>
+          <div class="eh-mid">
+            <div class="name">Etapa 5 · Apenas treinamentos</div>
+          </div>
+          <span class="chev"><i class="ui-icon icon-pointer-down" aria-hidden="true"></i></span>
+        </div>
+        <div class="etapa-body">
+          <div class="conteudo" data-open-training="treinamento.html" role="button" tabindex="0" data-peso="1" data-carga="01:00:00">
+            <div class="ctico" style="background:var(--navy-light)"><i class="ui-icon icon-play ui-navy" aria-hidden="true"></i></div>
+            <div class="cc-mid"><div class="cc-try cc-try-hl">Tentativa 1/1</div><div class="cc-name" title="Treinamento de atendimento consultivo para chamados complexos do Suporte Lector">Treinamento de atendimento consultivo para chamados complexos do Suporte Lector</div><div class="cc-type">Treinamento</div><div class="cc-status muted">Não visualizado</div></div>
+          </div>
+          <div class="conteudo" data-open-training="treinamento.html" role="button" tabindex="0" data-peso="1" data-carga="00:45:00">
+            <div class="ctico" style="background:var(--navy-light)"><i class="ui-icon icon-play ui-navy" aria-hidden="true"></i></div>
+            <div class="cc-mid"><div class="cc-try cc-try-hl">Tentativa 1/1</div><div class="cc-name" title="Treinamento de comunicação e escuta ativa no atendimento ao cliente Lector">Treinamento de comunicação e escuta ativa no atendimento ao cliente Lector</div><div class="cc-type">Treinamento</div><div class="cc-status muted">Não visualizado</div></div>
+          </div>
+          <div class="conteudo" data-open-training="treinamento.html" role="button" tabindex="0" data-peso="1" data-carga="00:40:00">
+            <div class="ctico" style="background:var(--navy-light)"><i class="ui-icon icon-play ui-navy" aria-hidden="true"></i></div>
+            <div class="cc-mid"><div class="cc-try cc-try-hl">Tentativa 1/1</div><div class="cc-name" title="Treinamento de gestão de tempo e priorização de chamados no Suporte Lector">Treinamento de gestão de tempo e priorização de chamados no Suporte Lector</div><div class="cc-type">Treinamento</div><div class="cc-status muted">Não visualizado</div></div>
+          </div>
+          <div class="conteudo" data-open-training="treinamento.html" role="button" tabindex="0" data-peso="1" data-carga="01:00:00">
+            <div class="ctico" style="background:var(--navy-light)"><i class="ui-icon icon-play ui-navy" aria-hidden="true"></i></div>
+            <div class="cc-mid"><div class="cc-try cc-try-hl">Tentativa 1/1</div><div class="cc-name" title="Treinamento de resolução de conflitos e situações críticas de atendimento">Treinamento de resolução de conflitos e situações críticas de atendimento</div><div class="cc-type">Treinamento</div><div class="cc-status muted">Não visualizado</div></div>
+          </div>
+          <div class="conteudo" data-open-training="treinamento.html" role="button" tabindex="0" data-peso="1" data-carga="00:35:00">
+            <div class="ctico" style="background:var(--navy-light)"><i class="ui-icon icon-play ui-navy" aria-hidden="true"></i></div>
+            <div class="cc-mid"><div class="cc-try cc-try-hl">Tentativa 1/1</div><div class="cc-name" title="Treinamento de atualização de produto: novidades da plataforma Lector">Treinamento de atualização de produto: novidades da plataforma Lector</div><div class="cc-type">Treinamento</div><div class="cc-status muted">Não visualizado</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ───────── MAIN ───────── -->
+  <div class="main">
+    <div class="topbar">
+      <button id="hideResource" type="button" class="btn-accent icon-undo center middle" title="Voltar" aria-label="Voltar"></button>
+      <nav class="crumbs">
+        <a>Minha Área</a><span class="sep">›</span>
+        <a>Minhas Trilhas</a><span class="sep">›</span>
+        <span class="cur">Onboarding do Suporte Lector</span>
+      </nav>
+    </div>
+
+    <div class="scroll">
+      <nav class="mobile-crumbs" aria-label="Caminho de navegação">
+        <a>Minha Área</a><span class="sep">›</span>
+        <a>Minhas Trilhas</a><span class="sep">›</span>
+        <span class="cur">Onboarding do Suporte Lector</span>
+      </nav>
+      <div class="pagehead">
+        <section class="trail-summary" aria-label="Resumo da trilha">
+          <figure class="trail-cover">
+            <img src="uploads/trail-automation-cover.png" alt="Imagem da trilha de onboarding do Suporte Lector">
+          </figure>
+          <div class="trail-copy">
+            <h2>Onboarding do Suporte Lector</h2>
+          </div>
+        </section>
+      </div>
+      <div class="tabs-wrap">
+        <div class="tabs">
+          <div class="tab active" data-tab="descricao">Descrição</div>
+          <div class="tab" data-tab="desempenho">Desempenho</div>
+          <div class="tab" data-tab="relatorios">Relatórios</div>
+        </div>
+        <button type="button" class="tabs-nav-btn prev" aria-label="Aba anterior"><span class="chip"><i class="ui-icon icon-arrow-left" aria-hidden="true"></i></span></button>
+        <button type="button" class="tabs-nav-btn next" aria-label="Próxima aba"><span class="chip"><i class="ui-icon icon-arrow-right" aria-hidden="true"></i></span></button>
+      </div>
+
+      <!-- ===== DESEMPENHO ===== -->
+      <section class="panel" data-panel="desempenho">
+        <div class="kpis">
+          <div class="kpi"><div class="klbl">Aproveitamento requerido</div><div class="kval">60%</div></div>
+          <div class="kpi"><div class="klbl">Aproveitamento parcial</div><div class="kval">68%</div></div>
+          <div class="kpi teal"><div class="klbl">Status atual</div><div class="kval">EM ANDAMENTO</div></div>
+          <div class="kpi navy"><div class="klbl">Carga horária</div><div class="kval">08H00M</div></div>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <h3>Desempenho por etapa</h3>
+          </div>
+          <div class="card-body perf-body" id="perfBody"></div>
+        </div>
+      </section>
+
+      <!-- ===== DESCRIÇÃO ===== -->
+      <section class="panel show" data-panel="descricao">
+        <div class="desc">
+          <p>Trilha de integração de novos atendentes do Suporte Lector. São 20 conteúdos distribuídos em cinco etapas, com carga horária estimada de 8 horas — o caminho oficial de onboarding para quem está entrando no time de suporte técnico, cobrindo desde a cultura e as ferramentas do dia a dia até o domínio da plataforma e do atendimento ao cliente.</p>
+          <p>Você está na <strong>Etapa 2 · Plataforma Lector</strong>. Conclua o vídeo de visão geral e os documentos de apoio para liberar a avaliação da etapa. É preciso <strong>60% de aproveitamento</strong> em cada avaliação para avançar — a etapa seguinte só abre depois que a avaliação da etapa atual for aprovada.</p>
+          <p>Ao concluir todas as etapas com aprovação nas avaliações, o certificado de conclusão da trilha fica disponível pelo botão <strong>Finalizar Trilha</strong>, na barra lateral.</p>
+
+          <h3>Objetivos da trilha</h3>
+          <p>Esta trilha existe para que qualquer pessoa que entre no time de Suporte Lector chegue ao primeiro atendimento sozinho com segurança, sem depender de alguém do lado explicando o básico. Ao final dela, você deve ser capaz de navegar pela plataforma sem hesitar, entender o vocabulário que o time usa no dia a dia, saber onde procurar informação antes de perguntar, registrar e priorizar um chamado corretamente, e conduzir uma conversa com o cliente no tom que a Lector espera — mesmo em situações tensas. Nenhum conteúdo aqui é genérico: cada documento, vídeo e avaliação foi escrito a partir de chamados reais e de dúvidas que o time de suporte já recebeu de gente nova.</p>
+          <p>A trilha também serve como referência depois de concluída. Muita gente volta aos documentos da Etapa 2 e da Etapa 3 meses depois, quando esquece um passo específico de configuração ou quer relembrar um critério de SLA — por isso o conteúdo fica disponível mesmo após a aprovação, e não desaparece do seu histórico.</p>
+
+          <h3>Pré-requisitos</h3>
+          <p>Não é necessário nenhum conhecimento prévio de suporte técnico ou da plataforma Lector para começar. O único pré-requisito real é ter acesso liberado à Minha Área com um usuário de teste, o que normalmente já é providenciado pelo seu gestor antes do primeiro dia. Se você chegou até esta tela, seu acesso já está correto.</p>
+          <p>Alguns conteúdos da Etapa 3 em diante pressupõem que você já concluiu as etapas anteriores — não porque o sistema técnico dependa disso, mas porque o vocabulário e os exemplos usados nos documentos seguintes partem do que foi explicado antes. Pular etapas geralmente significa reler algo depois.</p>
+
+          <h3>Metodologia</h3>
+          <p>Cada etapa combina três formatos: documentos de leitura curta (a maioria leva entre 5 e 15 minutos), vídeos gravados com telas reais da plataforma, e um módulo SCORM interativo na Etapa 1 para você praticar navegação sem risco de mexer em dados de verdade. Ao final de cada etapa, uma avaliação de múltiplas questões — única escolha, múltipla escolha, verdadeiro/falso, associativa e de lacuna — confirma que o conteúdo foi realmente absorvido antes de liberar a próxima etapa.</p>
+          <p>A ideia não é decorar respostas. As perguntas das avaliações são construídas em cima de situações práticas parecidas com o que você vai encontrar no atendimento real, então vale mais a pena entender o "porquê" de cada procedimento do que memorizar a ordem dos cliques.</p>
+
+          <h3>Critérios de avaliação e tentativas</h3>
+          <p>Cada avaliação exige <strong>60% de aproveitamento</strong> para ser considerada aprovada. Se você não atingir esse percentual na primeira tentativa, o sistema libera novas tentativas — o número exato aparece no cabeçalho de cada avaliação, no formato "Tentativa X/Y". Não existe penalidade por errar: o objetivo é aprender, não acertar de primeira. O que conta pra liberar a próxima etapa é a tentativa aprovada, não a primeira tentativa.</p>
+          <p>Assim que uma avaliação é aprovada, os indicadores de <strong>Progresso (P)</strong> e <strong>Aproveitamento (A)</strong> daquele conteúdo são atualizados na sidebar, e o percentual geral da trilha (no topo da barra lateral) é recalculado automaticamente.</p>
+
+          <h3>Cronograma sugerido</h3>
+          <p>Com carga horária total estimada em 8 horas, a maioria das pessoas conclui a trilha entre o segundo e o quarto dia de onboarding, dedicando de 1 a 2 horas por dia. Não existe prazo obrigatório de conclusão, mas o recomendado é não deixar mais de uma semana entre o início e o fim — trilhas concluídas de forma espaçada demais tendem a exigir revisão do conteúdo das primeiras etapas antes das avaliações finais.</p>
+
+          <h3>Suporte durante a trilha</h3>
+          <p>Se qualquer conteúdo estiver desatualizado, com um link quebrado ou com uma instrução que não bate com o que você vê na plataforma, fale com seu tutor ou abra um chamado interno — essa trilha é mantida ativamente e feedback de quem está passando por ela agora é a principal forma de mantê-la correta. A aba <strong>Tutores</strong>, dentro de cada treinamento, mostra quem está disponível para tirar dúvidas em tempo real.</p>
+
+          <h3>Perguntas frequentes</h3>
+          <p><strong>Posso fazer a trilha fora de ordem?</strong> Não — as etapas são sequenciais de propósito, e uma etapa só abre depois que a avaliação da etapa anterior é aprovada.</p>
+          <p><strong>Perco o progresso se sair no meio de um conteúdo?</strong> Não. Fechar um vídeo, um documento ou uma avaliação em andamento e voltar depois mantém tudo salvo — inclusive a etapa aberta na sidebar, que volta a ser exibida automaticamente.</p>
+          <p><strong>O certificado sai automaticamente?</strong> Ele fica disponível assim que todas as etapas estiverem aprovadas, mas a geração em si acontece quando você clica em <strong>Finalizar Trilha</strong>, na barra lateral, ou em <strong>Concluir treinamento</strong> ao final de um módulo de treinamento aberto pela trilha.</p>
+        </div>
+      </section>
+
+      <!-- ===== RELATÓRIOS ===== -->
+      <section class="panel" data-panel="relatorios">
+        <div class="toolbar">
+          <div class="tool" title="Filtros"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="1" y1="14" x2="7" y2="14"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="17" y1="16" x2="23" y2="16"/></svg></div>
+          <div class="tool" title="Copiar"><i class="ui-icon icon-copy" aria-hidden="true"></i></div>
+          <div class="tool" title="Exportar Excel"><i class="ui-icon icon-file-xls" aria-hidden="true"></i></div>
+          <div class="tool" title="Exportar CSV"><i class="ui-icon icon-file-csv" aria-hidden="true"></i></div>
+          <div class="tool" title="Exportar PDF"><i class="ui-icon icon-pdf" aria-hidden="true"></i></div>
+          <div class="tool" title="Imprimir"><i class="ui-icon icon-printer" aria-hidden="true"></i></div>
+        </div>
+        <div class="card" style="overflow:hidden;">
+          <table>
+            <thead>
+              <tr>
+                <th style="width:55%">Conteúdo <span class="sort">▾</span></th>
+                <th>Aproveitamento</th>
+                <th>Carga horária</th>
+                <th>Data de conclusão</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td><div class="ct-inline"><span>Etapa 1 — <a>Manual de boas-vindas e primeiros passos do time de Suporte Lector: cultura, rotina e ferramentas</a></span></div></td><td class="a-good">100,00%</td><td>00:30:00</td><td>08/07/2026</td></tr>
+              <tr><td><div class="ct-inline"><span>Etapa 1 — <a>Treinamento de skills essenciais para o atendimento do Suporte Lector em chamados de alta complexidade</a></span></div></td><td class="a-good">100,00%</td><td>01:30:00</td><td>09/07/2026</td></tr>
+              <tr><td><div class="ct-inline"><span>Etapa 2 — <a>Visão geral da plataforma Lector e dos módulos de atendimento ao cliente disponíveis para o suporte</a></span></div></td><td class="a-good">100,00%</td><td>00:45:00</td><td>14/07/2026</td></tr>
+              <tr><td><div class="ct-inline"><span>Etapa 2 — <a>Acesso, navegação e personalização da Minha Área na plataforma Lector para o time de suporte técnico</a></span></div></td><td class="a-zero">0,00%</td><td>00:30:00</td><td>—</td></tr>
+              <tr><td><div class="ct-inline"><span>Etapa 2 — <a>Gestão de usuários, perfis de acesso e permissões na plataforma Lector: boas práticas e limites de uso</a></span></div></td><td class="a-zero">0,00%</td><td>00:30:00</td><td>—</td></tr>
+              <tr><td><div class="ct-inline"><span>Etapa 2 — <a>Configurações essenciais da plataforma para o time de suporte técnico: parâmetros, alertas e integrações</a></span></div></td><td class="a-zero">0,00%</td><td>00:30:00</td><td>—</td></tr>
+              <tr><td><div class="ct-inline"><span>Etapa 2 — <a>Avaliação — Fundamentos da plataforma Lector e da Minha Área do usuário: navegação, perfis e permissões</a></span></div></td><td class="a-bad">40,00%</td><td>00:20:00</td><td>—</td></tr>
+              <tr><td><div class="ct-inline"><span>Etapa 3 — <a>Registro, triagem e classificação de chamados no atendimento Lector: categorias, urgência e impacto</a></span></div></td><td class="a-zero">0,00%</td><td>00:40:00</td><td>—</td></tr>
+              <tr><td><div class="ct-inline"><span>Etapa 3 — <a>SLA, prazos de atendimento e priorização de chamados críticos na operação diária do Suporte Lector</a></span></div></td><td class="a-zero">0,00%</td><td>00:30:00</td><td>—</td></tr>
+              <tr><td><div class="ct-inline"><span>Etapa 4 — <a>Avaliação final — Onboarding completo do time de Suporte Lector: plataforma, chamados e comunicação</a></span></div></td><td class="a-zero">0,00%</td><td>00:25:00</td><td>—</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+    </div>
+  </div>
+</div>
+
+<!-- ===== Conteúdo da trilha: todo conteúdo abre fora da tela, com "Voltar para a trilha" ===== -->
+<section class="inline-media-reader" aria-label="Conteúdo da trilha">
+  <div class="inline-pdf-head">
+    <button class="reader-back inline-reader-back" type="button" id="inlineReaderBack" aria-label="Voltar para a trilha">
+      <i class="ui-icon icon-arrow-left" aria-hidden="true"></i>
+      <span>Voltar para a trilha</span>
+    </button>
+    <strong class="inline-pdf-title" id="inlineMediaTitle">Conteúdo 1</strong>
+    <!-- Anterior/próximo no topo do leitor (≤760px) -->
+    <div class="inline-content-nav">
+      <button class="inline-content-nav-btn" type="button" id="mobileNavPrev" aria-label="Conteúdo anterior">
+        <i class="ui-icon icon-arrow-left" aria-hidden="true"></i>
+      </button>
+      <button class="inline-content-nav-btn" type="button" id="mobileNavNext" aria-label="Próximo conteúdo">
+        <i class="ui-icon icon-arrow-right" aria-hidden="true"></i>
+      </button>
+    </div>
+  </div>
+  <iframe class="inline-pdf-frame" id="inlinePdfFrame" title="Conteúdo 1"></iframe>
+  <video class="inline-video-frame" id="inlineVideoFrame" controls playsinline></video>
+  <iframe class="inline-avaliacao-frame" id="inlineAvaliacaoFrame" title="Avaliação"></iframe>
+  <iframe class="inline-scorm-frame" id="inlineScormFrame" title="Módulo SCORM"></iframe>
+  <!-- Nome do conteúdo, abaixo do conteúdo (≤760px) -->
+  <p class="inline-media-caption" id="inlineMediaCaption">Conteúdo 1</p>
+</section>
+
+<!-- ===== Training overlay (módulo de treinamento embutido) ===== -->
+<div class="training-overlay" id="trainingOverlay" aria-label="Tela de Treinamento">
+  <span class="training-title" id="trainingTitle" style="display:none"></span>
+  <iframe class="training-frame" id="trainingFrame" src="" title="Treinamento" allowfullscreen></iframe>
+</div>
+
+<!-- Setas anterior/próximo — flutuam sobre qualquer overlay de conteúdo aberto -->
+<div class="content-nav-arrows" aria-hidden="true">
+  <div class="left-arrow-resource-area">
+    <button class="resource-arrow-btn" id="inlineNavPrev" type="button" aria-label="Conteúdo anterior" disabled>
+      <i class="btn-icon ui-icon icon-left-open" aria-hidden="true"></i>
+      <div class="resource-preview-panel">
+        <i class="resource-preview-icon ui-icon icon-left-open" aria-hidden="true"></i>
+        <div class="resource-preview-text-info">
+          <div class="resource-preview-label">Conteúdo anterior</div>
+          <div class="resource-preview-name" id="prevPreviewName">—</div>
+        </div>
+      </div>
+    </button>
+  </div>
+  <div class="right-arrow-resource-area">
+    <button class="resource-arrow-btn" id="inlineNavNext" type="button" aria-label="Próximo conteúdo">
+      <i class="btn-icon ui-icon icon-right-open" aria-hidden="true"></i>
+      <div class="resource-preview-panel">
+        <i class="resource-preview-icon ui-icon icon-right-open" aria-hidden="true"></i>
+        <div class="resource-preview-text-info">
+          <div class="resource-preview-label">Próximo conteúdo</div>
+          <div class="resource-preview-name" id="resourcePreviewName">—</div>
+        </div>
+      </div>
+    </button>
+  </div>
+</div>
+
+<section class="reader-screen" aria-label="Leitor de PDF">
+  <div class="reader-top">
+    <button class="reader-back" type="button" id="readerBack" aria-label="Voltar para a trilha">
+      <i class="ui-icon icon-arrow-left" aria-hidden="true"></i>
+      <span>Voltar para a trilha</span>
+    </button>
+  </div>
+  <iframe class="reader-frame" id="pdfFrame" title="Manual Minha área"></iframe>
+  <div class="reader-video-wrap">
+    <video class="reader-video" id="videoFrame" controls playsinline></video>
+  </div>
+</section>
+
+<div class="certificate-overlay" role="dialog" aria-modal="true" aria-labelledby="certificateTitle">
+  <div class="certificate-modal">
+    <div class="certificate-modal-head">
+      <h3 id="certificateTitle">Certificado</h3>
+      <button class="certificate-close" type="button" id="certificateClose" aria-label="Fechar">
+        <i class="ui-icon icon-close" aria-hidden="true"></i>
+      </button>
+    </div>
+    <p>Aguarde enquanto seu certificado está sendo gerado.</p>
+  </div>
+</div>
+
+<div class="confirm-overlay" role="dialog" aria-modal="true" aria-labelledby="resumeTitle" id="resumeOverlay">
+  <div class="confirm-modal">
+    <h3 id="resumeTitle">Deseja continuar de onde parou?</h3>
+    <div class="confirm-actions">
+      <button class="confirm-btn confirm-btn-blue" type="button" id="resumeNo">Não: Acessar o curso desde o início</button>
+      <button class="confirm-btn confirm-btn-primary" type="button" id="resumeYes">Sim: Continuar de onde parou</button>
+    </div>
+  </div>
+</div>
+
+<div class="confirm-overlay" role="dialog" aria-modal="true" aria-labelledby="reenrollTitle" id="reenrollOverlay">
+  <div class="confirm-modal">
+    <h3 id="reenrollTitle">Confirmação</h3>
+    <p>Você já foi aprovado neste treinamento, não é necessário matricular-se novamente.</p>
+    <div class="confirm-actions">
+      <button class="confirm-btn confirm-btn-primary" type="button" id="reenrollYes">Matricular mesmo assim</button>
+      <button class="confirm-btn confirm-btn-secondary" type="button" id="reenrollNo">Cancelar</button>
+    </div>
+  </div>
+</div>
+
+<div class="confirm-overlay" role="dialog" aria-modal="true" aria-labelledby="finishTrilhaTitle" id="finishTrilhaOverlay">
+  <div class="confirm-modal">
+    <h3 id="finishTrilhaTitle">Confirmação</h3>
+    <p>Você tem certeza que deseja finalizar a trilha?</p>
+    <div class="confirm-actions">
+      <button class="confirm-btn confirm-btn-primary" type="button" id="finishTrilhaYes">Finalizar trilha</button>
+      <button class="confirm-btn confirm-btn-secondary" type="button" id="finishTrilhaNo">Cancelar</button>
+    </div>
+  </div>
+</div>
+
+<div class="locked-overlay" role="dialog" aria-modal="true" aria-labelledby="lockedTitle" id="lockedOverlay">
+  <div class="certificate-modal">
+    <div class="certificate-modal-head">
+      <h3 id="lockedTitle">Acesso não permitido</h3>
+      <button class="certificate-close" type="button" id="lockedClose" aria-label="Fechar">
+        <i class="ui-icon icon-close" aria-hidden="true"></i>
+      </button>
+    </div>
+    <p>Este conteúdo não está disponível para acesso no momento.</p>
+    <div class="confirm-actions">
+      <button class="confirm-btn confirm-btn-secondary" type="button" id="lockedCancel">Cancelar</button>
+    </div>
+  </div>
+</div>
+
+<button class="sidebar-toggle" type="button" id="sidebarToggle" aria-label="Mostrar menu da trilha">
+  <i class="ui-icon icon-menu-burger" aria-hidden="true"></i>
+</button>
+
+<script>
+  window.addEventListener('load',()=>{
+    window.setTimeout(()=>document.body.classList.add('page-loaded'), 650);
+    if(resumeOverlay) resumeOverlay.classList.add('show');
+  });
+
+  // Modal "continuar de onde parou" — exibido sempre que a trilha carrega.
+  const resumeOverlay = document.getElementById('resumeOverlay');
+  const resumeYes = document.getElementById('resumeYes');
+  const resumeNo = document.getElementById('resumeNo');
+  function closeResumeModal(){ if(resumeOverlay) resumeOverlay.classList.remove('show'); }
+  if(resumeYes) resumeYes.addEventListener('click', closeResumeModal);
+  if(resumeNo) resumeNo.addEventListener('click', closeResumeModal);
+
+  // Botão "Voltar" do topbar (breadcrumb Minha Área › Minhas Trilhas › ...) —
+  // volta para a listagem de trilhas em Minha Área, não para a vitrine.
+  const hideResource = document.getElementById('hideResource');
+  if(hideResource) hideResource.addEventListener('click', ()=>{
+    window.location.href = '/minha-area.html#trilhas';
+  });
+
+  // ── tab switching ──
+  const tabs = document.querySelectorAll('.tab');
+  const panels = document.querySelectorAll('.panel');
+  function activate(name){
+    tabs.forEach(t=>t.classList.toggle('active', t.dataset.tab===name));
+    panels.forEach(p=>p.classList.toggle('show', p.dataset.panel===name));
+    try{ localStorage.setItem('lector-trilha-tab', name); }catch(e){}
+    if(name==='desempenho') renderPerformance();
+  }
+  tabs.forEach(t=>t.addEventListener('click',()=>activate(t.dataset.tab)));
+
+  // ── navegação das abas (setas < >) ──
+  const tabsEl = document.querySelector('.tabs');
+  const tabsWrap = document.querySelector('.tabs-wrap');
+  const tabsPrevBtn = document.querySelector('.tabs-nav-btn.prev');
+  const tabsNextBtn = document.querySelector('.tabs-nav-btn.next');
+  function syncTabsFade(){
+    if(!tabsEl || !tabsWrap) return;
+    const atStart = tabsEl.scrollLeft <= 2;
+    const atEnd = tabsEl.scrollLeft + tabsEl.clientWidth >= tabsEl.scrollWidth - 2;
+    tabsWrap.classList.toggle('tabs-at-start', atStart);
+    tabsWrap.classList.toggle('tabs-at-end', atEnd);
+  }
+  function scrollTabsBy(dir){
+    if(!tabsEl) return;
+    tabsEl.scrollBy({left: dir * tabsEl.clientWidth * 0.7, behavior:'smooth'});
+  }
+  if(tabsEl){
+    tabsEl.addEventListener('scroll', syncTabsFade);
+    window.addEventListener('resize', syncTabsFade);
+    syncTabsFade();
+  }
+  if(tabsPrevBtn) tabsPrevBtn.addEventListener('click', ()=>scrollTabsBy(-1));
+  if(tabsNextBtn) tabsNextBtn.addEventListener('click', ()=>scrollTabsBy(1));
+
+  // ── arrastar com o mouse para rolar as abas (toque já rola nativamente) ──
+  // Nota: NÃO usamos setPointerCapture pois ele faz mouseup/click disparar no
+  // container em vez do .tab filho, quebrando o clique nas abas.
+  if(tabsEl){
+    let dragActive = false, dragMoved = false, dragStartX = 0, dragStartScroll = 0;
+    tabsEl.addEventListener('mousedown', (e)=>{
+      dragActive = true; dragMoved = false;
+      dragStartX = e.clientX;
+      dragStartScroll = tabsEl.scrollLeft;
+      tabsEl.classList.add('dragging');
+    });
+    window.addEventListener('mousemove', (e)=>{
+      if(!dragActive) return;
+      const dx = e.clientX - dragStartX;
+      if(Math.abs(dx) > 8){
+        dragMoved = true;
+        tabsEl.scrollLeft = dragStartScroll - dx;
+      }
+    });
+    function endTabsDrag(){ dragActive = false; tabsEl.classList.remove('dragging'); }
+    window.addEventListener('mouseup', endTabsDrag);
+    // Intercepta clique após arraste real para não trocar de aba
+    tabsEl.addEventListener('click', (e)=>{
+      if(dragMoved){ e.stopPropagation(); e.preventDefault(); dragMoved = false; }
+    }, true);
+  }
+
+  // ── recolher/mostrar sidebar ──
+  const sidebarClose = document.querySelector('.side-head .closebtn');
+  const sidebarToggle = document.getElementById('sidebarToggle');
+  const mobileSidebarQuery = window.matchMedia('(max-width: 900px)');
+  function syncSidebarMode(){
+    if(mobileSidebarQuery.matches) document.body.classList.add('sidebar-collapsed');
+    else document.body.classList.remove('sidebar-collapsed');
+  }
+  if(mobileSidebarQuery.addEventListener) mobileSidebarQuery.addEventListener('change', syncSidebarMode);
+  else mobileSidebarQuery.addListener(syncSidebarMode);
+  sidebarClose.addEventListener('click',()=>document.body.classList.add('sidebar-collapsed'));
+  sidebarToggle.addEventListener('click',()=>document.body.classList.remove('sidebar-collapsed'));
+
+  // ── leitor de mídias ──
+  const pdfFrame = document.getElementById('pdfFrame');
+  const inlinePdfFrame = document.getElementById('inlinePdfFrame');
+  const inlineVideoFrame = document.getElementById('inlineVideoFrame');
+  const inlineMediaTitle = document.getElementById('inlineMediaTitle');
+  const inlineMediaCaption = document.getElementById('inlineMediaCaption');
+  function setInlineMediaTitle(t){
+    inlineMediaTitle.textContent = t;
+    if(inlineMediaCaption) inlineMediaCaption.textContent = t;
+  }
+  const videoFrame = document.getElementById('videoFrame');
+  const readerBack = document.getElementById('readerBack');
+  const sideFinish = document.querySelector('.side-finish');
+  const certificateClose = document.getElementById('certificateClose');
+  let certificateTimer;
+  function resetReader(){
+    pdfFrame.src = 'about:blank';
+    videoFrame.pause();
+    videoFrame.removeAttribute('src');
+    videoFrame.load();
+    document.body.classList.remove('pdf-reader','video-reader','certificate-reader');
+  }
+  const trainingFrame = document.getElementById('trainingFrame');
+  const inlineScormFrame = document.getElementById('inlineScormFrame');
+  const inlineAvaliacaoFrame = document.getElementById('inlineAvaliacaoFrame');
+  // Único ponto que zera todos os overlays de conteúdo antes de abrir o
+  // próximo — evita duas classes de overlay ativas ao mesmo tempo quando se
+  // navega, por exemplo, de um PDF direto para um módulo de treinamento.
+  function resetOverlayFrames(){
+    document.body.classList.remove('inline-pdf-open','inline-video-open','inline-avaliacao-open','inline-scorm-open','training-open');
+    inlinePdfFrame.src = 'about:blank';
+    inlineVideoFrame.pause();
+    inlineVideoFrame.removeAttribute('src');
+    inlineVideoFrame.load();
+    if(inlineAvaliacaoFrame) inlineAvaliacaoFrame.src = 'about:blank';
+    if(inlineScormFrame) inlineScormFrame.src = 'about:blank';
+    trainingFrame.src = '';
+  }
+  function openPdfReader(src){
+    resetOverlayFrames();
+    resetReader();
+    pdfFrame.src = src + '#toolbar=1&navpanes=1&view=FitH';
+    document.body.classList.add('reader-open','pdf-reader');
+  }
+  function openInlinePdf(src,title){
+    resetOverlayFrames();
+    setInlineMediaTitle(title || 'Conteúdo 1');
+    inlinePdfFrame.src = src + '#toolbar=1&navpanes=1&view=FitH';
+    document.body.classList.add('inline-pdf-open');
+  }
+  function openInlineVideo(src,title){
+    resetOverlayFrames();
+    setInlineMediaTitle(title || 'Conteúdo 1');
+    inlineVideoFrame.src = src;
+    document.body.classList.add('inline-video-open');
+    inlineVideoFrame.play().catch(()=>{});
+  }
+  function openInlineScorm(src,title){
+    resetOverlayFrames();
+    setInlineMediaTitle(title || 'Módulo SCORM');
+    inlineScormFrame.src = src;
+    document.body.classList.add('inline-scorm-open');
+  }
+  function openInlineAvaliacao(src,title){
+    resetOverlayFrames();
+    setInlineMediaTitle(title || 'Avaliação');
+    inlineAvaliacaoFrame.src = src;
+    document.body.classList.add('inline-avaliacao-open');
+  }
+  function openVideoReader(src){
+    resetOverlayFrames();
+    resetReader();
+    videoFrame.src = src;
+    document.body.classList.add('reader-open','video-reader');
+  }
+  function closePdfReader(){
+    document.body.classList.remove('reader-open');
+    resetReader();
+  }
+  function closeCertificateModal(){
+    window.clearTimeout(certificateTimer);
+    document.body.classList.remove('certificate-loading');
+  }
+  function openCertificateFlow(){
+    closeCertificateModal();
+    document.body.classList.add('certificate-loading');
+    certificateTimer = window.setTimeout(()=>{
+      document.body.classList.remove('certificate-loading');
+      openPdfReader('uploads/Certificado.pdf');
+      document.body.classList.add('certificate-reader');
+    }, 1400);
+  }
+  // ── navegação anterior/próximo conteúdo ──
+  const navItems = Array.from(document.querySelectorAll('.conteudo[data-open-pdf], .conteudo[data-open-video], .conteudo[data-open-scorm], .conteudo[data-open-training], .conteudo[data-open-avaliacao]'));
+  let currentContentIndex = -1;
+  const inlineNavPrev = document.getElementById('inlineNavPrev');
+  const inlineNavNext = document.getElementById('inlineNavNext');
+  const resourcePreviewName = document.getElementById('resourcePreviewName');
+  const prevPreviewName = document.getElementById('prevPreviewName');
+  const mobileNavPrev = document.getElementById('mobileNavPrev');
+  const mobileNavNext = document.getElementById('mobileNavNext');
+  // Com uma avaliação aberta, as mesmas setas de anterior/próximo passam a
+  // navegar pelas questões dela em vez de trocar de conteúdo.
+  function quizApi(){
+    if(!document.body.classList.contains('inline-avaliacao-open')) return null;
+    try{
+      const api = inlineAvaliacaoFrame.contentWindow.quizNav;
+      return (api && api.isActive()) ? api : null;
+    }catch(e){ return null; }
+  }
+  function updateNavButtons(){
+    const quiz = quizApi();
+    const contentAtStart = currentContentIndex <= 0;
+    const contentAtEnd = currentContentIndex < 0 || currentContentIndex >= navItems.length - 1;
+    const atStart = quiz ? (!quiz.canPrev() && contentAtStart) : contentAtStart;
+    const atEnd = quiz ? !quiz.canNext() : contentAtEnd;
+    inlineNavPrev.disabled = atStart;
+    inlineNavNext.disabled = atEnd;
+    if(mobileNavPrev) mobileNavPrev.disabled = atStart;
+    if(mobileNavNext) mobileNavNext.disabled = atEnd;
+    if(resourcePreviewName){
+      const nextItem = navItems[currentContentIndex + 1];
+      resourcePreviewName.textContent = quiz
+        ? quiz.nextLabel()
+        : (nextItem?.querySelector('.cc-name')?.textContent.trim() || '—');
+    }
+    if(prevPreviewName){
+      const prevItem = navItems[currentContentIndex - 1];
+      prevPreviewName.textContent = (quiz && quiz.canPrev())
+        ? quiz.prevLabel()
+        : (prevItem?.querySelector('.cc-name')?.textContent.trim() || '—');
+    }
+  }
+  // Chamado pela avaliação embutida sempre que o estado dela muda.
+  window.syncQuizNav = updateNavButtons;
+  function goPrevContent(){
+    const quiz = quizApi();
+    if(quiz && quiz.canPrev()){ quiz.prev(); return; }
+    openContentByIndex(currentContentIndex - 1);
+  }
+  // Conteúdo bloqueado imediatamente após o atual na ordem real da trilha
+  // (inclui os itens .locked, que ficam de fora de navItems).
+  function lockedItemBlockingNext(){
+    const currentItem = navItems[currentContentIndex];
+    if(!currentItem) return null;
+    const allItems = Array.from(document.querySelectorAll('.conteudo'));
+    const domNext = allItems[allItems.indexOf(currentItem) + 1];
+    return (domNext && domNext.classList.contains('locked')) ? domNext : null;
+  }
+  // Etapa do conteúdo bloqueado que impediu o avanço — usada para abrir essa
+  // etapa (em vez da etapa do conteúdo atual) ao voltar para a trilha.
+  let blockedEtapaEl = null;
+  function goNextContent(){
+    const quiz = quizApi();
+    if(quiz){ if(quiz.canNext()) quiz.next(); return; }
+    const blockedItem = lockedItemBlockingNext();
+    if(blockedItem){
+      blockedEtapaEl = blockedItem.closest('.etapa');
+      openLockedModal();
+      return;
+    }
+    openContentByIndex(currentContentIndex + 1);
+  }
+  // Marca o conteúdo como acessado: some com "Não iniciado" e mostra os
+  // círculos de Progresso/Aproveitamento, igual ao que já acontece quando o
+  // conteúdo é concluído — mas disparado por qualquer forma de abrir (clique
+  // na sidebar, setas de anterior/próximo, barra mobile).
+  function markContentAccessed(item){
+    if(!item || item.classList.contains('checked')) return;
+    item.classList.add('checked');
+    const status = item.querySelector('.cc-status');
+    const ccMid = item.querySelector('.cc-mid');
+    if(status?.classList.contains('muted') && !item.querySelector('.pa')){
+      const type = item.querySelector('.cc-type')?.textContent.trim();
+      status.textContent = (type === 'Treinamento' || type === 'Avaliação') ? 'Aprovado' : 'Visualizado';
+      status.classList.replace('muted','approved');
+      const pa = document.createElement('div');
+      pa.className = 'pa pa-new';
+      pa.dataset.dynamic = '1';
+      pa.innerHTML = '<span class="pa-item" style="--pct:100"><span class="lab" title="Progresso: 100%">P</span><span class="pa-pie filling">100%</span></span><span class="pa-item" style="--pct:100"><span class="lab" title="Aproveitamento: 100%">A</span><span class="pa-pie filling">100%</span></span>';
+      ccMid.insertBefore(pa, ccMid.firstChild);
+    }
+  }
+  // Treinamento já aprovado (primeira tentativa concluída): pede confirmação
+  // antes de matricular de novo, em vez de abrir direto. Avaliação não entra
+  // nessa checagem — reabre sem modal mesmo já concluída.
+  function isTrainingAlreadyDone(item){
+    if(!item.dataset.openTraining) return false;
+    return !!item.querySelector('.cc-status.approved');
+  }
+  function openContentByIndex(i, opts){
+    const item = navItems[i];
+    if(!item) return;
+    if(!(opts && opts.skipReenrollCheck) && isTrainingAlreadyDone(item)){
+      openReenrollConfirm(i);
+      return;
+    }
+    blockedEtapaEl = null;
+    currentContentIndex = i;
+    navItems.forEach(el=>el.classList.toggle('active', el === item));
+    markContentAccessed(item);
+    const title = item.querySelector('.cc-name')?.textContent.trim();
+    if(item.dataset.openPdf) openInlinePdf(item.dataset.openPdf, title);
+    else if(item.dataset.openVideo) openInlineVideo(item.dataset.openVideo, title);
+    else if(item.dataset.openScorm) openInlineScorm(item.dataset.openScorm, title);
+    else if(item.dataset.openTraining) openTraining(item.dataset.openTraining, title);
+    else if(item.dataset.openAvaliacao) openInlineAvaliacao(item.dataset.openAvaliacao, title);
+    // O ponteiro acabou de clicar, então já está sobre o conteúdo que abriu:
+    // as setas aparecem de imediato e o mouseout as esconde quando ele sair.
+    document.body.classList.add('content-nav-visible');
+    updateNavButtons();
+  }
+  // ── etapa aberta ao voltar para a trilha ──
+  // Se o usuário foi barrado tentando avançar para um conteúdo bloqueado,
+  // abre a etapa desse conteúdo em vez da etapa do conteúdo atual.
+  function openEtapaForCurrentContent(){
+    const item = navItems[currentContentIndex];
+    const etapa = blockedEtapaEl || (item && item.closest('.etapa'));
+    blockedEtapaEl = null;
+    if(!etapa) return;
+    document.querySelectorAll('.etapa').forEach(e=>e.classList.toggle('open', e === etapa));
+    etapa.scrollIntoView({block:'nearest'});
+  }
+  // ── "Voltar para a trilha": ponto único de saída de qualquer overlay de conteúdo ──
+  function closeTraining(){
+    resetOverlayFrames();
+    document.body.classList.remove('content-nav-visible');
+    openEtapaForCurrentContent();
+  }
+  window.closeTraining = closeTraining;
+  // Chamado pelo treinamento embutido quando o usuário clica em "Avançar" na
+  // tela do certificado: pula direto para o próximo conteúdo da trilha.
+  window.advanceAfterTraining = function(){ goNextContent(); };
+  // Nome do próximo conteúdo da trilha — lido pela seta de "Próximo conteúdo"
+  // na tela do certificado de um treinamento embutido.
+  window.nextContentLabel = function(){
+    const item = navItems[currentContentIndex + 1];
+    return item ? (item.querySelector('.cc-name')?.textContent.trim() || null) : null;
+  };
+  // Chamado pelo treinamento embutido quando o usuário clica em "Finalizar
+  // trilha" na tela do certificado do último conteúdo: fecha o treinamento e
+  // abre o certificado da trilha, igual ao botão "Finalizar trilha" da barra lateral.
+  window.finishTrilha = openCertificateFlow;
+  const inlineReaderBack = document.getElementById('inlineReaderBack');
+  if(inlineReaderBack) inlineReaderBack.addEventListener('click', closeTraining);
+  inlineNavPrev.addEventListener('click', goPrevContent);
+  inlineNavNext.addEventListener('click', goNextContent);
+  if(mobileNavPrev) mobileNavPrev.addEventListener('click', goPrevContent);
+  if(mobileNavNext) mobileNavNext.addEventListener('click', goNextContent);
+  // ── Visibilidade das setas: seguem o ponteiro sobre o conteúdo ──────
+  // O conteúdo aberto é sempre um iframe/vídeo, e enquanto o cursor está
+  // dentro dele esta página não recebe mousemove nem mantém :hover — daí o
+  // controle por evento em vez de CSS.
+  const CONTENT_SURFACES = '.inline-pdf-frame,.inline-video-frame,.inline-avaliacao-frame,.inline-scorm-frame,.training-frame';
+  const OVERLAY_OPEN = '.inline-pdf-open,.inline-video-open,.inline-scorm-open,.inline-avaliacao-open,.training-open';
+  const isOverlayOpen = () => document.body.matches(OVERLAY_OPEN);
+  // As setas também contam como área de permanência: sem isso elas sumiriam
+  // no caminho do ponteiro até o clique.
+  const isContentSurface = el => !!(el && el.closest && (el.closest(CONTENT_SURFACES) || el.closest('.content-nav-arrows')));
+  const setArrowsVisible = on => document.body.classList.toggle('content-nav-visible', !!on && isOverlayOpen());
+
+  document.addEventListener('mouseover', e => {
+    if(!isOverlayOpen()) return;
+    setArrowsVisible(isContentSurface(e.target));
+  });
+  // Ao entrar no iframe o ponteiro "sai" deste documento (relatedTarget null).
+  // Se o ponto de saída cai sobre o conteúdo, ele foi para dentro do iframe e
+  // as setas continuam; se saiu pela borda da janela, somem.
+  document.addEventListener('mouseout', e => {
+    if(e.relatedTarget || !isOverlayOpen()) return;
+    setArrowsVisible(isContentSurface(document.elementFromPoint(e.clientX, e.clientY)));
+  });
+  // ── Training overlay ──
+  const trainingTitle = document.getElementById('trainingTitle');
+  function openTraining(src, title){
+    resetOverlayFrames();
+    trainingTitle.textContent = title || 'Treinamento';
+    // Publicado no window para o iframe ler: servidores com "clean URLs" descartam
+    // a query string no redirect, então não dá para passar o título pela URL.
+    window.trainingTitleForFrame = title || 'Treinamento';
+    trainingFrame.src = src;
+    document.body.classList.add('training-open');
+  }
+
+  document.querySelectorAll('[data-open-pdf], [data-open-video], [data-open-scorm], [data-open-training], [data-open-avaliacao]').forEach(item=>{
+    item.addEventListener('click',()=>openContentByIndex(navItems.indexOf(item)));
+    item.addEventListener('keydown',e=>{
+      if(e.key === 'Enter' || e.key === ' '){
+        e.preventDefault();
+        openContentByIndex(navItems.indexOf(item));
+      }
+    });
+  });
+  // ── conteúdo bloqueado: exibe modal "Acesso não permitido" ──
+  const lockedOverlay = document.getElementById('lockedOverlay');
+  const lockedClose = document.getElementById('lockedClose');
+  const lockedCancel = document.getElementById('lockedCancel');
+  function openLockedModal(){ if(lockedOverlay) lockedOverlay.classList.add('show'); }
+  function closeLockedModal(){ if(lockedOverlay) lockedOverlay.classList.remove('show'); }
+  if(lockedClose) lockedClose.addEventListener('click', closeLockedModal);
+  if(lockedCancel) lockedCancel.addEventListener('click', closeLockedModal);
+  if(lockedOverlay) lockedOverlay.addEventListener('click', (e)=>{
+    if(e.target === lockedOverlay) closeLockedModal();
+  });
+  document.querySelectorAll('.conteudo.locked').forEach(item=>{
+    item.addEventListener('click', openLockedModal);
+  });
+  readerBack.addEventListener('click', closePdfReader);
+  // ── confirmação antes de finalizar a trilha pelo botão da barra lateral ──
+  const finishTrilhaOverlay = document.getElementById('finishTrilhaOverlay');
+  const finishTrilhaYes = document.getElementById('finishTrilhaYes');
+  const finishTrilhaNo = document.getElementById('finishTrilhaNo');
+  function openFinishTrilhaConfirm(){ if(finishTrilhaOverlay) finishTrilhaOverlay.classList.add('show'); }
+  function closeFinishTrilhaConfirm(){ if(finishTrilhaOverlay) finishTrilhaOverlay.classList.remove('show'); }
+  sideFinish.addEventListener('click', openFinishTrilhaConfirm);
+  if(finishTrilhaYes) finishTrilhaYes.addEventListener('click', ()=>{
+    closeFinishTrilhaConfirm();
+    openCertificateFlow();
+  });
+  if(finishTrilhaNo) finishTrilhaNo.addEventListener('click', closeFinishTrilhaConfirm);
+  if(finishTrilhaOverlay) finishTrilhaOverlay.addEventListener('click', (e)=>{
+    if(e.target === finishTrilhaOverlay) closeFinishTrilhaConfirm();
+  });
+  // ── confirmação ao reabrir um treinamento já concluído com nota máxima ──
+  let pendingReenrollIndex = null;
+  const reenrollOverlay = document.getElementById('reenrollOverlay');
+  const reenrollYes = document.getElementById('reenrollYes');
+  const reenrollNo = document.getElementById('reenrollNo');
+  function openReenrollConfirm(i){
+    pendingReenrollIndex = i;
+    if(reenrollOverlay) reenrollOverlay.classList.add('show');
+  }
+  function closeReenrollConfirm(){
+    pendingReenrollIndex = null;
+    if(reenrollOverlay) reenrollOverlay.classList.remove('show');
+  }
+  if(reenrollYes) reenrollYes.addEventListener('click', ()=>{
+    const i = pendingReenrollIndex;
+    closeReenrollConfirm();
+    if(i != null) openContentByIndex(i, {skipReenrollCheck:true});
+  });
+  if(reenrollNo) reenrollNo.addEventListener('click', closeReenrollConfirm);
+  if(reenrollOverlay) reenrollOverlay.addEventListener('click', (e)=>{
+    if(e.target === reenrollOverlay) closeReenrollConfirm();
+  });
+  certificateClose.addEventListener('click', closeCertificateModal);
+
+  // ── accordion (etapas) ──
+  document.querySelectorAll('.etapa .etapa-h').forEach(h=>{
+    h.addEventListener('click',()=>{
+      const etapa = h.closest('.etapa');
+      etapa.classList.toggle('open');
+    });
+  });
+
+  // ── desempenho por etapa ──
+  // Lido direto do DOM (etapas e conteúdos da sidebar), pra acompanhar em
+  // tempo real conforme o usuário vai acessando conteúdos — sem duplicar
+  // a organização que o sidebar já apresenta.
+  const STATUS_LABELS = { approved:'Aprovado', failed:'Reprovado', progress:'Em andamento', blocked:'Conteúdo bloqueado', muted:'Não visualizado' };
+
+  // Progresso (1º pa-item, "P") e Aproveitamento (2º pa-item, "A") de um
+  // .conteudo — 0 se ainda não iniciado.
+  function contentPct(el, idx){
+    const item = el.querySelectorAll('.pa-item')[idx];
+    const pct = item?.style.getPropertyValue('--pct');
+    return pct ? (parseInt(pct, 10) || 0) : 0;
+  }
+
+  function contentStatusClass(el){
+    const st = el.querySelector('.cc-status');
+    const cls = st && Array.from(st.classList).find(c=>c!=='cc-status');
+    return cls || 'muted';
+  }
+
+  // "01:30:00" -> "1h30" · "00:45:00" -> "45min"
+  function formatCarga(hms){
+    const m = /^(\d{2}):(\d{2}):\d{2}$/.exec(hms || '');
+    if(!m) return hms || '—';
+    const h = parseInt(m[1], 10), min = parseInt(m[2], 10);
+    if(h > 0) return h + 'h' + (min > 0 ? String(min).padStart(2,'0') : '');
+    return min + 'min';
+  }
+
+  // Índice de cada .conteudo (na ordem em que aparece nas linhas) — usado
+  // pelo botão de ações pra reabrir o elemento original do sidebar.
+  let PERF_CONTEUDOS = [];
+
+  function renderPerformanceRow(el, idx){
+    const statusClass = contentStatusClass(el);
+    const statusText = el.querySelector('.cc-status')?.textContent.trim() || STATUS_LABELS[statusClass];
+    const progresso = contentPct(el, 0);
+    const aproveitamento = contentPct(el, 1);
+    const name = el.querySelector('.cc-name')?.textContent.trim() || '';
+    const type = el.querySelector('.cc-type')?.textContent.trim() || '';
+    const peso = el.dataset.peso || '—';
+    const carga = el.dataset.carga || '';
+    const actionsHTML = type === 'Avaliação'
+      ? '<button type="button" class="perf-action-view" data-perf-idx="'+idx+'" title="Visualizar avaliação"><i class="ui-icon icon-view" aria-hidden="true"></i></button>'
+      : '';
+    return '<div class="perf-row">'
+      + '<div class="perf-row-name" title="'+name+'">'+name+'</div>'
+      + '<div class="perf-row-type">'+type+'</div>'
+      + '<div class="perf-row-peso" title="Peso: '+peso+'">'+peso+'</div>'
+      + '<div class="perf-row-carga" title="Carga horária: '+(carga||'—')+'">'+formatCarga(carga)+'</div>'
+      + '<div class="perf-row-metric">'
+        + '<div class="perf-metric-line line-p" title="Progresso: '+progresso+'%"><span class="perf-metric-lbl">Progresso</span><div class="perf-row-bar"><i data-target="'+progresso+'%" style="width:0%"></i></div><span class="perf-row-pct">'+progresso+'%</span></div>'
+        + '<div class="perf-metric-line line-a" title="Aproveitamento: '+aproveitamento+'%"><span class="perf-metric-lbl">Aproveitamento</span><div class="perf-row-bar"><i class="'+statusClass+'" data-target="'+aproveitamento+'%" style="width:0%"></i></div><span class="perf-row-pct">'+aproveitamento+'%</span></div>'
+      + '</div>'
+      + '<div class="perf-row-status '+statusClass+'">'+statusText+'</div>'
+      + '<div class="perf-row-actions">'+actionsHTML+'</div>'
+      + '</div>';
+  }
+
+  function renderGroupHead(label){
+    return '<div class="perf-row perf-row-head">'
+      + '<div class="perf-row-name"><span class="label">'+label+'</span></div>'
+      + '<div class="perf-row-type">Tipo</div>'
+      + '<div class="perf-row-peso">Peso</div>'
+      + '<div class="perf-row-carga">Carga</div>'
+      + '<div class="perf-row-metric"></div>'
+      + '<div class="perf-row-status">Status</div>'
+      + '<div class="perf-row-actions">Ações</div>'
+      + '</div>';
+  }
+
+  function renderPerformance(){
+    const body = document.getElementById('perfBody');
+    if(!body) return;
+    PERF_CONTEUDOS = Array.from(document.querySelectorAll('.etapas > .etapa .conteudo'));
+    let i = 0;
+    body.innerHTML = Array.from(document.querySelectorAll('.etapas > .etapa')).map(etapaEl=>{
+      const label = etapaEl.querySelector('.etapa-h .name')?.textContent.trim() || '';
+      const conteudos = Array.from(etapaEl.querySelectorAll('.conteudo'));
+      const rowsHTML = conteudos.map(el=>renderPerformanceRow(el, i++)).join('');
+      return '<div class="perf-group">'
+        + renderGroupHead(label)
+        + '<div class="perf-rows">'+rowsHTML+'</div>'
+        + '</div>';
+    }).join('');
+
+    // Animação de preenchimento — em cascata, como no gráfico antigo.
+    requestAnimationFrame(()=>requestAnimationFrame(()=>{
+      body.querySelectorAll('.perf-row-bar i').forEach((bar,idx)=>{
+        bar.style.transitionDelay = Math.min(idx*12, 500)+'ms';
+        bar.style.width = bar.dataset.target;
+      });
+    }));
+  }
+
+  document.getElementById('perfBody')?.addEventListener('click', e=>{
+    const btn = e.target.closest('.perf-action-view');
+    if(!btn) return;
+    const el = PERF_CONTEUDOS[parseInt(btn.dataset.perfIdx, 10)];
+    if(!el) return;
+    if(el.classList.contains('locked')) openLockedModal();
+    else el.click();
+  });
+
+  // ── init ──
+  renderPerformance();
+  document.querySelectorAll('.ctico').forEach(el=>{el.removeAttribute('style');el.innerHTML='<i class="ui-icon icon-checkbox-2026" aria-hidden="true"></i>';});
+  activate('descricao');
+  updateNavButtons();
+</script>
+</body>
+</html>

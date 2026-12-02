@@ -1,0 +1,115 @@
+{
+ "descricao": "Leva CEGA 3 (2026-09-17): só para medir. Não ajuste olhando para ela.",
+ "casos": [
+  {
+   "id": "Q001",
+   "pergunta": "dá pra separar os cursos por filial?",
+   "faq": [
+    "trilhas",
+    "vitrines"
+   ]
+  },
+  {
+   "id": "Q002",
+   "pergunta": "quanto custa pra uma escola com 60 professores?",
+   "faq": [
+    "preco"
+   ]
+  },
+  {
+   "id": "Q003",
+   "pergunta": "vocês têm cursos prontos de NR?",
+   "faq": [
+    "cursos-prontos",
+    "desconhecido"
+   ]
+  },
+  {
+   "id": "Q004",
+   "pergunta": "o colaborador recebe lembrete do treinamento?",
+   "faq": [
+    "lembretes",
+    "obrigatorios-compliance"
+   ]
+  },
+  {
+   "id": "Q005",
+   "pergunta": "tem relatório de pendências de treinamento?",
+   "faq": [
+    "relatorios"
+   ]
+  },
+  {
+   "id": "Q006",
+   "pergunta": "consigo treinar meus revendedores?",
+   "faq": [
+    "publico-externo",
+    "vender-cursos"
+   ]
+  },
+  {
+   "id": "Q007",
+   "pergunta": "vocês são diferentes da udemy?",
+   "faq": [
+    "diferenciais"
+   ]
+  },
+  {
+   "id": "Q008",
+   "pergunta": "dá pra fazer pesquisa de satisfação no fim do curso?",
+   "faq": [
+    "avaliacoes"
+   ]
+  },
+  {
+   "id": "Q009",
+   "pergunta": "tem enquete na videoaula ao vivo?",
+   "faq": [
+    "webconferencia"
+   ]
+  },
+  {
+   "id": "Q010",
+   "pergunta": "a plataforma suporta muitos usuários ao mesmo tempo?",
+   "faq": [
+    "escala-usuarios",
+    "porte-empresa"
+   ]
+  },
+  {
+   "id": "Q011",
+   "pergunta": "tem comunidade por departamento?",
+   "faq": [
+    "rede-social"
+   ]
+  },
+  {
+   "id": "Q012",
+   "pergunta": "quero falar com o time comercial",
+   "faq": [
+    "falar-humano"
+   ]
+  },
+  {
+   "id": "Q013",
+   "pergunta": "a ia resume documentos grandes?",
+   "faq": [
+    "ia"
+   ]
+  },
+  {
+   "id": "Q014",
+   "pergunta": "valeu pelas respostas",
+   "faq": [
+    "agradecimento"
+   ]
+  },
+  {
+   "id": "Q015",
+   "pergunta": "qual o endereço do escritório de vocês?",
+   "faq": [
+    "desconhecido"
+   ]
+  }
+ ]
+}

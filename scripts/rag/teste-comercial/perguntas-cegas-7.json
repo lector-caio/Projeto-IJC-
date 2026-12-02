@@ -1,0 +1,181 @@
+{
+ "descricao": "Leva CEGA 7 (2026-09-17): escrita antes de ver resultados; só para medir o critério de nota 10.",
+ "casos": [
+  {
+   "id": "C701",
+   "pergunta": "Bom dia, sou analista de treinamento numa metalúrgica e preciso controlar os treinamentos de NR-12 que vencem todo ano, a plataforma faz isso?",
+   "faq": [
+    "obrigatorios-compliance"
+   ]
+  },
+  {
+   "id": "C702",
+   "pergunta": "vcs cobram por aluno?",
+   "faq": [
+    "preco"
+   ]
+  },
+  {
+   "id": "C703",
+   "pergunta": "posso fazer live com 3 instrutores ao mesmo tempo?",
+   "faq": [
+    "webconferencia"
+   ]
+  },
+  {
+   "id": "C704",
+   "pergunta": "o certificado sai automático quando o aluno termina?",
+   "faq": [
+    "certificados"
+   ]
+  },
+  {
+   "id": "C705",
+   "pergunta": "tem app pra android e ios?",
+   "faq": [
+    "app-mobile"
+   ]
+  },
+  {
+   "id": "C706",
+   "pergunta": "dá pra criar trilha diferente pra cada cargo?",
+   "faq": [
+    "trilhas"
+   ]
+  },
+  {
+   "id": "C707",
+   "pergunta": "vocês ajudam a gravar os vídeos dos cursos?",
+   "faq": [
+    "conteudo-sob-demanda"
+   ]
+  },
+  {
+   "id": "C708",
+   "pergunta": "a ia usa meus dados pra treinar outra coisa?",
+   "faq": [
+    "ia-privacidade"
+   ]
+  },
+  {
+   "id": "C709",
+   "pergunta": "tem relatório por departamento?",
+   "faq": [
+    "relatorios"
+   ]
+  },
+  {
+   "id": "C710",
+   "pergunta": "quero conhecer a plataforma antes de decidir",
+   "faq": [
+    "demonstracao"
+   ]
+  },
+  {
+   "id": "C711",
+   "pergunta": "vocês tem quantos clientes?",
+   "faq": [
+    "historia-numeros"
+   ]
+  },
+  {
+   "id": "C712",
+   "pergunta": "dá pra subir um scorm que comprei de outro fornecedor?",
+   "faq": [
+    "formatos-conteudo"
+   ]
+  },
+  {
+   "id": "C713",
+   "pergunta": "o colaborador consegue ver os pontos dele?",
+   "faq": [
+    "gamificacao",
+    "area-do-aluno"
+   ]
+  },
+  {
+   "id": "C714",
+   "pergunta": "posso importar a planilha com todos os funcionários?",
+   "faq": [
+    "importar-usuarios"
+   ]
+  },
+  {
+   "id": "C715",
+   "pergunta": "tem integração com o protheus?",
+   "faq": [
+    "integracoes"
+   ]
+  },
+  {
+   "id": "C716",
+   "pergunta": "quanto tempo leva pra plataforma ficar pronta?",
+   "faq": [
+    "prazo-implantacao"
+   ]
+  },
+  {
+   "id": "C717",
+   "pergunta": "meus dados ficam no brasil?",
+   "faq": [
+    "hospedagem"
+   ]
+  },
+  {
+   "id": "C718",
+   "pergunta": "não gostei, achei confuso",
+   "faq": [
+    "nao-entendi"
+   ]
+  },
+  {
+   "id": "C719",
+   "pergunta": "show, muito obrigado",
+   "faq": [
+    "agradecimento"
+   ]
+  },
+  {
+   "id": "C720",
+   "pergunta": "qual o horóscopo de hoje?",
+   "faq": [
+    "desconhecido"
+   ]
+  },
+  {
+   "id": "C721",
+   "pergunta": "vocês fazem site?",
+   "faq": [
+    "desconhecido"
+   ]
+  },
+  {
+   "id": "C722",
+   "pergunta": "onde compro um notebook barato?",
+   "faq": [
+    "desconhecido"
+   ]
+  },
+  {
+   "id": "C723",
+   "pergunta": "quantos gols o pelé fez?",
+   "faq": [
+    "desconhecido"
+   ]
+  },
+  {
+   "id": "C724",
+   "pergunta": "como faço bolo de chocolate?",
+   "faq": [
+    "desconhecido"
+   ]
+  },
+  {
+   "id": "C725",
+   "pergunta": "me empresta dinheiro?",
+   "faq": [
+    "desconhecido"
+   ]
+  }
+ ]
+}

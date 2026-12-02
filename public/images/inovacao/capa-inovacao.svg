@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" fill="none">
+  <defs>
+    <radialGradient id="g1" cx="72%" cy="48%" r="58%">
+      <stop offset="0%" stop-color="#FF5A1F" stop-opacity="0.62"/>
+      <stop offset="45%" stop-color="#B8320A" stop-opacity="0.26"/>
+      <stop offset="100%" stop-color="#050505" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="g2" cx="24%" cy="76%" r="45%">
+      <stop offset="0%" stop-color="#FF7A2F" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#050505" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="wing" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFB347"/>
+      <stop offset="50%" stop-color="#FF5A1F"/>
+      <stop offset="100%" stop-color="#8C2205"/>
+    </linearGradient>
+    <pattern id="grid" width="120" height="120" patternUnits="userSpaceOnUse">
+      <path d="M 120 0 L 0 0 0 120" fill="none" stroke="rgba(255,255,255,0.08)" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="1200" height="675" fill="#060606"/>
+  <rect width="1200" height="675" fill="url(#g1)"/>
+  <rect width="1200" height="675" fill="url(#g2)"/>
+  <rect width="1200" height="675" fill="url(#grid)"/>
+  <!-- Borboleta Tech -->
+  <g transform="translate(760, 290) rotate(-14)">
+    <path d="M0,0 C-55,-135 -210,-165 -235,-55 C-255,35 -115,85 0,25 Z" fill="url(#wing)" opacity="0.88"/>
+    <path d="M0,0 C55,-135 210,-165 235,-55 C255,35 115,85 0,25 Z" fill="url(#wing)" opacity="0.92"/>
+    <path d="M0,22 C-45,75 -165,145 -135,190 C-105,235 -20,165 0,55 Z" fill="url(#wing)" opacity="0.72"/>
+    <path d="M0,22 C45,75 165,145 135,190 C105,235 20,165 0,55 Z" fill="url(#wing)" opacity="0.78"/>
+    <path d="M-190,-65 L-90,-25 L-130,30 M190,-65 L90,-25 L130,30 M-95,120 L-40,70 M95,120 L40,70" stroke="#FFD6B0" stroke-width="2" stroke-opacity="0.7" fill="none"/>
+    <circle cx="-130" cy="-45" r="4" fill="#FFF2E0"/>
+    <circle cx="130" cy="-45" r="4" fill="#FFF2E0"/>
+    <rect x="-4" y="-55" width="8" height="125" rx="4" fill="#1A120E" stroke="#FF8C42" stroke-width="1.5"/>
+  </g>
+  <!-- Tipografia -->
+  <text x="96" y="340" fill="#FFFFFF" font-family="system-ui, sans-serif" font-weight="800" font-size="112" letter-spacing="-4">INOV<tspan fill="#FF5A1F">A</tspan>TECH</text>
+  <text x="100" y="396" fill="rgba(255,255,255,0.68)" font-family="system-ui, sans-serif" font-size="22">[ hub de inovação e tecnologia aplicada ]</text>
+</svg>

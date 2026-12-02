@@ -1,0 +1,1370 @@
+{
+  "_leia": "FAQ comercial da Lívia. Cada item: perguntas (jeitos diferentes de perguntar a mesma coisa), resposta (pronta, usada sem API e como trecho prioritário com API), acao (botão sugerido: agendar | whatsapp | nenhuma), fonte (de onde saiu o fato). Só escreva o que está na base comercial (src/lib/rag/lectorKnowledge.ts) ou nos manuais. Se não sabemos, a resposta deve dizer isso e oferecer um especialista. Depois de editar: npm run rag:index e npm run rag:teste. Itens com 'padrao' (expressão regular sobre a mensagem inteira, sem acentos) são reconhecidos antes da busca — use só para conversa curta (obrigado, ok, tchau). 'titulo' é o texto do botão quando a Lívia sugere o assunto ('você quis dizer?').",
+  "itens": [
+    {
+      "id": "sobre-lector",
+      "titulo": "🏢 O que é a Lector",
+      "perguntas": [
+        "o que é a lector",
+        "o que vocês fazem",
+        "me explica a plataforma",
+        "qual é o produto de vocês",
+        "lector é o quê",
+        "do que se trata a lector",
+        "empresa brasileira",
+        "é nacional",
+        "fale sobre a empresa",
+        "conheça a lector",
+        "o que vocês oferecem",
+        "como funciona a plataforma",
+        "entender melhor a plataforma",
+        "apresente a empresa de vocês",
+        "sobre a empresa de vocês",
+        "ambiente online para os nossos cursos",
+        "o que é uma plataforma de educação corporativa"
+      ],
+      "resposta": "A **Lector** é uma plataforma brasileira de **educação corporativa com IA nativa** 😊. Ela reúne em um único login as ferramentas que normalmente ficam espalhadas: LMS com trilhas e certificados, webconferência própria, autoria de cursos, IA Lector, rede social corporativa com gamificação, gestão de talentos (PDI) e gestão de documentos.\n\nO resultado é menos fornecedores, menos custo total e todos os relatórios de T&D num lugar só. Quer que eu te mostre alguma dessas ferramentas?",
+      "acao": "nenhuma",
+      "fonte": "kb:inst-01",
+      "padrao": "^(o que|oq|q) (voces|vcs|vc) fazem\\b|^(voces|vcs) fazem (o que|oq)\\b"
+    },
+    {
+      "id": "ferramentas",
+      "titulo": "🧰 Ferramentas da plataforma",
+      "perguntas": [
+        "quais são as ferramentas",
+        "quais módulos a plataforma tem",
+        "o que vem incluso",
+        "funcionalidades da plataforma",
+        "recursos disponíveis",
+        "as 7 ferramentas",
+        "quais funcionalidades a plataforma tem"
+      ],
+      "resposta": "A Lector reúne **7 ferramentas** em um só login ✨:\n\n1. 🎓 **LMS & Trilhas**: cursos, vídeos, SCORM e certificados\n2. 📹 **Webconferência nativa**: aulas ao vivo sem Zoom ou Teams\n3. ✍️ **Autoria de conteúdo**: cursos, quizzes e microlearning\n4. 🤖 **IA Lector**: copiloto que cria cursos e avaliações\n5. 🌐 **Rede social corporativa**: feed, comunidades e gamificação\n6. 🎯 **Gestão de talentos**: competências e PDI\n7. 📁 **Gestão de documentos**: repositório, versões e ciência de leitura\n\nAlém disso, oferecemos Copiloto de Vendas, criação de conteúdo sob demanda e diagnóstico de gaps. Qual delas faz mais sentido para o seu time?",
+      "acao": "nenhuma",
+      "fonte": "kb:inst-01"
+    },
+    {
+      "id": "historia-numeros",
+      "titulo": "📊 Trajetória e números",
+      "perguntas": [
+        "há quanto tempo existe",
+        "quantos anos de mercado",
+        "quantos clientes vocês têm",
+        "quantos usuários",
+        "tamanho da empresa lector",
+        "é uma empresa confiável",
+        "vocês são grandes",
+        "em quantos países",
+        "é uma empresa séria",
+        "vocês têm cnpj",
+        "ver os números da lector",
+        "quantas empresas usam a lector",
+        "nunca ouvi falar da lector",
+        "presença fora do brasil"
+      ],
+      "resposta": "A Lector tem **mais de 20 anos** de mercado em tecnologia educacional corporativa 😊. Já são **+1.000 empresas** atendidas, **+1,5 milhão de usuários** e presença em **mais de 20 países**. Também somos **parceiro estratégico da Microsoft na América Latina** em educação corporativa.",
+      "acao": "nenhuma",
+      "fonte": "kb:inst-02"
+    },
+    {
+      "id": "clientes-referencia",
+      "titulo": "🏆 Clientes da Lector",
+      "perguntas": [
+        "quais empresas usam",
+        "quem são os clientes",
+        "cases de sucesso",
+        "clientes de referência",
+        "tem cliente grande",
+        "quem já contratou",
+        "quem usa a lector",
+        "atendem o setor público",
+        "órgãos públicos e escolas",
+        "atendem cooperativas e bancos",
+        "trabalham com quais empresas"
+      ],
+      "resposta": "Entre os clientes da Lector estão **Microsoft, Philips, Unimed, Sicoob, SESI/SENAI, Benner, Cigam, Hospital Sapiranga, CNMP, ESMSP, ACATS e Grupo Liderança** 🏆. Ao todo, são mais de 1.000 empresas atendidas.\n\nSe quiser, na demonstração o especialista mostra casos parecidos com o seu segmento.",
+      "acao": "agendar",
+      "fonte": "kb:inst-02"
+    },
+    {
+      "id": "microsoft",
+      "titulo": "🤝 Parceria Microsoft",
+      "perguntas": [
+        "parceria com a microsoft",
+        "vocês são parceiros microsoft",
+        "relação com a microsoft",
+        "a microsoft usa a lector"
+      ],
+      "resposta": "Sim! A Lector é **parceira estratégica da Microsoft na América Latina** na vertical de educação corporativa 🤝, e a própria Microsoft está entre os nossos clientes.",
+      "acao": "nenhuma",
+      "fonte": "kb:inst-02"
+    },
+    {
+      "id": "diferenciais",
+      "titulo": "⭐ Diferenciais da Lector",
+      "perguntas": [
+        "por que escolher a lector",
+        "diferencial de vocês",
+        "comparação com moodle",
+        "melhor que totvs",
+        "diferença para successfactors",
+        "vantagem sobre concorrentes",
+        "por que trocar meu lms atual",
+        "comparativo com outros lms",
+        "vocês são parecidos com o moodle",
+        "diferença para udemy business ou linkedin learning",
+        "já temos um lms por que trocar",
+        "melhor que a cornerstone"
+      ],
+      "resposta": "Os principais diferenciais em relação aos LMS tradicionais (como Moodle, Totvs, Saba ou SuccessFactors) são:\n\n• **Experiência moderna** estilo streaming, no computador ou no celular\n• **1 contrato, 1 login**: substitui LMS, Zoom/Teams, autoria, comunidade e repositório de documentos, com custo total menor\n• **IA nativa** para criar cursos, quizzes e resumos, sem plugins\n• **Suporte humanizado** com gerente de contas, da migração à adoção\n\nQuer ver isso lado a lado com a ferramenta que vocês usam hoje?",
+      "acao": "agendar",
+      "fonte": "kb:inst-03"
+    },
+    {
+      "id": "problemas-que-resolve",
+      "titulo": "🧩 Problemas que a Lector resolve",
+      "perguntas": [
+        "quais problemas a plataforma resolve",
+        "quais os benefícios da lector",
+        "treinamentos espalhados e desorganizados",
+        "uso várias ferramentas para treinar",
+        "gastamos com muitas ferramentas separadas",
+        "vantagens de usar a plataforma",
+        "treinamento espalhado em pasta e planilha"
+      ],
+      "resposta": "A Lector resolve os problemas mais comuns de T&D 🧩:\n\n• **Treinamentos espalhados** em pastas, vídeos e várias ferramentas: tudo fica em **um único login**, eliminando até 5 fornecedores e reduzindo o custo total\n• **Criar curso leva semanas**: com a IA, a produção cai para **menos de 30 minutos**\n• **Baixa adesão**: experiência estilo streaming, celular, gamificação e rede social\n• **Comprovar compliance**: certificados com QR Code, listas de presença e relatórios\n• **Não saber onde estão as lacunas**: gestão de talentos e diagnóstico de gaps\n\nQual desses desafios pesa mais hoje na sua empresa?",
+      "acao": "agendar",
+      "fonte": "kb:inst-01; kb:inst-03; kb:ia-01; kb:lms-01; kb:talentos-01"
+    },
+    {
+      "id": "por-que-investir",
+      "titulo": "💡 Por que investir em educação corporativa",
+      "perguntas": [
+        "vale a pena investir em educação corporativa",
+        "por que ter uma universidade corporativa",
+        "vale a pena pagar por uma plataforma de treinamento",
+        "por que treinar os colaboradores"
+      ],
+      "resposta": "Vale, principalmente quando o conhecimento da equipe impacta o resultado 💡. Com educação corporativa estruturada, a empresa:\n\n• **Descobre as lacunas de conhecimento** antes que afetem a operação\n• **Retém o conhecimento** de especialistas, em vez de perdê-lo quando alguém sai\n• **Comprova treinamentos obrigatórios** para auditorias\n• **Acelera a curva** de novos colaboradores, como vendedores que chegam à meta em semanas, e não em meses\n\nA Lector começa justamente por um **diagnóstico de gaps** contextualizado ao seu negócio. Quer entender como seria no seu caso?",
+      "acao": "agendar",
+      "fonte": "kb:talentos-01; kb:servicos-01; kb:vendas-01; kb:lms-01"
+    },
+    {
+      "id": "resultados-roi",
+      "titulo": "📈 Resultados e retorno (ROI)",
+      "perguntas": [
+        "qual o retorno sobre o investimento",
+        "como saber se o treinamento está dando resultado",
+        "medir o impacto dos treinamentos nos resultados",
+        "como provar que treinamento dá retorno",
+        "argumentos para convencer a diretoria",
+        "em quanto tempo vejo resultado"
+      ],
+      "resposta": "Dá para medir sim 📈. A Lector oferece **relatórios** de conclusão, avaliações, reação e engajamento, e um serviço de **mensuração de ROI e indicadores de T&D**, para comprovar o impacto do aprendizado nos resultados de negócio.\n\nAlguns ganhos concretos: **um único contrato** no lugar de até 5 fornecedores, cursos criados com IA em **menos de 30 minutos** em vez de semanas, e vendedores novos batendo meta em **semanas, e não meses**. O prazo e o retorno para o seu caso, o especialista estima numa demonstração de 15 minutos.",
+      "acao": "agendar",
+      "fonte": "kb:servicos-01; kb:inst-01; kb:ia-01; kb:vendas-01; manual-relatorios"
+    },
+    {
+      "id": "preco",
+      "titulo": "💰 Preços e planos",
+      "perguntas": [
+        "quanto custa",
+        "qual o preço",
+        "valor da plataforma",
+        "quanto é a mensalidade",
+        "tabela de preços",
+        "qual o investimento",
+        "custo por usuário",
+        "valores dos planos",
+        "me passa o orçamento",
+        "valor por quantidade de funcionários",
+        "quanto fica para tantos usuários",
+        "plano mais barato",
+        "cobram por aluno ou por usuário",
+        "valor aproximado",
+        "quanto sai o pacote completo",
+        "quanto custa a plataforma",
+        "investimento para começar"
+      ],
+      "resposta": "Os planos da Lector são **sob medida**: o valor depende da quantidade de colaboradores e das soluções que você quer usar (plataforma completa, Copiloto IA, Copiloto de Vendas ou criação de conteúdo) 😊.\n\nPor isso não trabalhamos com tabela fechada. Em uma **demonstração de 15 minutos**, nosso especialista entende o seu cenário e monta uma proposta personalizada. Quer agendar?",
+      "acao": "agendar",
+      "fonte": "kb:com-01"
+    },
+    {
+      "id": "processo-contratacao",
+      "titulo": "📝 Como contratar",
+      "perguntas": [
+        "como contratar",
+        "como funciona para contratar",
+        "quero uma proposta",
+        "próximos passos para fechar",
+        "como comprar a plataforma",
+        "quero contratar",
+        "primeiro passo para implantar"
+      ],
+      "resposta": "O caminho é bem simples 🚀:\n\n1. **Demonstração online de 15 minutos**, com a plataforma funcionando no seu cenário\n2. **Proposta personalizada** para o tamanho da sua empresa\n3. **Onboarding e migração assistida** dos seus conteúdos\n\nPosso agendar a demonstração para você agora?",
+      "acao": "agendar",
+      "fonte": "kb:com-01"
+    },
+    {
+      "id": "porte-empresa",
+      "titulo": "🏬 Planos por tamanho de empresa",
+      "perguntas": [
+        "atende empresa pequena",
+        "serve para poucos funcionários",
+        "tenho uma empresa de médio porte",
+        "é só para grandes empresas",
+        "a partir de quantos usuários",
+        "mínimo de usuários"
+      ],
+      "resposta": "Os planos são montados **sob medida para o tamanho da sua equipe**, então o formato é ajustado à quantidade de colaboradores e às ferramentas que vocês realmente vão usar 😊.\n\nO especialista consegue te dizer exatamente o que faz sentido para o seu porte em uma demonstração de 15 minutos. Quer agendar?",
+      "acao": "agendar",
+      "fonte": "kb:com-01"
+    },
+    {
+      "id": "escala-usuarios",
+      "titulo": "📶 Grandes volumes de usuários",
+      "perguntas": [
+        "aguenta milhares de usuários",
+        "suporta 10 mil usuários",
+        "muitos acessos ao mesmo tempo",
+        "limite de usuários da plataforma"
+      ],
+      "resposta": "A Lector já atende **mais de 1,5 milhão de usuários** e mais de 1.000 empresas, com infraestrutura em nuvem e **SLA de 99,9%** 📶. Para o seu volume e o seu formato de uso, o especialista dimensiona a proposta numa demonstração de 15 minutos.",
+      "acao": "agendar",
+      "fonte": "kb:inst-02; kb:sec-01"
+    },
+    {
+      "id": "modulos-avulsos",
+      "titulo": "🧩 Contratar só algumas soluções",
+      "perguntas": [
+        "posso contratar só um módulo",
+        "contratar apenas o lms",
+        "comprar só a webconferência",
+        "precisa levar todas as ferramentas",
+        "plano só com algumas funções",
+        "contratar só uma parte da plataforma"
+      ],
+      "resposta": "A proposta é montada de acordo com **as soluções que você deseja** (plataforma completa, Copiloto IA, Copiloto de Vendas ou criação de conteúdo) 😊. Para confirmar qual combinação fica melhor para você, o ideal é conversar com o especialista, que ajusta a proposta ao seu cenário. Quer agendar uma demonstração de 15 minutos?",
+      "acao": "agendar",
+      "fonte": "kb:com-01"
+    },
+    {
+      "id": "teste-gratis",
+      "titulo": "🧪 Teste grátis",
+      "perguntas": [
+        "tem teste grátis",
+        "período de avaliação gratuito",
+        "posso testar antes",
+        "tem trial",
+        "versão gratuita",
+        "plano free",
+        "testar alguns dias antes de assinar",
+        "testar com uma equipe piloto"
+      ],
+      "resposta": "Não tenho essa informação sobre período de teste aqui comigo 😅. O que posso fazer agora é agendar uma **demonstração de 15 minutos** com um especialista, que mostra a plataforma funcionando no seu cenário e tira essa dúvida com você. Pode ser?",
+      "acao": "agendar",
+      "fonte": "kb:com-01"
+    },
+    {
+      "id": "condicoes-contrato",
+      "titulo": "📄 Condições de contrato",
+      "perguntas": [
+        "tem fidelidade",
+        "prazo mínimo de contrato",
+        "multa de cancelamento",
+        "contrato anual ou mensal",
+        "cobrança por usuário ativo",
+        "como é a cobrança",
+        "desconto para ong",
+        "desconto para órgão público",
+        "tem desconto",
+        "nota fiscal da contratação",
+        "pagar a plataforma parcelado",
+        "o contrato é anual",
+        "pagamento da plataforma parcelado",
+        "taxa de implantação ou setup"
+      ],
+      "resposta": "Essas condições comerciais (forma de cobrança, prazos e descontos) não estão disponíveis aqui comigo, porque são definidas na proposta de cada empresa 😊. O especialista comercial consegue te passar tudo certinho numa **demonstração de 15 minutos**. Quer agendar?",
+      "acao": "agendar",
+      "fonte": "kb:com-01"
+    },
+    {
+      "id": "prazo-implantacao",
+      "titulo": "⏱️ Prazo de implantação",
+      "perguntas": [
+        "quanto tempo para implantar",
+        "prazo de implantação",
+        "em quantos dias fica pronto",
+        "demora para começar a usar",
+        "tempo de setup",
+        "quanto tempo para começar a usar"
+      ],
+      "resposta": "O prazo depende do seu cenário (volume de conteúdos, usuários e personalizações), então não consigo te passar um número exato por aqui 😊. O que posso garantir é que a Lector faz **onboarding ágil com migração assistida** dos conteúdos. Na demonstração, o especialista estima o prazo para o seu caso. Quer agendar?",
+      "acao": "agendar",
+      "fonte": "kb:com-01"
+    },
+    {
+      "id": "demonstracao",
+      "titulo": "📅 Demonstração de 15 min",
+      "perguntas": [
+        "quero agendar uma demonstração",
+        "marcar uma demo",
+        "como é a demonstração",
+        "quanto tempo dura a demonstração",
+        "quero ver a plataforma funcionando",
+        "agendar reunião",
+        "apresentação da plataforma",
+        "material para apresentar à diretoria",
+        "vídeo mostrando a plataforma",
+        "agendar conversa com o comercial",
+        "demonstração gratuita",
+        "alguém me apresentar a plataforma",
+        "ver funcionando"
+      ],
+      "resposta": "Com prazer! 🎉 A **demonstração dura 15 minutos**, é online e mostra a Lector funcionando no cenário da sua empresa, com um especialista tirando todas as suas dúvidas.\n\nClique em **Agendar Demonstração** e escolha o melhor dia e horário para você 😊",
+      "acao": "agendar",
+      "fonte": "kb:com-01"
+    },
+    {
+      "id": "falar-humano",
+      "titulo": "💬 Falar com um consultor",
+      "perguntas": [
+        "falar com um vendedor",
+        "falar com uma pessoa",
+        "quero um atendente humano",
+        "tem whatsapp",
+        "número de telefone",
+        "me liga",
+        "podem entrar em contato comigo",
+        "falar com consultor",
+        "contato comercial",
+        "falar com o time comercial",
+        "equipe de vendas da lector",
+        "prefiro falar pelo whatsapp",
+        "falar com alguém agora",
+        "atendimento pelo zap"
+      ],
+      "resposta": "Claro! 😊 Você pode falar com um consultor agora mesmo pelo **WhatsApp** ou, se preferir, agendar uma **demonstração de 15 minutos** no horário que for melhor para você, e o especialista entra em contato. Qual opção prefere?",
+      "acao": "whatsapp",
+      "fonte": "kb:com-01"
+    },
+    {
+      "id": "trilhas",
+      "titulo": "🛤️ Trilhas de aprendizagem",
+      "perguntas": [
+        "dá para criar trilhas",
+        "trilha de aprendizagem",
+        "jornada de aprendizagem",
+        "cursos em sequência",
+        "pré-requisito entre cursos",
+        "organizar cursos por cargo",
+        "curso com vários módulos",
+        "liberar o próximo curso só depois de concluir o anterior"
+      ],
+      "resposta": "Sim! 🎓 Na Lector você monta **trilhas de aprendizagem** com vários conteúdos (treinamentos, documentos, avaliações e até aulas presenciais), organizadas em etapas e com pré-requisitos. Dá para organizar por cargo, departamento ou nível e definir um **aproveitamento mínimo** para aprovação.",
+      "acao": "nenhuma",
+      "fonte": "kb:lms-01; manual-trilhas"
+    },
+    {
+      "id": "vitrines",
+      "titulo": "🪟 Vitrines por área, loja ou filial",
+      "perguntas": [
+        "separar os treinamentos por loja",
+        "cursos diferentes por filial",
+        "vitrine de cursos por área",
+        "banner na tela inicial com cursos novos",
+        "cada unidade ver só os seus cursos",
+        "organizar cursos em categorias",
+        "cada gerente ver só os cursos da equipe",
+        "treinar equipes de várias unidades",
+        "cursos separados por região"
+      ],
+      "resposta": "Dá sim! 🪟 Com as **vitrines** da Lector você cria catálogos diferentes para cada área, unidade, filial ou público, e cada pessoa vê só o que foi liberado para ela. Os cursos ficam organizados em categorias e subcategorias, com **banners rotativos** em destaque para novidades e comunicados. Cada vitrine pode ser pública ou restrita, com matrícula aberta ou com aprovação do gestor.",
+      "acao": "nenhuma",
+      "fonte": "kb:op-01; manual-vitrines"
+    },
+    {
+      "id": "certificados",
+      "titulo": "📜 Certificados",
+      "perguntas": [
+        "emite certificado",
+        "certificado automático",
+        "certificado com qr code",
+        "validar autenticidade do certificado",
+        "personalizar certificado",
+        "certificado com assinatura",
+        "baixar o certificado",
+        "personalizar o layout do certificado",
+        "certificado em pdf"
+      ],
+      "resposta": "Sim! 📜 A plataforma emite **certificados automaticamente** quando o colaborador conclui o treinamento, com **QR Code** para verificar a autenticidade, o que é ótimo para auditorias. Os dados do aluno, do treinamento e da turma entram no certificado por palavras-chave.",
+      "acao": "nenhuma",
+      "fonte": "kb:lms-01; manual-cadastros"
+    },
+    {
+      "id": "formatos-conteudo",
+      "titulo": "🎬 Formatos de conteúdo (vídeo, SCORM, PDF)",
+      "perguntas": [
+        "aceita scorm",
+        "posso subir vídeos",
+        "suporta pdf",
+        "quais formatos de conteúdo",
+        "podcast",
+        "subir meu material",
+        "importar conteúdo pronto",
+        "colocar meus cursos em pdf e vídeo"
+      ],
+      "resposta": "Sim! 🎬 O player da Lector aceita **vídeos em alta resolução, pacotes SCORM 1.2 e 2004, PDFs, podcasts e avaliações**. Você também pode subir documentos e arquivos para download dentro dos cursos.",
+      "acao": "nenhuma",
+      "fonte": "kb:lms-01; kb:autoria-01"
+    },
+    {
+      "id": "avaliacoes",
+      "titulo": "✅ Provas e avaliações",
+      "perguntas": [
+        "tem prova",
+        "aplicar avaliação no curso",
+        "banco de questões",
+        "nota mínima para aprovar",
+        "nota de corte",
+        "quiz no final do treinamento",
+        "tipos de questão",
+        "pesquisa de satisfação",
+        "avaliação de reação",
+        "nps do treinamento",
+        "prova de múltipla escolha com nota mínima",
+        "questões embaralhadas na prova",
+        "ordem aleatória das perguntas",
+        "prova no fim de cada módulo",
+        "fazer a prova mais de uma vez"
+      ],
+      "resposta": "Tem sim! ✍️ Você cria **avaliações** com banco de questões de **múltipla escolha, verdadeiro/falso e discursivas**, com pesos, número de tentativas, **nota de corte** e opção de **sortear a ordem das questões** a cada tentativa. E, ao final do curso, dá para disparar **avaliações de reação e NPS** para medir a satisfação dos alunos.",
+      "acao": "nenhuma",
+      "fonte": "kb:autoria-01; kb:op-03; manual-avaliacoes; manual-questoes (Randomização)"
+    },
+    {
+      "id": "obrigatorios-compliance",
+      "titulo": "🛡️ Treinamentos obrigatórios e NRs",
+      "perguntas": [
+        "treinamento obrigatório",
+        "treinamento de nr",
+        "nr-1",
+        "normas regulamentadoras",
+        "compliance",
+        "validade do treinamento",
+        "reciclagem",
+        "recertificação",
+        "controlar vencimento de treinamento",
+        "controlar nrs dos operadores",
+        "refazer o treinamento todo ano",
+        "treinar segurança do trabalho",
+        "treinamentos de sst e epi"
+      ],
+      "resposta": "Sim, a Lector atende bem **treinamentos obrigatórios e de compliance** 🛡️:\n\n• **Recertificação periódica**, com prazo de validade e alertas automáticos de renovação\n• **Certificados com QR Code** e listas de presença como evidência\n• **Ciência de leitura** de políticas e normas\n• **Relatórios e logs de auditoria** para comprovar a conformidade\n\nQuer ver como isso fica para o seu caso?",
+      "acao": "agendar",
+      "fonte": "kb:lms-01; kb:docs-01; kb:sec-01"
+    },
+    {
+      "id": "lembretes",
+      "titulo": "🔔 Lembretes e avisos automáticos",
+      "perguntas": [
+        "notificação para o colaborador lembrando do curso",
+        "lembrete de treinamento",
+        "aviso de prazo do curso",
+        "e-mail automático antes de vencer",
+        "alerta de treinamento vencendo",
+        "email antes do curso expirar"
+      ],
+      "resposta": "Tem sim! 🔔 A plataforma envia **e-mail automático antes da expiração da turma**, e você define com quantos dias de antecedência (por exemplo, 2, 5 ou 10 dias). Alunos e instrutores recebem o aviso a tempo. Nos treinamentos obrigatórios com validade, também há **alertas automáticos de renovação**.",
+      "acao": "nenhuma",
+      "fonte": "manual-treinamentos (Envio de e-mail de expiração); kb:lms-01"
+    },
+    {
+      "id": "presencial",
+      "titulo": "🏫 Aulas presenciais",
+      "perguntas": [
+        "treinamento presencial",
+        "aula presencial",
+        "curso híbrido",
+        "só online",
+        "turma presencial",
+        "lista de presença física",
+        "agendar treinamento presencial"
+      ],
+      "resposta": "Dá sim! 🏫 Além do online, você pode incluir **aulas presenciais** nas trilhas e treinamentos, com data e horário de início e término. Esse tipo de conteúdo gera **lista de presença** automaticamente, inclusive para impressão e assinatura.",
+      "acao": "nenhuma",
+      "fonte": "manual-trilhas; manual-treinamentos"
+    },
+    {
+      "id": "area-do-aluno",
+      "titulo": "👤 Área do colaborador",
+      "perguntas": [
+        "onde o aluno vê os cursos",
+        "o colaborador acompanha o progresso",
+        "histórico do aluno",
+        "minha área",
+        "painel do colaborador",
+        "o que muda para o colaborador na rotina"
+      ],
+      "resposta": "O colaborador tem a **Minha Área** 😊, um painel onde ele acompanha os treinamentos e as trilhas em andamento, as horas concluídas, os pontos, os certificados e o histórico.",
+      "acao": "nenhuma",
+      "fonte": "kb:lms-01; manual-minha-area"
+    },
+    {
+      "id": "calendario",
+      "titulo": "📅 Calendário e agenda (Outlook)",
+      "perguntas": [
+        "sincronizar com a agenda do outlook",
+        "calendário de treinamentos",
+        "integrar com o google agenda",
+        "lembretes na agenda"
+      ],
+      "resposta": "Tem sim! 📅 Na **Minha Área** o colaborador tem um **calendário** com os eventos e treinamentos, e pode criar lembretes pessoais. Esse calendário pode ser **sincronizado com calendários externos, como o Outlook**: basta copiar o link disponibilizado e adicioná-lo como novo calendário.",
+      "acao": "nenhuma",
+      "fonte": "manual-minha-area (Sincronização do calendário)"
+    },
+    {
+      "id": "relatorios",
+      "titulo": "📈 Relatórios",
+      "perguntas": [
+        "tem relatórios",
+        "relatório de conclusão",
+        "exportar para excel",
+        "acompanhar quem concluiu",
+        "dashboard de treinamentos",
+        "indicadores de t&d",
+        "exportar dados em planilha",
+        "quem não concluiu o treinamento",
+        "pendências de treinamento",
+        "relatório para mostrar à diretoria",
+        "exportar lista de presença",
+        "ver quem está atrasado nos cursos"
+      ],
+      "resposta": "Sim! 📊 A plataforma tem relatórios de **treinamentos, trilhas, eventos, avaliações, avaliação de reação, usuários/acessos, gamificação e financeiro**. Você pode ver na tela ou **exportar para Excel (XLSX)**.",
+      "acao": "nenhuma",
+      "fonte": "manual-relatorios"
+    },
+    {
+      "id": "webconferencia",
+      "titulo": "📹 Aulas ao vivo (webconferência)",
+      "perguntas": [
+        "tem aula ao vivo",
+        "webconferência",
+        "precisa de zoom",
+        "precisa do teams",
+        "substitui o google meet",
+        "reunião online dentro da plataforma",
+        "treinamento síncrono",
+        "live",
+        "precisa instalar algo para entrar na aula",
+        "o que é a webconferência da lector",
+        "ferramenta tipo zoom para aulas",
+        "substituir o google meet",
+        "enquete durante a aula ao vivo",
+        "webconferência integrada na plataforma",
+        "aula ao vivo com vários instrutores"
+      ],
+      "resposta": "Tem sim! 📹 A Lector tem **webconferência nativa**, então você **não precisa de Zoom, Meet ou Teams** para dar aulas ao vivo. Alunos e instrutores entram pelo navegador com 1 clique, sem instalar nada, com chat, compartilhamento de tela, enquetes, **lista de presença automática** e **gravação** que vai direto para o catálogo.",
+      "acao": "nenhuma",
+      "fonte": "kb:webconf-01"
+    },
+    {
+      "id": "gravacao-presenca",
+      "titulo": "🎥 Gravação e lista de presença",
+      "perguntas": [
+        "aula ao vivo fica gravada",
+        "gravar a aula",
+        "assistir depois",
+        "lista de presença da aula online",
+        "registro de participação",
+        "tempo de permanência na aula",
+        "gravar as reuniões online",
+        "saber quem assistiu a aula ao vivo",
+        "quanto tempo cada um ficou na aula",
+        "treinamento ao vivo fica gravado"
+      ],
+      "resposta": "Sim! 🎥 As aulas ao vivo podem ser **gravadas em nuvem** e entram no catálogo para os alunos assistirem depois. E a **lista de presença é automática**, registrando os minutos de permanência de cada participante, o que é ótimo como evidência para compliance.",
+      "acao": "nenhuma",
+      "fonte": "kb:webconf-01; manual-gravacoes"
+    },
+    {
+      "id": "webinar",
+      "titulo": "🎤 Modo webinar",
+      "perguntas": [
+        "modo webinar",
+        "só o palestrante fala",
+        "bloquear microfone dos alunos",
+        "evento para muitas pessoas"
+      ],
+      "resposta": "Tem sim! 🎤 A webconferência tem **Modo Webinar**: só instrutores e moderador ligam microfone e câmera, e os participantes interagem pelo chat. Também dá para definir moderadores e instrutores para cada sala.",
+      "acao": "nenhuma",
+      "fonte": "manual-webconferencia"
+    },
+    {
+      "id": "capacidade-sala",
+      "titulo": "👥 Capacidade das salas ao vivo",
+      "perguntas": [
+        "quantas pessoas cabem na sala",
+        "limite de participantes",
+        "capacidade da webconferência",
+        "máximo de pessoas por sala",
+        "quantos participantes suporta"
+      ],
+      "resposta": "Não tenho esse detalhe sobre o limite de participantes aqui comigo 😅. O especialista consegue confirmar para o tamanho dos seus eventos em uma demonstração rápida de 15 minutos. Quer agendar?",
+      "acao": "agendar",
+      "fonte": "sem informação na base"
+    },
+    {
+      "id": "ia",
+      "titulo": "🤖 O que a IA faz",
+      "perguntas": [
+        "o que a ia faz",
+        "inteligência artificial da plataforma",
+        "copiloto",
+        "ia cria curso",
+        "gerar curso a partir de pdf",
+        "ia gera perguntas",
+        "ia faz resumo",
+        "quanto tempo a ia leva",
+        "o que é a inteligência artificial nativa",
+        "ia que cria curso",
+        "ia resume um manual grande",
+        "ia gera questões de prova",
+        "ia monta prova automaticamente",
+        "ia para criar conteúdo",
+        "demoro semanas para criar um treinamento"
+      ],
+      "resposta": "A **IA Lector** é um copiloto dentro da plataforma 🤖:\n\n• **Cria cursos em minutos** a partir dos seus documentos e PDFs, com módulos, textos e avaliações\n• **Gera quizzes** com gabarito comentado\n• **Faz resumos** de materiais extensos\n• É **privada**: os dados da empresa não são compartilhados com modelos públicos\n\nNa prática, o tempo de produção de um curso cai de semanas para **menos de 30 minutos** ✨",
+      "acao": "nenhuma",
+      "fonte": "kb:ia-01"
+    },
+    {
+      "id": "ia-privacidade",
+      "titulo": "🔒 Privacidade da IA",
+      "perguntas": [
+        "meus dados treinam o chatgpt",
+        "a ia é segura",
+        "dados vazam para a openai",
+        "privacidade da ia",
+        "a ia usa meus documentos para treinar",
+        "a ia inventa informação",
+        "a ia fica com informações sigilosas"
+      ],
+      "resposta": "Pode ficar tranquilo 🔒. A **IA Lector é privada**: os dados da sua empresa **não são compartilhados com modelos públicos** e não saem da plataforma. Além disso, a Lector segue a LGPD e usa criptografia em trânsito e em repouso.",
+      "acao": "nenhuma",
+      "fonte": "kb:ia-01; kb:sec-01"
+    },
+    {
+      "id": "ia-modelo",
+      "titulo": "🧠 Modelo de IA usado",
+      "perguntas": [
+        "qual modelo de ia vocês usam",
+        "é o gpt",
+        "usa chatgpt",
+        "qual llm",
+        "tecnologia da ia"
+      ],
+      "resposta": "Não tenho aqui o detalhe técnico de qual modelo de IA é usado 😅. O que posso garantir é que a IA Lector é **privada**, e os dados da sua empresa não são compartilhados com modelos públicos. Se isso for importante na sua avaliação, o especialista explica a arquitetura na demonstração. Quer agendar?",
+      "acao": "agendar",
+      "fonte": "kb:ia-01"
+    },
+    {
+      "id": "chatbot",
+      "titulo": "💬 Chatbot para alunos",
+      "perguntas": [
+        "tem chatbot",
+        "assistente virtual para alunos",
+        "assistente automático para tirar dúvidas dos alunos",
+        "atendimento automático aos colaboradores"
+      ],
+      "resposta": "Tem sim! 💬 A plataforma tem um **ChatBot** que fica no canto da tela e ajuda os usuários a encontrar instruções sobre treinamentos, documentos e trilhas, com atalhos de navegação e respostas às dúvidas frequentes **24 horas por dia**. Se a dúvida não for resolvida, ele encaminha para o suporte humano. A ativação é feita pelo time de suporte.",
+      "acao": "nenhuma",
+      "fonte": "manual-chatbot"
+    },
+    {
+      "id": "copiloto-vendas",
+      "titulo": "📈 IA para times de vendas",
+      "perguntas": [
+        "ia para vendedores",
+        "treinar time comercial",
+        "copiloto de vendas",
+        "simulação de vendas",
+        "roleplay de negociação",
+        "ramp-up de vendedor",
+        "treinar equipe de vendas",
+        "vendedores treinarem pitch"
+      ],
+      "resposta": "Tem sim! 📈 O **Copiloto de Vendas da Lector** usa IA para **simulações e roleplays** de objeções e negociações com feedback instantâneo, diagnóstico da técnica de venda e trilhas de habilitação comercial. O objetivo é reduzir o ramp-up de novos vendedores de meses para semanas.",
+      "acao": "agendar",
+      "fonte": "kb:vendas-01"
+    },
+    {
+      "id": "idiomas",
+      "titulo": "🌎 Idiomas",
+      "perguntas": [
+        "outros idiomas",
+        "plataforma em inglês",
+        "tem espanhol",
+        "multilíngue",
+        "mudar o idioma",
+        "versão em espanhol para outro país"
+      ],
+      "resposta": "Sim 🌎. A plataforma permite definir o **idioma padrão do portal**, e cada usuário pode ajustar o idioma na sua área. Para confirmar quais idiomas atendem a sua operação, o especialista te mostra na demonstração.",
+      "acao": "nenhuma",
+      "fonte": "manual-configuracoes; manual-primeiro-acesso-aluno"
+    },
+    {
+      "id": "acessibilidade",
+      "titulo": "♿ Acessibilidade",
+      "perguntas": [
+        "acessibilidade para deficientes",
+        "recursos de acessibilidade",
+        "aumentar a fonte",
+        "mudar as cores da tela",
+        "acessível para pessoas com deficiência"
+      ],
+      "resposta": "A plataforma tem um recurso de **acessibilidade** que permite **aumentar ou diminuir a fonte** e **alterar as cores** do portal para melhorar a visualização ♿. Para outras necessidades específicas, como leitor de tela, o especialista confirma os detalhes numa demonstração de 15 minutos.",
+      "acao": "agendar",
+      "fonte": "manual-configuracoes (Acessibilidade)"
+    },
+    {
+      "id": "gamificacao",
+      "titulo": "🏅 Gamificação e ranking",
+      "perguntas": [
+        "tem gamificação",
+        "ranking",
+        "pontos para os alunos",
+        "medalhas",
+        "emblemas",
+        "badges",
+        "competição entre equipes",
+        "engajamento dos colaboradores",
+        "ranking e pontuação dos colaboradores",
+        "como engajar os colaboradores nos treinamentos",
+        "ranking entre lojas ou unidades"
+      ],
+      "resposta": "Tem sim! 🏆 A **gamificação** da Lector dá **pontos** por ações como concluir cursos e participar da rede social, além de **emblemas (badges)** colecionáveis e **ranking** entre colaboradores e equipes. O administrador define quanto vale cada ação.",
+      "acao": "nenhuma",
+      "fonte": "kb:social-01; manual-configuracoes"
+    },
+    {
+      "id": "rede-social",
+      "titulo": "🌐 Rede social corporativa",
+      "perguntas": [
+        "rede social interna",
+        "feed de notícias",
+        "comunicação interna",
+        "comunidade dos colaboradores",
+        "mural de comunicados",
+        "o que é a rede social corporativa"
+      ],
+      "resposta": "Sim! 🌐 A **rede social corporativa** tem feed, canais por área ou tema, curtidas, comentários e menções. Serve para comunicados e boletins, e para os colaboradores compartilharem conquistas e boas práticas. Os feeds podem ter moderador para aprovar as postagens.",
+      "acao": "nenhuma",
+      "fonte": "kb:social-01; manual-social"
+    },
+    {
+      "id": "chat",
+      "titulo": "💬 Chat interno",
+      "perguntas": [
+        "chat entre colaboradores",
+        "mensagem privada",
+        "conversa entre tutor e aluno",
+        "chat interno"
+      ],
+      "resposta": "Sim! 💬 A plataforma tem **chat** para conversas individuais ou em grupo, com envio de arquivos, e dá até para iniciar uma **webconferência** direto da conversa. É ótimo para a comunicação entre tutores e alunos.",
+      "acao": "nenhuma",
+      "fonte": "manual-chat"
+    },
+    {
+      "id": "talentos-pdi",
+      "titulo": "🎯 Gestão de talentos e PDI",
+      "perguntas": [
+        "tem pdi",
+        "plano de desenvolvimento individual",
+        "mapear competências",
+        "matriz de habilidades",
+        "gestão de talentos",
+        "gestor acompanha a equipe",
+        "evolução dos colaboradores",
+        "soft skills",
+        "o que é gestão de talentos",
+        "avaliação de competências dos colaboradores",
+        "gestores verem o desempenho da equipe"
+      ],
+      "resposta": "Tem sim! 🎯 O módulo de **Gestão de Talentos** tem **matriz de competências** (hard e soft skills) por função, **PDI** com metas e acompanhamento, trilhas automáticas por perfil e **painéis para gestores** acompanharem a evolução do time.",
+      "acao": "nenhuma",
+      "fonte": "kb:talentos-01"
+    },
+    {
+      "id": "gaps",
+      "titulo": "🔍 Identificar gaps de conhecimento",
+      "perguntas": [
+        "identificar gaps",
+        "lacunas de conhecimento",
+        "diagnóstico de habilidades",
+        "onde minha equipe precisa evoluir",
+        "o que falta de conhecimento na equipe"
+      ],
+      "resposta": "Dá sim! 🔍 A **Gestão de Talentos** mostra as lacunas de conhecimento da equipe a partir da matriz de competências. E, se você quiser um apoio mais profundo, a Lector também oferece o serviço de **Diagnóstico de Gaps de Habilidades**, que identifica os déficits que afetam a produtividade.",
+      "acao": "agendar",
+      "fonte": "kb:talentos-01; kb:servicos-01"
+    },
+    {
+      "id": "avaliacao-360",
+      "titulo": "🔄 Avaliação de desempenho",
+      "perguntas": [
+        "avaliação de desempenho",
+        "avaliação 360",
+        "feedback 360",
+        "avaliação por competências do gestor"
+      ],
+      "resposta": "Não tenho aqui o detalhe sobre avaliação de desempenho 360° 😅. O que a Lector oferece em talentos é **matriz de competências, PDI e painéis para gestores**. Para confirmar se atende ao seu processo de desempenho, vale conversar com o especialista. Quer agendar uma demonstração de 15 minutos?",
+      "acao": "agendar",
+      "fonte": "kb:talentos-01"
+    },
+    {
+      "id": "documentos",
+      "titulo": "📁 Gestão de documentos",
+      "perguntas": [
+        "gestão de documentos",
+        "repositório de políticas",
+        "controle de versão",
+        "ciência de leitura",
+        "colaborador confirmar que leu",
+        "permissão por documento",
+        "quem pode ver cada arquivo",
+        "o que é gestão de documentos",
+        "guardar procedimentos e manuais da empresa",
+        "todos lerem e assinarem o código de ética",
+        "dar aceite em políticas e normas",
+        "registrar ciência de leitura das normas"
+      ],
+      "resposta": "Sim! 📁 A **Gestão de Documentos** centraliza manuais, políticas e POPs, com:\n\n• **Permissões** por perfil ou departamento (ver, baixar, editar)\n• **Versionamento** com histórico de revisões\n• **Ciência de leitura**, registrando que o colaborador leu a política\n• Busca por palavra-chave, tags e categorias",
+      "acao": "nenhuma",
+      "fonte": "kb:docs-01; manual-documentos"
+    },
+    {
+      "id": "gestao-conhecimento",
+      "titulo": "🧠 Reter o conhecimento da empresa",
+      "perguntas": [
+        "perdemos conhecimento quando um funcionário sai",
+        "reter o conhecimento dos especialistas",
+        "o conhecimento vai embora com quem sai",
+        "gestão do conhecimento"
+      ],
+      "resposta": "A Lector ajuda a não perder o que a empresa sabe 🧠: há metodologias de **gestão do conhecimento** para mapear o conhecimento crítico de especialistas mais experientes, um **repositório de documentos** com versões e a **IA** para transformar esses materiais em cursos rapidamente. Assim o conhecimento fica na empresa, mesmo quando alguém sai.",
+      "acao": "agendar",
+      "fonte": "kb:servicos-01; kb:docs-01; kb:ia-01"
+    },
+    {
+      "id": "auditoria-seguranca",
+      "titulo": "🧾 Evidências para auditoria",
+      "perguntas": [
+        "gera evidência para auditoria",
+        "logs de acesso",
+        "trilha de auditoria",
+        "comprovar treinamento para fiscalização",
+        "serve para auditoria iso",
+        "evidência de treinamento para acreditação",
+        "comprovar treinamentos na fiscalização"
+      ],
+      "resposta": "Gera sim ✅. A Lector registra **logs de acessos, visualizações e ações** dos usuários, **listas de presença automáticas**, **certificados com QR Code** e confirmação de leitura de políticas. São evidências prontas para auditorias.",
+      "acao": "nenhuma",
+      "fonte": "kb:sec-01; kb:webconf-01; kb:lms-01"
+    },
+    {
+      "id": "onboarding",
+      "titulo": "🚀 Onboarding de novos colaboradores",
+      "perguntas": [
+        "onboarding de novos funcionários",
+        "integração de colaboradores",
+        "treinamento de admissão",
+        "receber novos funcionários",
+        "ajuda no onboarding",
+        "trilha de onboarding"
+      ],
+      "resposta": "É um dos usos mais comuns! 🚀 Você monta uma **trilha de onboarding** com vídeos, documentos, políticas com ciência de leitura e avaliações, e acompanha o progresso de cada novo colaborador. Quer que o especialista te mostre um exemplo pronto?",
+      "acao": "agendar",
+      "fonte": "kb:lms-01; kb:docs-01"
+    },
+    {
+      "id": "engajamento-treinamentos",
+      "titulo": "🔥 Engajar e fazer o pessoal concluir",
+      "perguntas": [
+        "funcionários não terminam os treinamentos",
+        "o pessoal acha treinamento chato",
+        "ninguém conclui os cursos",
+        "como deixar os treinamentos mais atrativos",
+        "como aumentar o engajamento nos treinamentos"
+      ],
+      "resposta": "Esse é um dos desafios mais comuns, e a Lector foi pensada para ele 🔥:\n\n• **Experiência estilo streaming**, fácil de usar no computador e no **celular**\n• **Gamificação**, com pontos, emblemas e ranking\n• **Rede social** para compartilhar conquistas\n• **Microlearning**, com pílulas curtas de conteúdo\n• **Lembretes automáticos** antes de o prazo vencer\n• **Trilhas personalizadas** a partir dos gaps de cada pessoa, para o conteúdo fazer sentido para quem estuda",
+      "acao": "nenhuma",
+      "fonte": "kb:lms-01; kb:social-01; kb:autoria-01; manual-treinamentos; roteiro oficial"
+    },
+    {
+      "id": "remoto-hibrido",
+      "titulo": "🌐 Equipes remotas, híbridas e em várias cidades",
+      "perguntas": [
+        "equipe remota e presencial",
+        "treinar quem está em home office",
+        "equipes em várias cidades",
+        "faz sentido sair do presencial para o online",
+        "colaboradores espalhados"
+      ],
+      "resposta": "A Lector aproxima equipes **presenciais, híbridas e remotas** num mesmo ambiente 🌐: aulas ao vivo por **webconferência** sem precisar de Zoom ou Teams, cursos no **celular**, **rede social** corporativa e **vitrines** separadas por unidade ou região. E, se precisar, dá para manter **aulas presenciais** nas trilhas, com lista de presença.",
+      "acao": "nenhuma",
+      "fonte": "kb:social-01; kb:webconf-01; kb:op-02; kb:op-01; manual-trilhas"
+    },
+    {
+      "id": "app-mobile",
+      "titulo": "📱 Aplicativo no celular",
+      "perguntas": [
+        "tem aplicativo",
+        "app para celular",
+        "funciona no iphone",
+        "funciona no android",
+        "precisa baixar na play store",
+        "app store",
+        "acessar pelo celular",
+        "estudar pelo smartphone",
+        "treinar funcionários pelo celular",
+        "precisa instalar algum programa",
+        "acessar sem instalar nada",
+        "equipe de obra ou campo que só usa celular",
+        "motoristas e equipes que só têm celular",
+        "treinar todo mundo pelo celular"
+      ],
+      "resposta": "Tem sim! 📱 A Lector funciona como **aplicativo (PWA)**: o colaborador instala **direto pelo navegador** no **iPhone ou Android**, **sem precisar da App Store ou Google Play**. O ícone fica na tela inicial e dá para assistir às aulas, responder quizzes e usar a rede social pelo celular.",
+      "acao": "nenhuma",
+      "fonte": "kb:op-02; manual-pwa"
+    },
+    {
+      "id": "offline",
+      "titulo": "📶 Uso sem internet",
+      "perguntas": [
+        "funciona sem internet",
+        "modo offline",
+        "acesso offline",
+        "internet ruim"
+      ],
+      "resposta": "Em parte, sim 😊. Instalada como aplicativo (PWA), a plataforma permite **uso parcial offline**. Se o acesso sem internet é essencial para a sua operação, o especialista mostra na demonstração o que funciona nessa situação.",
+      "acao": "nenhuma",
+      "fonte": "manual-pwa"
+    },
+    {
+      "id": "integracoes",
+      "titulo": "🔌 Integrações com outros sistemas",
+      "perguntas": [
+        "integra com sap",
+        "integração com successfactors",
+        "tem api",
+        "integrar com sistema de rh",
+        "sso",
+        "login único",
+        "login com microsoft",
+        "azure ad",
+        "integra com teams",
+        "integração com erp",
+        "integração com totvs",
+        "integra com totvs",
+        "integração com whatsapp para enviar cursos",
+        "integração com erp"
+      ],
+      "resposta": "Não tenho aqui os detalhes de integrações específicas com outros sistemas 😅, e não quero te passar uma informação errada. O especialista avalia o seu cenário (ERP, sistema de RH, login corporativo) em uma **demonstração de 15 minutos**. Quer agendar?",
+      "acao": "agendar",
+      "fonte": "sem informação na base"
+    },
+    {
+      "id": "outros-sistemas-rh",
+      "titulo": "🗂️ Outros sistemas de RH",
+      "perguntas": [
+        "controle de ponto",
+        "folha de pagamento",
+        "recrutamento e seleção",
+        "gestão de benefícios",
+        "sistema de rh completo",
+        "departamento pessoal",
+        "ats de vagas",
+        "recrutamento de candidatos"
+      ],
+      "resposta": "Não tenho essa informação por aqui 😅. O foco da Lector é **educação corporativa e desenvolvimento**: treinamentos, trilhas, IA, webconferência, gestão de talentos e documentos. Para saber se a Lector conversa com os outros sistemas de RH que vocês usam, o especialista avalia o seu cenário em uma **demonstração de 15 minutos**. Quer agendar?",
+      "acao": "agendar",
+      "fonte": "kb:inst-01 (escopo do produto)"
+    },
+    {
+      "id": "importar-usuarios",
+      "titulo": "📋 Importar colaboradores por planilha",
+      "perguntas": [
+        "cadastrar funcionários por planilha",
+        "importar usuários",
+        "subir lista de colaboradores",
+        "cadastro em massa",
+        "importação csv",
+        "cadastrar milhares de usuários de uma vez"
+      ],
+      "resposta": "Dá sim! 📋 O administrador pode **convidar vários usuários por arquivo CSV**, usando um modelo de planilha que a própria plataforma disponibiliza. Também é possível convidar por e-mail ou cadastrar manualmente.",
+      "acao": "nenhuma",
+      "fonte": "manual-cadastros"
+    },
+    {
+      "id": "migracao",
+      "titulo": "🚚 Migração e implantação",
+      "perguntas": [
+        "migrar do moodle",
+        "trazer cursos da plataforma atual",
+        "ajudam na implantação",
+        "migração de conteúdo",
+        "passar os conteúdos para a lector"
+      ],
+      "resposta": "Sim! 🤝 A Lector faz **onboarding com migração assistida**, com apoio técnico para trazer seus conteúdos sem fricção. Como a plataforma aceita **SCORM, vídeos e PDFs**, boa parte do material existente pode ser reaproveitada. Um gerente de contas acompanha da migração até a adoção.",
+      "acao": "agendar",
+      "fonte": "kb:com-01; kb:inst-03; kb:lms-01"
+    },
+    {
+      "id": "vender-cursos",
+      "titulo": "🛒 Vender cursos e pagamentos",
+      "perguntas": [
+        "vender cursos online",
+        "ecommerce de cursos",
+        "cobrar pelos treinamentos",
+        "formas de pagamento",
+        "aceita pix",
+        "boleto",
+        "cartão de crédito",
+        "gateway de pagamento",
+        "pagseguro",
+        "sicredi",
+        "banco do brasil",
+        "vender cursos para público externo",
+        "vender cursos para alunos externos"
+      ],
+      "resposta": "Dá sim! 🛒 A Lector permite **vender treinamentos**, com gateways de pagamento integrados (**Banco do Brasil, Sicredi e PagSeguro**) para **Pix, boleto e cartão de crédito**. Também há fluxo de aprovação por gestor, cupons, matrículas recorrentes e relatório financeiro.",
+      "acao": "nenhuma",
+      "fonte": "kb:op-04; manual-gateway-de-pagamento-*; manual-analise-financeira"
+    },
+    {
+      "id": "aprovacao-gestor",
+      "titulo": "✅ Aprovação de inscrição pelo gestor",
+      "perguntas": [
+        "gestor aprova a inscrição do funcionário",
+        "aprovação do gestor antes do curso",
+        "matrícula com aprovação",
+        "liberar curso só com autorização do líder"
+      ],
+      "resposta": "Sim! ✅ A inscrição pode passar por **aprovação do gestor**: a pessoa se inscreve, fica com o status *aguardando aprovação* e só é liberada depois da validação. Nos cursos pagos, o gestor também pode enviar a matrícula para análise financeira antes do pagamento.",
+      "acao": "nenhuma",
+      "fonte": "kb:op-04; kb:op-01; manual-analise-financeira"
+    },
+    {
+      "id": "publico-externo",
+      "titulo": "🤝 Treinar parceiros, terceiros e clientes",
+      "perguntas": [
+        "treinar terceirizados e parceiros",
+        "treinar revendedores",
+        "curso para clientes da empresa",
+        "usuários de fora da empresa",
+        "inscrição de pessoas externas"
+      ],
+      "resposta": "Dá sim! 🤝 Você pode liberar **vitrines para públicos externos**, como parceiros, terceirizados, revendedores e clientes, e permitir que usuários externos se inscrevam no portal. Se fizer sentido, também dá para **cobrar pelos cursos**, com Pix, boleto ou cartão.",
+      "acao": "nenhuma",
+      "fonte": "kb:op-01; kb:op-04; manual-configuracoes (Permitir inscrição no portal)"
+    },
+    {
+      "id": "seguranca-lgpd",
+      "titulo": "🔐 Segurança e LGPD",
+      "perguntas": [
+        "lgpd",
+        "segurança dos dados",
+        "criptografia",
+        "sla",
+        "disponibilidade",
+        "backup",
+        "a plataforma é segura",
+        "proteção de dados",
+        "seguem a lgpd"
+      ],
+      "resposta": "Segurança é prioridade na Lector 🔒:\n\n• **Conformidade com a LGPD**, com termos de consentimento e controle de acesso por perfil\n• **Criptografia** TLS 1.3 em trânsito e AES-256 em repouso\n• **SLA de 99,9%**, com **backups diários** e redundância geográfica\n• **Logs de auditoria** de acessos e ações",
+      "acao": "nenhuma",
+      "fonte": "kb:sec-01"
+    },
+    {
+      "id": "hospedagem",
+      "titulo": "☁️ Hospedagem dos dados",
+      "perguntas": [
+        "onde ficam os servidores",
+        "em que país os dados ficam",
+        "qual nuvem vocês usam",
+        "aws ou azure",
+        "data center",
+        "onde fica hospedada a plataforma",
+        "os dados ficam no brasil"
+      ],
+      "resposta": "Não tenho aqui o detalhe de onde ficam hospedados os servidores 😅. O que posso te dizer é que a infraestrutura é **em nuvem**, com SLA de 99,9%, backups diários e conformidade com a LGPD. Para questionários de segurança da sua TI, o especialista passa os detalhes. Quer agendar?",
+      "acao": "agendar",
+      "fonte": "kb:sec-01"
+    },
+    {
+      "id": "white-label",
+      "titulo": "🎨 Sua marca na plataforma",
+      "perguntas": [
+        "colocar minha marca",
+        "logo da empresa",
+        "cores da empresa",
+        "white label",
+        "domínio próprio",
+        "personalizar o visual",
+        "endereço personalizado",
+        "usar domínio da minha empresa"
+      ],
+      "resposta": "Sim! 🎨 A Lector é **white label**: você usa **logo, favicon e cores** da sua empresa e pode ter um **domínio próprio** (ex.: universidade.suaempresa.com.br) com certificado SSL. Também dá para criar campos personalizados, como filial, cargo e centro de custo.",
+      "acao": "nenhuma",
+      "fonte": "kb:op-05"
+    },
+    {
+      "id": "perfis-acesso",
+      "titulo": "👥 Perfis de acesso",
+      "perguntas": [
+        "perfis de acesso",
+        "admin gestor e aluno",
+        "níveis de permissão",
+        "papel de instrutor",
+        "gestor de área"
+      ],
+      "resposta": "Sim! 👥 A plataforma tem **perfis com acessos controlados**, como **Administrador, Gestor, Instrutor, Autor e Aluno**, para que cada pessoa veja e faça só o que precisa.",
+      "acao": "nenhuma",
+      "fonte": "kb:op-05; manual-configuracoes"
+    },
+    {
+      "id": "suporte",
+      "titulo": "🛟 Suporte",
+      "perguntas": [
+        "como é o suporte",
+        "atendimento depois de contratar",
+        "tem gerente de contas",
+        "suporte técnico",
+        "pós-venda",
+        "suporte técnico se der problema",
+        "suporte em português",
+        "suporte após contratar",
+        "quem ajuda quando tenho problema",
+        "suporte depois da implantação"
+      ],
+      "resposta": "O suporte da Lector é **humanizado** 💙: você conta com um **gerente de contas dedicado**, que acompanha desde a migração assistida até a adoção da plataforma pelos colaboradores.",
+      "acao": "nenhuma",
+      "fonte": "kb:inst-03"
+    },
+    {
+      "id": "conteudo-sob-demanda",
+      "titulo": "🎬 Produção de cursos sob medida",
+      "perguntas": [
+        "vocês produzem cursos",
+        "criação de conteúdo",
+        "gravar videoaulas",
+        "design instrucional",
+        "criam os treinamentos para a gente",
+        "produzir os cursos da empresa",
+        "não tenho tempo de criar conteúdo",
+        "cursos feitos por vocês para a gente",
+        "gravar os vídeos dos cursos para a gente"
+      ],
+      "resposta": "Produzimos sim! 🎬 A equipe de **Criação de Conteúdo sob Demanda** faz videoaulas em estúdio, motion graphics, tutoriais e podcasts, com **design instrucional** especializado. Os conteúdos já são entregues publicados nas suas trilhas.",
+      "acao": "agendar",
+      "fonte": "kb:conteudo-01"
+    },
+    {
+      "id": "cursos-prontos",
+      "titulo": "📚 Catálogo de cursos prontos",
+      "perguntas": [
+        "biblioteca de cursos prontos",
+        "catálogo de cursos",
+        "cursos prontos de nr",
+        "vocês já têm cursos gravados"
+      ],
+      "resposta": "Não tenho aqui a informação sobre um catálogo de cursos prontos 😅. O que a Lector oferece é a **produção de conteúdo sob demanda**, com videoaulas e design instrucional feitos para a sua empresa, e a **IA** que cria cursos a partir dos seus próprios materiais. O especialista confirma as opções numa demonstração de 15 minutos.",
+      "acao": "agendar",
+      "fonte": "kb:conteudo-01; kb:ia-01 (sem informação sobre catálogo pronto)"
+    },
+    {
+      "id": "universidade-corporativa",
+      "titulo": "🏛️ Consultoria e universidade corporativa",
+      "perguntas": [
+        "universidade corporativa",
+        "consultoria em t&d",
+        "estruturar escola de liderança",
+        "medir roi de treinamento",
+        "consultoria em educação corporativa",
+        "consultoria"
+      ],
+      "resposta": "Ajudamos sim! 🏛️ A Lector oferece **consultoria para estruturar universidades corporativas**, com escolas de conhecimento como Liderança, Operações e Vendas, gestão do conhecimento e **indicadores de ROI** de T&D.",
+      "acao": "agendar",
+      "fonte": "kb:servicos-01"
+    },
+    {
+      "id": "o-que-e-lms",
+      "titulo": "🎓 O que é LMS",
+      "perguntas": [
+        "o que é lms",
+        "o que significa lms",
+        "learning management system",
+        "para que serve o lms",
+        "o que é um lms corporativo"
+      ],
+      "resposta": "**LMS** é a sigla de *Learning Management System*, o sistema de gestão da aprendizagem 🎓.\n\nNa Lector, é o ambiente onde sua empresa centraliza, organiza e acompanha toda a jornada de aprendizagem dos colaboradores: você cria e disponibiliza treinamentos, organiza trilhas, acompanha o progresso de cada pessoa e tem uma visão completa dos resultados, tudo integrado às demais soluções da Lector.",
+      "acao": "nenhuma",
+      "fonte": "roteiro oficial (SOLUCOES.lms); kb:lms-01"
+    },
+    {
+      "id": "autoria",
+      "titulo": "✍️ Ferramenta de autoria",
+      "perguntas": [
+        "o que é ferramenta de autoria",
+        "criar meus próprios cursos",
+        "editor de cursos",
+        "transformar conhecimento interno em curso",
+        "microlearning",
+        "criar cursos online",
+        "não tem tempo para curso longo",
+        "cursos curtos e rápidos"
+      ],
+      "resposta": "A **Ferramenta de Autoria** permite criar conteúdos de aprendizagem de forma simples e estruturada ✍️. Sua empresa transforma o conhecimento interno em cursos, quizzes e microlearning, com editor próprio e apoio da IA, e dissemina esse conhecimento de forma escalável.",
+      "acao": "nenhuma",
+      "fonte": "roteiro oficial (SOLUCOES.autoria); kb:autoria-01"
+    },
+    {
+      "id": "diagnostico-gaps",
+      "titulo": "🔎 Diagnóstico de gaps",
+      "perguntas": [
+        "como funciona o diagnóstico de gaps",
+        "diagnóstico de gaps de conhecimento",
+        "o que vocês analisam no diagnóstico",
+        "quanto tempo leva o diagnóstico",
+        "quanto custa o diagnóstico",
+        "como é feito o diagnóstico"
+      ],
+      "resposta": "O **Diagnóstico de Gaps de Conhecimento** é contextualizado ao seu negócio 🔍: nossa equipe, junto com a nossa IA, analisa processos, cargos, documentos, normas, objetivos estratégicos e competências essenciais para identificar, colaborador por colaborador, o que impulsiona resultados e quais lacunas ainda limitam a performance. Não existem avaliações genéricas.\n\nPrazo e investimento dependem do tamanho e do escopo da sua operação, e o especialista detalha isso numa **demonstração de 15 minutos**. Quer agendar?",
+      "acao": "agendar",
+      "fonte": "roteiro oficial (diagnosticoEJornada); kb:servicos-01"
+    },
+    {
+      "id": "jornada-personalizada",
+      "titulo": "🧭 Jornada personalizada",
+      "perguntas": [
+        "o que é a jornada personalizada",
+        "como funciona a jornada de cada colaborador",
+        "trilha personalizada por pessoa",
+        "depois do diagnóstico o que acontece"
+      ],
+      "resposta": "Depois do diagnóstico, cada colaborador recebe uma **jornada personalizada**, construída para fechar os seus próprios gaps de conhecimento 🚀. O aprendizado passa a fazer sentido, porque cada pessoa entende onde pode evoluir e como isso impacta a carreira. Para a empresa, isso significa equipes mais preparadas, investimentos mais inteligentes e uma cultura de aprendizado com resultados reais.",
+      "acao": "agendar",
+      "fonte": "roteiro oficial (diagnosticoEJornada)"
+    },
+    {
+      "id": "objecao-preco",
+      "titulo": "💡 Vale o investimento?",
+      "perguntas": [
+        "parece caro",
+        "é muito caro",
+        "o moodle é de graça",
+        "já usamos o moodle",
+        "já temos um lms",
+        "não temos orçamento",
+        "por que pagar se existe lms gratuito",
+        "sai caro",
+        "não tenho verba"
+      ],
+      "resposta": "Entendo, faz sentido comparar 😊. A ideia da Lector é reunir num **único contrato e login** o que normalmente fica espalhado: LMS, webconferência, autoria, rede social, gestão de talentos e de documentos, com IA nativa e um gerente de contas acompanhando da migração à adoção. Isso reduz fornecedores e o custo total.\n\nComo os planos são sob medida, o melhor jeito de comparar com o que vocês usam hoje é uma **demonstração de 15 minutos** com o especialista. Quer agendar?",
+      "acao": "agendar",
+      "fonte": "kb:inst-03; kb:inst-01; kb:com-01"
+    },
+    {
+      "id": "ia-substitui-rh",
+      "titulo": "🤝 IA e o papel do RH",
+      "perguntas": [
+        "a ia vai substituir o rh",
+        "a ia substitui pessoas",
+        "a ia vai tirar empregos",
+        "ia no lugar do instrutor"
+      ],
+      "resposta": "A IA da Lector não substitui o RH: ela trabalha junto com o time 🤝. Ela ajuda a identificar gaps de conhecimento, personalizar as jornadas e acelerar a criação de cursos, quizzes e resumos. Assim o RH ganha tempo para a estratégia de desenvolvimento das pessoas.",
+      "acao": "nenhuma",
+      "fonte": "roteiro oficial (SOLUCOES.ia); kb:ia-01"
+    },
+    {
+      "id": "por-que-dados",
+      "titulo": "❓ Por que pedimos seus dados",
+      "perguntas": [
+        "por que você quer meu nome",
+        "pra que precisa do meu cargo",
+        "por que pedir meu setor",
+        "preciso informar meus dados",
+        "é obrigatório responder"
+      ],
+      "resposta": "É só para eu personalizar a conversa e te mostrar o que faz mais sentido para a sua realidade 😊. Responder é opcional: se preferir, é só me dizer e seguimos sem essa informação.",
+      "acao": "nenhuma",
+      "fonte": "regra do roteiro de boas-vindas"
+    },
+    {
+      "id": "assistente-virtual",
+      "titulo": "🤖 Sobre a Lívia",
+      "perguntas": [
+        "você é um robô",
+        "você é humana",
+        "estou falando com uma pessoa",
+        "você é uma ia",
+        "é atendimento automático",
+        "quero falar com um humano",
+        "é um bot",
+        "é uma ia do outro lado"
+      ],
+      "resposta": "Sou a **Lívia**, a assistente virtual da Lector, com inteligência artificial 🤖. Posso tirar suas dúvidas por aqui e, sempre que quiser, te coloco em contato com um especialista humano, pelo WhatsApp ou numa demonstração de 15 minutos.",
+      "acao": "whatsapp",
+      "fonte": "persona da Lívia"
+    },
+    {
+      "id": "agradecimento",
+      "perguntas": [
+        "obrigado",
+        "valeu",
+        "vou pensar",
+        "depois eu volto",
+        "tchau"
+      ],
+      "padrao": "^(\\w+[ ,!.]+)?(muito )?(obrigad[oa]|obrigadao|obg|brigadao|valeu|vlw|brigad[oa]|agradeco|tchau|ate (mais|logo)|vou pensar|depois (eu )?(volto|vejo|falo))\\b",
+      "resposta": "Eu que agradeço! 😊 Fico por aqui sempre que precisar. Quando quiser ver a Lector funcionando no cenário da sua empresa, é só agendar uma **demonstração de 15 minutos**.",
+      "acao": "agendar",
+      "fonte": "conversa curta"
+    },
+    {
+      "id": "reacao-positiva",
+      "perguntas": [
+        "legal",
+        "ok",
+        "show",
+        "interessante",
+        "entendi",
+        "top",
+        "bacana",
+        "gostei"
+      ],
+      "padrao": "^(legal|ok|okay|show|top|bacana|massa|interessante|entendi|certo|beleza|blz|perfeito|otimo|gostei|que legal|muito bom|bom saber|ah sim|sim|show de bola|top demais|muito legal|que bom|maravilha|excelente|ta bom|ta certo|ok entendi|beleza entao|ta bom entao|certo entao)[!. ]*$",
+      "resposta": "Que bom! 😊 Quer conhecer outra solução da Lector, fazer um tour pela plataforma ou já agendar uma demonstração de 15 minutos?",
+      "acao": "agendar",
+      "fonte": "conversa curta"
+    },
+    {
+      "id": "nao-entendi",
+      "perguntas": [
+        "não entendi",
+        "como assim",
+        "explica melhor",
+        "não ficou claro"
+      ],
+      "padrao": "^(nao entendi|como assim|explica melhor|nao ficou claro|achei confuso|ta confuso|muito confuso|nao gostei|complicado)\\b|^(hein|ha+|hm+|oi|ue)[!?. ]*$",
+      "resposta": "Claro, posso explicar melhor! 😊 Me conta qual parte ficou confusa ou o que você quer saber sobre a Lector, que eu te respondo de outro jeito.",
+      "acao": "nenhuma",
+      "fonte": "conversa curta"
+    }
+  ]
+}

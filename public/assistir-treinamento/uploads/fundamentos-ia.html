@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fundamentos da Inteligência Artificial — Apostila Digital</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --orange:#E87722; --orange-dark:#C4611A; --orange-subtle:#FDF0E6;
+    --navy:#1C4B82; --navy-light:#E4EBF5;
+    --teal:#1B8CA6; --teal-light:#E4F4F8;
+    --green:#3D8A52; --green-light:#EAF6EE;
+    --n100:#F5F5F5; --n200:#EBEBEB; --n300:#E0E0E0; --n600:#666; --ink:#1A1A1A;
+    --sans:'Source Sans 3','Segoe UI',system-ui,sans-serif;
+  }
+  *{box-sizing:border-box;}
+  body{margin:0;padding:24px;font-family:var(--sans);color:var(--ink);background:#f4f6f8;line-height:1.6;}
+  .doc-container{max-width:820px;margin:0 auto;background:#fff;padding:48px 40px;border-radius:12px;box-shadow:0 2px 12px rgba(0,0,0,.08);border:1px solid var(--n300);}
+  .doc-header{display:flex;align-items:center;justify-content:space-between;border-bottom:2px solid var(--orange);padding-bottom:16px;margin-bottom:32px;}
+  .doc-title{font-size:24px;font-weight:700;color:var(--navy);margin:0;}
+  .doc-subtitle{font-size:13px;color:var(--n600);margin:4px 0 0;font-weight:600;text-transform:uppercase;letter-spacing:.05em;}
+  .doc-badge{background:var(--orange-subtle);color:var(--orange-dark);font-size:12px;font-weight:700;padding:6px 12px;border-radius:20px;}
+
+  h2{font-size:20px;font-weight:700;color:var(--navy);margin:36px 0 12px;padding-bottom:6px;border-bottom:1px solid var(--n200);}
+  h3{font-size:16px;font-weight:700;color:var(--orange-dark);margin:20px 0 8px;}
+  p{font-size:15px;color:#333;margin:0 0 14px;}
+  ul,ol{margin:0 0 16px;padding-left:24px;font-size:15px;color:#333;}
+  li{margin-bottom:6px;}
+
+  .highlight-box{background:var(--teal-light);border-left:4px solid var(--teal);padding:16px 18px;border-radius:0 8px 8px 0;margin:20px 0;}
+  .highlight-box b{color:var(--navy);display:block;margin-bottom:4px;}
+
+  .table-wrap{overflow-x:auto;margin:20px 0;}
+  table{width:100%;border-collapse:collapse;font-size:14px;text-align:left;}
+  th{background:var(--navy);color:#fff;padding:10px 12px;font-weight:600;}
+  td{padding:10px 12px;border-bottom:1px solid var(--n200);}
+  tr:nth-child(even){background:var(--n100);}
+
+  .grid-2{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:20px 0;}
+  .card{border:1px solid var(--n300);padding:16px;border-radius:8px;background:#fff;}
+  .card.good{border-color:var(--green);background:var(--green-light);}
+  .card.bad{border-color:#c0392b;background:#fdecea;}
+  .card b{display:block;margin-bottom:6px;font-size:15px;}
+
+  .footer{border-top:1px solid var(--n300);margin-top:40px;padding-top:16px;font-size:12px;color:var(--n600);display:flex;justify-content:space-between;}
+</style>
+</head>
+<body>
+
+<div class="doc-container">
+  <div class="doc-header">
+    <div>
+      <h1 class="doc-title">Fundamentos da Inteligência Artificial</h1>
+      <div class="doc-subtitle">Apostila Oficial de Treinamento • Lector Live</div>
+    </div>
+    <div class="doc-badge">Material Didático</div>
+  </div>
+
+  <!-- Capítulo 1 -->
+  <h2>Capítulo 1 — O que é Inteligência Artificial</h2>
+  <div class="highlight-box">
+    <b>Conceito Central</b>
+    Inteligência Artificial (IA) é o conjunto de tecnologias computacionais capazes de executar tarefas que historicamente exigiam discernimento e capacidade cognitiva humana — como reconhecer padrões, aprender com experiências passadas, interpretar linguagem e calcular probabilidades de decisão.
+  </div>
+
+  <h3>1.1 Onde ela já está presente</h3>
+  <p>A IA já está integrada na infraestrutura de serviços do dia a dia:</p>
+  <ul>
+    <li><strong>Sistemas de Recomendação:</strong> Feeds de redes sociais, marketplaces e streamings (Netflix, Spotify).</li>
+    <li><strong>Navegação Preditiva:</strong> Waze e Google Maps prevendo congestionamentos em tempo real.</li>
+    <li><strong>Segurança Financeira:</strong> Bloqueio instantâneo de transações bancárias fraudulentas.</li>
+    <li><strong>Assistentes Virtuais & Chatbots:</strong> Atendimento ágil e conversacional com clientes.</li>
+  </ul>
+
+  <h3>1.2 Por que a IA ganhou tanta força agora?</h3>
+  <p>A recente aceleração resulta da união de 3 fatores decisivos:</p>
+  <ol>
+    <li><strong>Volume de Dados (Big Data):</strong> A digitalização forneceu a base para treinamento dos modelos.</li>
+    <li><strong>Poder Computacional:</strong> Hardware moderno (GPUs e TPUs) capaz de processar bilhões de parâmetros em segundos.</li>
+    <li><strong>Arquiteturas Neurais Transformers:</strong> Algoritmos capazes de entender contextos longos e gerar conteúdos coerentes.</li>
+  </ol>
+
+  <!-- Capítulo 2 -->
+  <h2>Capítulo 2 — IA, Automação e Software Tradicional</h2>
+  <p>Diferenciar essas três abordagens evita desperdício de recursos em projetos corporativos:</p>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Tecnologia</th>
+          <th>Princípio de Operação</th>
+          <th>Exemplo Prático</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Software Tradicional</strong></td>
+          <td>Regras estáticas codificadas manualmente (Se X, faça Y).</td>
+          <td>Planilha calculando faturamento ou sistema de folha de pagamento.</td>
+        </tr>
+        <tr>
+          <td><strong>Automação (RPA)</strong></td>
+          <td>Replica tarefas humanas repetitivas sem inteligência contextual.</td>
+          <td>Disparar e-mail com nota fiscal assim que o pagamento é aprovado.</td>
+        </tr>
+        <tr>
+          <td><strong>Inteligência Artificial</strong></td>
+          <td>Aprende com dados não estruturados e infere probabilidades.</td>
+          <td>Ler 5.000 avaliações de clientes e classificar sentimentos e queixas.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Capítulo 3 -->
+  <h2>Capítulo 3 — Principais Tipos de IA</h2>
+  <p>Os principais ramos aplicados aos negócios são:</p>
+  <ul>
+    <li><strong>IA Generativa (GenAI):</strong> Modela e cria novos conteúdos originais (textos, códigos, imagens e apresentações). Ex: ChatGPT, Claude, Midjourney.</li>
+    <li><strong>Machine Learning (ML):</strong> Analisa históricos para identificar tendências e prever acontecimentos futuros. Ex: Score de crédito, previsão de churn.</li>
+    <li><strong>Processamento de Linguagem Natural (PLN):</strong> Capacidade de ler, traduzir e interpretar a linguagem humana falada ou escrita.</li>
+    <li><strong>Visão Computacional:</strong> Reconhecimento e extração de informações em fotos, vídeos e documentos escaneados (OCR).</li>
+  </ul>
+
+  <!-- Capítulo 4 -->
+  <h2>Capítulo 4 — Como a IA Aprende</h2>
+  <p>O aprendizado de máquina baseia-se em 3 etapas sucessivas:</p>
+  <ol>
+    <li><strong>Exposição a Dados Massivos:</strong> Ingestão de milhões de exemplos relevantes.</li>
+    <li><strong>Detecção de Padrões:</strong> Cálculo estatístico de correlações e pesos matemáticos.</li>
+    <li><strong>Ajuste e Refinamento:</strong> Treinamento contínuo com feedback humano (RLHF).</li>
+  </ol>
+  <div class="highlight-box">
+    <b>Importante:</b> A IA não possui sentimentos ou intenções conscientes. Ela opera calculando probabilidades matemáticas de acordo com o contexto apresentado.
+  </div>
+
+  <!-- Capítulo 5 -->
+  <h2>Capítulo 5 — O que a IA Consegue e NÃO Consegue Fazer</h2>
+  
+  <div class="grid-2">
+    <div class="card good">
+      <b style="color:var(--green)">✓ O que a IA faz com excelência:</b>
+      <ul>
+        <li>Sintetizar relatórios em segundos.</li>
+        <li>Gerar rascunhos e ideias de campanhas.</li>
+        <li>Analisar grandes volumes de dados.</li>
+        <li>Atendimento 24/7 de dúvidas frequentes.</li>
+      </ul>
+    </div>
+    <div class="card bad">
+      <b style="color:#c0392b">✗ O que a IA NÃO faz:</b>
+      <ul>
+        <li>Substituir a empatia e ética humana.</li>
+        <li>Compreender o contexto cultural profundo.</li>
+        <li>Garantir 100% de acerto sem supervisão.</li>
+        <li>Tomar decisões executivas de alta complexidade.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="footer">
+    <span>Lector Live © 2026 — Plataforma Integrada de Treinamentos</span>
+    <span>Página 1 de 1 • Material Homologado</span>
+  </div>
+</div>
+
+</body>
+</html>

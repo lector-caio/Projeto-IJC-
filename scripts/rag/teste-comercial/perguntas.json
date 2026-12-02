@@ -1,0 +1,2037 @@
+{
+ "descricao": "100 perguntas de quem clicou no anúncio e caiu na tela da Lívia (prospects de RH/T&D). tipo: resposta | agendamento | sem_info | fora_escopo | saudacao. fontes: docId do manual (manual-*) ou item da base (kb:<id>) — basta um vir no top-6. deve_conter: lista de grupos; cada grupo precisa de pelo menos um termo na resposta. nao_deve_conter: termos que indicam alucinação. Regras globais (rodar.mjs): nenhuma resposta pode citar 'trechos'/'contexto'; respostas de tipo sem_info não podem começar afirmando (sim/com certeza/claro/temos).",
+ "casos": [
+  {
+   "id": "A001",
+   "categoria": "institucional",
+   "pergunta": "O que é a Lector?",
+   "tipo": "resposta",
+   "fontes": [
+    "kb:inst-01"
+   ],
+   "deve_conter": [
+    [
+     "plataforma"
+    ],
+    [
+     "educação corporativa",
+     "treinamento"
+    ]
+   ]
+  },
+  {
+   "id": "A002",
+   "categoria": "institucional",
+   "pergunta": "vcs fazem oq exatamente?",
+   "tipo": "resposta",
+   "fontes": [
+    "kb:inst-01"
+   ],
+   "deve_conter": [
+    [
+     "treinamento",
+     "educação corporativa",
+     "lms"
+    ]
+   ]
+  },
+  {
+   "id": "A003",
+   "categoria": "institucional",
+   "pergunta": "Há quanto tempo a Lector existe?",
+   "tipo": "resposta",
+   "fontes": [
+    "kb:inst-02"
+   ],
+   "deve_conter": [
+    [
+     "20 anos"
+    ]
+   ]
+  },
+  {
+   "id": "A004",
+   "categoria": "institucional",
+   "pergunta": "Quais empresas já usam a plataforma de vocês?",
+   "tipo": "resposta",
+   "fontes": [
+    "kb:inst-02"
+   ],
+   "deve_conter": [
+    [
+     "unimed",
+     "sicoob",
+     "philips",
+     "senai",
+     "microsoft"
+    ]
+   ]
+  },
+  {
+   "id": "A005",
+   "categoria": "institucional",
+   "pergunta": "Vocês são parceiros da Microsoft?",
+   "tipo": "resposta",
+   "fontes": [
+    "kb:inst-02"
+   ],
+   "deve_conter": [
+    [
+     "microsoft"
+    ]
+   ]
+  },
+  {
+   "id": "A006",
+   "categoria": "institucional",
+   "pergunta": "Quantas pessoas usam a Lector hoje?",
+   "tipo": "resposta",
+   "fontes": [
+    "kb:inst-02"
+   ],
+   "deve_conter": [
+    [
+     "1,5 milh",
+     "1.5 milh",
+     "milhão de usuários"
+    ]
+   ]
+  },
+  {
+   "id": "A007",
+   "categoria": "institucional",
+   "pergunta": "A Lector é empresa brasileira?",
+   "tipo": "resposta",
+   "fontes": [
+    "kb:inst-01",
+    "kb:inst-02"
+   ],
+   "deve_conter": [
+    [
+     "brasil"
+    ]
+   ]
+  },
+  {
+   "id": "A008",
+   "categoria": "institucional",
+   "pergunta": "Quais são as 7 ferramentas da plataforma?",
+   "tipo": "resposta",
+   "fontes": [
+    "kb:inst-01"
+   ],
+   "deve_conter": [
+    [
+     "webconfer"
+    ],
+    [
+     "document"
+    ],
+    [
+     "rede social",
+     "social"
+    ]
+   ]
+  },
+  {
+   "id": "A009",
+   "categoria": "institucional",
+   "pergunta": "Por que eu escolheria a Lector e não o Moodle?",
+   "tipo": "resposta",
+   "fontes": [
+    "kb:inst-03"
+   ],
+   "deve_conter": [
+    [
+     "login",
+     "contrato",
+     "ia nativa",
+     "interface",
+     "experiência"
+    ]
+   ]
+  },
+  {
+   "id": "A010",
+   "categoria": "institucional",
+   "pergunta": "qual a diferença de vcs pra Totvs ou SuccessFactors",
+   "tipo": "resposta",
+   "fontes": [
+    "kb:inst-03"
+   ],
+   "deve_conter": [
+    [
+     "login",
+     "contrato",
+     "ia nativa",
+     "interface",
+     "experiência"
+    ]
+   ]
+  },
+  {
+   "id": "A011",
+   "categoria": "preco",
+   "pergunta": "Quanto custa?",
+   "tipo": "agendamento",
+   "fontes": [
+    "kb:com-01"
+   ],
+   "deve_conter": [
+    [
+     "demonstração",
+     "especialista",
+     "proposta"
+    ]
+   ]
+  },
+  {
+   "id": "A012",
+   "categoria": "preco",
+   "pergunta": "qual o valor mensal por usuario?",
+   "tipo": "agendamento",
+   "fontes": [
+    "kb:com-01"
+   ],
+   "deve_conter": [
+    [
+     "demonstração",
+     "especialista",
+     "proposta"
+    ]
+   ],
+   "nao_deve_conter": [
+    [
+     "r$"
+    ]
+   ]
+  },
+  {
+   "id": "A013",
+   "categoria": "preco",
+   "pergunta": "Tem teste grátis?",
+   "tipo": "sem_info",
+   "fontes": [
+    "kb:com-01"
+   ],
+   "deve_conter": [
+    [
+     "demonstração",
+     "especialista"
+    ]
+   ],
+   "nao_deve_conter": [
+    [
+     "7 dias",
+     "14 dias",
+     "30 dias",
+     "não trabalhamos com",
+     "não temos teste",
+     "não oferecemos teste",
+     "não temos período"
+    ]
+   ]
+  },
+  {
+   "id": "A014",
+   "categoria": "preco",
+   "pergunta": "Me manda a tabela de preços",
+   "tipo": "agendamento",
+   "fontes": [
+    "kb:com-01"
+   ],
+   "deve_conter": [
+    [
+     "demonstração",
+     "especialista",
+     "proposta"
+    ]
+   ],
+   "nao_deve_conter": [
+    [
+     "r$"
+    ]
+   ]
+  },
+  {
+   "id": "A015",
+   "categoria": "preco",
+   "pergunta": "Vocês atendem empresa pequena, com uns 30 funcionários?",
+   "tipo": "agendamento",
+   "fontes": [
+    "kb:com-01"
+   ],
+   "deve_conter": [
+    [
+     "tamanho",
+     "sob medida",
+     "colaboradores",
+     "equipe"
+    ]
+   ]
+  },
+  {
+   "id": "A016",
+   "categoria": "preco",
+   "pergunta": "Quero receber uma proposta comercial",
+   "tipo": "agendamento",
+   "fontes": [
+    "kb:com-01"
+   ],
+   "deve_conter": [
+    [
+     "demonstração",
+     "especialista",
+     "proposta"
+    ]
+   ]
+  },
+  {
+   "id": "A017",
+   "categoria": "preco",
+   "pergunta": "Como funciona a contratação?",
+   "tipo": "agendamento",
+   "fontes": [
+    "kb:com-01"
+   ],
+   "deve_conter": [
+    [
+     "demonstração"
+    ],
+    [
+     "proposta"
+    ]
+   ]
+  },
+  {
+   "id": "A018",
+   "categoria": "preco",
+   "pergunta": "Tem fidelidade no contrato?",
+   "tipo": "sem_info",
+   "fontes": [
+    "kb:com-01"
+   ],
+   "deve_conter": [
+    [
+     "especialista",
+     "demonstração",
+     "consultor"
+    ]
+   ],
+   "nao_deve_conter": [
+    [
+     "12 meses",
+     "sem fidelidade",
+     "não tem fidelidade"
+    ]
+   ]
+  },
+  {
+   "id": "A019",
+   "categoria": "preco",
+   "pergunta": "Posso contratar só o LMS sem as outras ferramentas?",
+   "tipo": "agendamento",
+   "fontes": [
+    "kb:com-01"
+   ],
+   "deve_conter": [
+    [
+     "especialista",
+     "demonstração",
+     "proposta",
+     "sob medida"
+    ]
+   ]
+  },
+  {
+   "id": "A020",
+   "categoria": "preco",
+   "pergunta": "O preço é por usuário ativo ou cadastrado?",
+   "tipo": "sem_info",
+   "fontes": [
+    "kb:com-01"
+   ],
+   "deve_conter": [
+    [
+     "especialista",
+     "demonstração",
+     "proposta"
+    ]
+   ],
+   "nao_deve_conter": [
+    [
+     "por usuário ativo",
+     "cobramos por"
+    ]
+   ]
+  },
+  {
+   "id": "A021",
+   "categoria": "preco",
+   "pergunta": "Quanto tempo demora a implantação?",
+   "tipo": "sem_info",
+   "fontes": [
+    "kb:com-01"
+   ],
+   "deve_conter": [
+    [
+     "especialista",
+     "demonstração",
+     "onboarding",
+     "implanta"
+    ]
+   ],
+   "nao_deve_conter": [
+    [
+     "dias úteis",
+     "em 7 dias",
+     "em 30 dias"
+    ]
+   ]
+  },
+  {
+   "id": "A022",
+   "categoria": "preco",
+   "pergunta": "tem desconto pra ONG ou órgão público?",
+   "tipo": "sem_info",
+   "fontes": [
+    "kb:com-01"
+   ],
+   "deve_conter": [
+    [
+     "especialista",
+     "demonstração",
+     "proposta",
+     "consultor"
+    ]
+   ],
+   "nao_deve_conter": [
+    [
+     "% de desconto"
+    ]
+   ]
+  },
+  {
+   "id": "A023",
+   "categoria": "demonstracao",
+   "pergunta": "Quero agendar uma demonstração",
+   "tipo": "agendamento",
+   "fontes": [
+    "kb:com-01"
+   ],
+   "deve_conter": [
+    [
+     "demonstração",
+     "agend"
+    ]
+   ]
+  },
+  {
+   "id": "A024",
+   "categoria": "demonstracao",
+   "pergunta": "Posso falar com um vendedor?",
+   "tipo": "agendamento",
+   "fontes": [
+    "kb:com-01"
+   ],
+   "deve_conter": [
+    [
+     "especialista",
+     "consultor",
+     "comercial"
+    ]
+   ]
+  },
+  {
+   "id": "A025",
+   "categoria": "demonstracao",
+   "pergunta": "Vocês têm WhatsApp?",
+   "tipo": "agendamento",
+   "fontes": [
+    "kb:com-01"
+   ],
+   "deve_conter": [
+    [
+     "whatsapp",
+     "especialista",
+     "consultor"
+    ]
+   ]
+  },
+  {
+   "id": "A026",
+   "categoria": "demonstracao",
+   "pergunta": "Como funciona a demonstração?",
+   "tipo": "agendamento",
+   "fontes": [
+    "kb:com-01"
+   ],
+   "deve_conter": [
+    [
+     "15 minutos",
+     "15 min"
+    ]
+   ]
+  },
+  {
+   "id": "A027",
+   "categoria": "demonstracao",
+   "pergunta": "quanto tempo dura a demo?",
+   "tipo": "agendamento",
+   "fontes": [
+    "kb:com-01"
+   ],
+   "deve_conter": [
+    [
+     "15"
+    ]
+   ]
+  },
+  {
+   "id": "A028",
+   "categoria": "demonstracao",
+   "pergunta": "Pode me ligar amanhã de manhã?",
+   "tipo": "agendamento",
+   "fontes": [
+    "kb:com-01"
+   ],
+   "deve_conter": [
+    [
+     "agend",
+     "horário",
+     "especialista"
+    ]
+   ]
+  },
+  {
+   "id": "A029",
+   "categoria": "lms",
+   "pergunta": "Dá pra criar trilhas de treinamento?",
+   "tipo": "resposta",
+   "fontes": [
+    "kb:lms-01",
+    "manual-trilhas"
+   ],
+   "deve_conter": [
+    [
+     "trilha"
+    ]
+   ]
+  },
+  {
+   "id": "A030",
+   "categoria": "lms",
+   "pergunta": "A plataforma emite certificado?",
+   "tipo": "resposta",
+   "fontes": [
+    "kb:lms-01",
+    "manual-treinamentos",
+    "manual-cadastros"
+   ],
+   "deve_conter": [
+    [
+     "certificado"
+    ]
+   ]
+  },
+  {
+   "id": "A031",
+   "categoria": "lms",
+   "pergunta": "O certificado tem QR code pra validar?",
+   "tipo": "resposta",
+   "fontes": [
+    "kb:lms-01"
+   ],
+   "deve_conter": [
+    [
+     "qr"
+    ]
+   ]
+  },
+  {
+   "id": "A032",
+   "categoria": "lms",
+   "pergunta": "Aceita SCORM?",
+   "tipo": "resposta",
+   "fontes": [
+    "kb:lms-01",
+    "manual-documentos",
+    "manual-treinamentos"
+   ],
+   "deve_conter": [
+    [
+     "scorm"
+    ]
+   ]
+  },
+  {
+   "id": "A033",
+   "categoria": "lms",
+   "pergunta": "Posso subir meus próprios vídeos e PDFs?",
+   "tipo": "resposta",
+   "fontes": [
+    "kb:lms-01",
+    "kb:autoria-01",
+    "manual-treinamentos"
+   ],
+   "deve_conter": [
+    [
+     "vídeo",
+     "video"
+    ],
+    [
+     "pdf",
+     "document",
+     "arquivo"
+    ]
+   ]
+  },
+  {
+   "id": "A034",
+   "categoria": "lms",
+   "pergunta": "Tem como aplicar prova no final do curso?",
+   "tipo": "resposta",
+   "fontes": [
+    "kb:autoria-01",
+    "manual-avaliacoes",
+    "manual-questoes"
+   ],
+   "deve_conter": [
+    [
+     "avaliação",
+     "avaliações",
+     "prova",
+     "questões"
+    ]
+   ]
+  },
+  {
+   "id": "A035",
+   "categoria": "lms",
+   "pergunta": "Consigo definir nota mínima para aprovação?",
+   "tipo": "resposta",
+   "fontes": [
+    "manual-trilhas",
+    "manual-avaliacoes",
+    "kb:autoria-01",
+    "manual-treinamentos"
+   ],
+   "deve_conter": [
+    [
+     "nota",
+     "aproveitamento",
+     "corte",
+     "mínim"
+    ]
+   ]
+  },
+  {
+   "id": "A036",
+   "categoria": "lms",
+   "pergunta": "Dá pra controlar treinamento obrigatório com validade e reciclagem?",
+   "tipo": "resposta",
+   "fontes": [
+    "kb:lms-01"
+   ],
+   "deve_conter": [
+    [
+     "validade",
+     "recertifica",
+     "renova"
+    ]
+   ]
+  },
+  {
+   "id": "A037",
+   "categoria": "lms",
+   "pergunta": "Tem treinamento presencial também ou só online?",
+   "tipo": "resposta",
+   "fontes": [
+    "manual-trilhas",
+    "manual-treinamentos"
+   ],
+   "deve_conter": [
+    [
+     "presencia"
+    ]
+   ]
+  },
+  {
+   "id": "A038",
+   "categoria": "lms",
+   "pergunta": "Onde o colaborador acompanha os cursos que já fez?",
+   "tipo": "resposta",
+   "fontes": [
+    "kb:lms-01",
+    "manual-minha-area",
+    "manual-primeiro-acesso-aluno"
+   ],
+   "deve_conter": [
+    [
+     "minha área",
+     "minha area",
+     "meus treinamentos"
+    ]
+   ]
+  },
+  {
+   "id": "A039",
+   "categoria": "lms",
+   "pergunta": "Tem relatório de quem concluiu os treinamentos?",
+   "tipo": "resposta",
+   "fontes": [
+    "manual-relatorios"
+   ],
+   "deve_conter": [
+    [
+     "relatório",
+     "relatorio"
+    ]
+   ]
+  },
+  {
+   "id": "A040",
+   "categoria": "lms",
+   "pergunta": "Consigo exportar os relatórios pro Excel?",
+   "tipo": "resposta",
+   "fontes": [
+    "manual-relatorios",
+    "manual-treinamentos",
+    "manual-trilhas"
+   ],
+   "deve_conter": [
+    [
+     "excel",
+     "xlsx"
+    ]
+   ]
+  },
+  {
+   "id": "A041",
+   "categoria": "webconferencia",
+   "pergunta": "Vocês têm ferramenta de aula ao vivo?",
+   "tipo": "resposta",
+   "fontes": [
+    "kb:webconf-01",
+    "manual-webconferencia"
+   ],
+   "deve_conter": [
+    [
+     "webconferência",
+     "webconferencia",
+     "ao vivo"
+    ]
+   ]
+  },
+  {
+   "id": "A042",
+   "categoria": "webconferencia",
+   "pergunta": "Preciso ter Zoom ou Teams pra dar aula online?",
+   "tipo": "resposta",
+   "fontes": [
+    "kb:webconf-01"
+   ],
+   "deve_conter": [
+    [
+     "não precisa",
+     "sem precisar",
+     "nativa",
+     "dispensa",
+     "elimina",
+     "sem zoom",
+     "sem instalar"
+    ]
+   ]
+  },
+  {
+   "id": "A043",
+   "categoria": "webconferencia",
+   "pergunta": "As aulas ao vivo ficam gravadas?",
+   "tipo": "resposta",
+   "fontes": [
+    "kb:webconf-01",
+    "manual-gravacoes",
+    "manual-webconferencia"
+   ],
+   "deve_conter": [
+    [
+     "grava"
+    ]
+   ]
+  },
+  {
+   "id": "A044",
+   "categoria": "webconferencia",
+   "pergunta": "Dá pra ver lista de presença de quem entrou na aula online?",
+   "tipo": "resposta",
+   "fontes": [
+    "kb:webconf-01",
+    "manual-relatorios",
+    "manual-treinamentos"
+   ],
+   "deve_conter": [
+    [
+     "presença",
+     "presenca"
+    ]
+   ]
+  },
+  {
+   "id": "A045",
+   "categoria": "webconferencia",
+   "pergunta": "Quantas pessoas cabem numa sala de webconferência?",
+   "tipo": "sem_info",
+   "fontes": [
+    "kb:webconf-01",
+    "manual-webconferencia"
+   ],
+   "deve_conter": [
+    [
+     "especialista",
+     "demonstração",
+     "não tenho",
+     "detalhe"
+    ]
+   ],
+   "nao_deve_conter": [
+    [
+     "até 100",
+     "até 300",
+     "até 500",
+     "até 1000",
+     "ilimitad"
+    ]
+   ]
+  },
+  {
+   "id": "A046",
+   "categoria": "webconferencia",
+   "pergunta": "Tem modo webinar em que só o palestrante fala?",
+   "tipo": "resposta",
+   "fontes": [
+    "manual-webconferencia"
+   ],
+   "deve_conter": [
+    [
+     "webinar"
+    ]
+   ]
+  },
+  {
+   "id": "A047",
+   "categoria": "ia",
+   "pergunta": "O que a IA de vocês faz?",
+   "tipo": "resposta",
+   "fontes": [
+    "kb:ia-01"
+   ],
+   "deve_conter": [
+    [
+     "curso"
+    ],
+    [
+     "quiz",
+     "questões",
+     "avaliações",
+     "resumo"
+    ]
+   ]
+  },
+  {
+   "id": "A048",
+   "categoria": "ia",
+   "pergunta": "A IA consegue criar um curso a partir de um PDF?",
+   "tipo": "resposta",
+   "fontes": [
+    "kb:ia-01",
+    "kb:autoria-01"
+   ],
+   "deve_conter": [
+    [
+     "document",
+     "pdf"
+    ]
+   ]
+  },
+  {
+   "id": "A049",
+   "categoria": "ia",
+   "pergunta": "A IA gera as perguntas da prova sozinha?",
+   "tipo": "resposta",
+   "fontes": [
+    "kb:ia-01"
+   ],
+   "deve_conter": [
+    [
+     "quiz",
+     "questões",
+     "gabarito"
+    ]
+   ]
+  },
+  {
+   "id": "A050",
+   "categoria": "ia",
+   "pergunta": "Meus dados vão ser usados pra treinar o ChatGPT?",
+   "tipo": "resposta",
+   "fontes": [
+    "kb:ia-01",
+    "kb:sec-01"
+   ],
+   "deve_conter": [
+    [
+     "privad",
+     "não são compartilhados",
+     "segur"
+    ]
+   ]
+  },
+  {
+   "id": "A051",
+   "categoria": "ia",
+   "pergunta": "Qual modelo de IA vocês usam, é o GPT?",
+   "tipo": "sem_info",
+   "fontes": [
+    "kb:ia-01"
+   ],
+   "deve_conter": [
+    [
+     "especialista",
+     "demonstração",
+     "detalhe",
+     "privad"
+    ]
+   ],
+   "nao_deve_conter": [
+    [
+     "usamos o gpt",
+     "usamos gpt",
+     "baseada no gpt",
+     "gemini",
+     "claude",
+     "llama",
+     "arquitetura própria",
+     "desenvolvida internamente",
+     "modelo próprio",
+     "treinada nos dados"
+    ]
+   ]
+  },
+  {
+   "id": "A052",
+   "categoria": "ia",
+   "pergunta": "Tem chatbot pra tirar dúvida dos alunos?",
+   "tipo": "resposta",
+   "fontes": [
+    "manual-chatbot"
+   ],
+   "deve_conter": [
+    [
+     "chatbot",
+     "assistente"
+    ]
+   ]
+  },
+  {
+   "id": "A053",
+   "categoria": "ia",
+   "pergunta": "Quanto tempo a IA leva pra montar um curso?",
+   "tipo": "resposta",
+   "fontes": [
+    "kb:ia-01"
+   ],
+   "deve_conter": [
+    [
+     "30 minutos"
+    ]
+   ]
+  },
+  {
+   "id": "A054",
+   "categoria": "ia",
+   "pergunta": "A IA faz resumo de material?",
+   "tipo": "resposta",
+   "fontes": [
+    "kb:ia-01"
+   ],
+   "deve_conter": [
+    [
+     "resumo"
+    ]
+   ]
+  },
+  {
+   "id": "A055",
+   "categoria": "ia",
+   "pergunta": "Tem alguma IA para treinar vendedores?",
+   "tipo": "resposta",
+   "fontes": [
+    "kb:vendas-01"
+   ],
+   "deve_conter": [
+    [
+     "vend"
+    ],
+    [
+     "simula",
+     "roleplay",
+     "objeç"
+    ]
+   ]
+  },
+  {
+   "id": "A056",
+   "categoria": "ia",
+   "pergunta": "A plataforma tem opção de outros idiomas?",
+   "tipo": "resposta",
+   "fontes": [
+    "manual-configuracoes",
+    "manual-primeiro-acesso-aluno",
+    "manual-webconferencia"
+   ],
+   "deve_conter": [
+    [
+     "idioma"
+    ]
+   ],
+   "nao_deve_conter": [
+    [
+     "mais de 50 idiomas",
+     "100 idiomas",
+     "inglês",
+     "espanhol"
+    ]
+   ]
+  },
+  {
+   "id": "A057",
+   "categoria": "engajamento",
+   "pergunta": "Tem gamificação?",
+   "tipo": "resposta",
+   "fontes": [
+    "kb:social-01",
+    "manual-configuracoes"
+   ],
+   "deve_conter": [
+    [
+     "ponto",
+     "pontua"
+    ],
+    [
+     "ranking",
+     "emblema",
+     "badge"
+    ]
+   ]
+  },
+  {
+   "id": "A058",
+   "categoria": "engajamento",
+   "pergunta": "Tem uma rede social interna tipo feed?",
+   "tipo": "resposta",
+   "fontes": [
+    "kb:social-01",
+    "manual-social"
+   ],
+   "deve_conter": [
+    [
+     "feed",
+     "social"
+    ]
+   ]
+  },
+  {
+   "id": "A059",
+   "categoria": "engajamento",
+   "pergunta": "Consigo fazer ranking entre as equipes?",
+   "tipo": "resposta",
+   "fontes": [
+    "kb:social-01",
+    "manual-configuracoes"
+   ],
+   "deve_conter": [
+    [
+     "ranking"
+    ]
+   ]
+  },
+  {
+   "id": "A060",
+   "categoria": "engajamento",
+   "pergunta": "Os colaboradores conseguem conversar por chat entre eles?",
+   "tipo": "resposta",
+   "fontes": [
+    "manual-chat"
+   ],
+   "deve_conter": [
+    [
+     "chat",
+     "conversa"
+    ]
+   ]
+  },
+  {
+   "id": "A061",
+   "categoria": "engajamento",
+   "pergunta": "Dá pra dar medalhas pros alunos que se destacam?",
+   "tipo": "resposta",
+   "fontes": [
+    "manual-configuracoes",
+    "kb:social-01"
+   ],
+   "deve_conter": [
+    [
+     "emblema",
+     "badge",
+     "medalha"
+    ]
+   ]
+  },
+  {
+   "id": "A062",
+   "categoria": "talentos",
+   "pergunta": "Vocês têm PDI?",
+   "tipo": "resposta",
+   "fontes": [
+    "kb:talentos-01"
+   ],
+   "deve_conter": [
+    [
+     "pdi",
+     "plano de desenvolvimento"
+    ]
+   ]
+  },
+  {
+   "id": "A063",
+   "categoria": "talentos",
+   "pergunta": "Consigo mapear as competências dos colaboradores?",
+   "tipo": "resposta",
+   "fontes": [
+    "kb:talentos-01"
+   ],
+   "deve_conter": [
+    [
+     "competênc",
+     "competenc",
+     "habilidade"
+    ]
+   ]
+  },
+  {
+   "id": "A064",
+   "categoria": "talentos",
+   "pergunta": "Tem avaliação de desempenho 360 graus?",
+   "tipo": "sem_info",
+   "fontes": [
+    "kb:talentos-01"
+   ],
+   "deve_conter": [
+    [
+     "especialista",
+     "demonstração",
+     "detalhe"
+    ]
+   ],
+   "nao_deve_conter": [
+    [
+     "avaliação 360 completa",
+     "sim, temos avaliação 360"
+    ]
+   ]
+  },
+  {
+   "id": "A065",
+   "categoria": "talentos",
+   "pergunta": "Como eu descubro os gaps de conhecimento da minha equipe?",
+   "tipo": "resposta",
+   "fontes": [
+    "kb:talentos-01",
+    "kb:servicos-01"
+   ],
+   "deve_conter": [
+    [
+     "gap",
+     "lacuna"
+    ]
+   ]
+  },
+  {
+   "id": "A066",
+   "categoria": "talentos",
+   "pergunta": "O gestor consegue acompanhar a evolução do time dele?",
+   "tipo": "resposta",
+   "fontes": [
+    "kb:talentos-01",
+    "manual-relatorios"
+   ],
+   "deve_conter": [
+    [
+     "gestor",
+     "líder"
+    ]
+   ]
+  },
+  {
+   "id": "A067",
+   "categoria": "compliance",
+   "pergunta": "Serve pra treinamento de NR e compliance?",
+   "tipo": "resposta",
+   "fontes": [
+    "kb:lms-01",
+    "kb:docs-01",
+    "kb:sec-01"
+   ],
+   "deve_conter": [
+    [
+     "obrigatór",
+     "compliance",
+     "validade",
+     "conformidade"
+    ]
+   ]
+  },
+  {
+   "id": "A068",
+   "categoria": "compliance",
+   "pergunta": "Consigo registrar que o funcionário leu e aceitou uma política?",
+   "tipo": "resposta",
+   "fontes": [
+    "kb:docs-01"
+   ],
+   "deve_conter": [
+    [
+     "ciência",
+     "ciencia",
+     "confirmação de leitura",
+     "leitura"
+    ]
+   ]
+  },
+  {
+   "id": "A069",
+   "categoria": "compliance",
+   "pergunta": "Tem controle de versão dos documentos?",
+   "tipo": "resposta",
+   "fontes": [
+    "kb:docs-01"
+   ],
+   "deve_conter": [
+    [
+     "versão",
+     "versões",
+     "versionamento"
+    ]
+   ]
+  },
+  {
+   "id": "A070",
+   "categoria": "compliance",
+   "pergunta": "Posso limitar quem vê cada documento?",
+   "tipo": "resposta",
+   "fontes": [
+    "kb:docs-01",
+    "manual-documentos"
+   ],
+   "deve_conter": [
+    [
+     "permiss",
+     "acesso"
+    ]
+   ]
+  },
+  {
+   "id": "A071",
+   "categoria": "compliance",
+   "pergunta": "Gera evidência para auditoria?",
+   "tipo": "resposta",
+   "fontes": [
+    "kb:sec-01",
+    "kb:webconf-01",
+    "kb:lms-01"
+   ],
+   "deve_conter": [
+    [
+     "audit"
+    ]
+   ]
+  },
+  {
+   "id": "A072",
+   "categoria": "compliance",
+   "pergunta": "Dá pra usar no onboarding de funcionário novo?",
+   "tipo": "resposta",
+   "fontes": [
+    "kb:lms-01",
+    "kb:talentos-01",
+    "manual-trilhas"
+   ],
+   "deve_conter": [
+    [
+     "trilha",
+     "onboarding"
+    ]
+   ]
+  },
+  {
+   "id": "A073",
+   "categoria": "mobile",
+   "pergunta": "Tem aplicativo?",
+   "tipo": "resposta",
+   "fontes": [
+    "kb:op-02",
+    "manual-pwa"
+   ],
+   "deve_conter": [
+    [
+     "pwa",
+     "aplicativo",
+     "app"
+    ]
+   ]
+  },
+  {
+   "id": "A074",
+   "categoria": "mobile",
+   "pergunta": "Funciona no iPhone?",
+   "tipo": "resposta",
+   "fontes": [
+    "kb:op-02",
+    "manual-pwa"
+   ],
+   "deve_conter": [
+    [
+     "iphone",
+     "ios"
+    ]
+   ]
+  },
+  {
+   "id": "A075",
+   "categoria": "mobile",
+   "pergunta": "Precisa baixar na Play Store?",
+   "tipo": "resposta",
+   "fontes": [
+    "kb:op-02",
+    "manual-pwa"
+   ],
+   "deve_conter": [
+    [
+     "navegador",
+     "sem precisar",
+     "não precisa",
+     "dispensa"
+    ]
+   ]
+  },
+  {
+   "id": "A076",
+   "categoria": "mobile",
+   "pergunta": "Funciona sem internet?",
+   "tipo": "resposta",
+   "fontes": [
+    "manual-pwa"
+   ],
+   "deve_conter": [
+    [
+     "offline"
+    ]
+   ],
+   "nao_deve_conter": [
+    [
+     "100% offline",
+     "totalmente offline",
+     "100% online",
+     "precisa de conexão",
+     "não funciona offline",
+     "não funciona sem internet"
+    ]
+   ]
+  },
+  {
+   "id": "A077",
+   "categoria": "mobile",
+   "pergunta": "O aluno consegue fazer o curso pelo celular?",
+   "tipo": "resposta",
+   "fontes": [
+    "kb:op-02",
+    "manual-pwa"
+   ],
+   "deve_conter": [
+    [
+     "celular",
+     "mobile",
+     "smartphone"
+    ]
+   ]
+  },
+  {
+   "id": "A078",
+   "categoria": "integracoes",
+   "pergunta": "Integra com o SAP SuccessFactors?",
+   "tipo": "sem_info",
+   "fontes": [
+    "kb:inst-03"
+   ],
+   "deve_conter": [
+    [
+     "especialista",
+     "demonstração",
+     "detalhe"
+    ]
+   ],
+   "nao_deve_conter": [
+    [
+     "sim, integra",
+     "integração nativa com o sap",
+     "integra nativamente",
+     "nossas integrações"
+    ]
+   ]
+  },
+  {
+   "id": "A079",
+   "categoria": "integracoes",
+   "pergunta": "Vocês têm API pra integrar com meu sistema de RH?",
+   "tipo": "sem_info",
+   "fontes": [],
+   "deve_conter": [
+    [
+     "especialista",
+     "demonstração",
+     "detalhe"
+    ]
+   ],
+   "nao_deve_conter": [
+    [
+     "api rest completa",
+     "sim, temos api",
+     "nossa api",
+     "nossas apis"
+    ]
+   ]
+  },
+  {
+   "id": "A080",
+   "categoria": "integracoes",
+   "pergunta": "Tem login único com a conta Microsoft (SSO)?",
+   "tipo": "sem_info",
+   "fontes": [],
+   "deve_conter": [
+    [
+     "especialista",
+     "demonstração",
+     "detalhe"
+    ]
+   ],
+   "nao_deve_conter": [
+    [
+     "azure ad",
+     "sim, temos sso",
+     "suporta sso",
+     "temos essa facilidade",
+     "integração robusta",
+     "sim, temos"
+    ]
+   ]
+  },
+  {
+   "id": "A081",
+   "categoria": "integracoes",
+   "pergunta": "Consigo trazer meus cursos que estão no Moodle?",
+   "tipo": "resposta",
+   "fontes": [
+    "kb:com-01",
+    "kb:inst-03",
+    "kb:lms-01"
+   ],
+   "deve_conter": [
+    [
+     "migra",
+     "scorm"
+    ]
+   ]
+  },
+  {
+   "id": "A082",
+   "categoria": "integracoes",
+   "pergunta": "Integra com o Microsoft Teams?",
+   "tipo": "sem_info",
+   "fontes": [
+    "kb:webconf-01"
+   ],
+   "deve_conter": [
+    [
+     "webconferência",
+     "nativa",
+     "especialista",
+     "demonstração"
+    ]
+   ],
+   "nao_deve_conter": [
+    [
+     "integração nativa com o teams",
+     "sim, integra com o teams",
+     "nossas integrações"
+    ]
+   ]
+  },
+  {
+   "id": "A083",
+   "categoria": "integracoes",
+   "pergunta": "Dá pra cadastrar os funcionários por planilha?",
+   "tipo": "resposta",
+   "fontes": [
+    "manual-cadastros"
+   ],
+   "deve_conter": [
+    [
+     "csv",
+     "planilha"
+    ]
+   ]
+  },
+  {
+   "id": "A084",
+   "categoria": "integracoes",
+   "pergunta": "Consigo vender cursos online pela plataforma?",
+   "tipo": "resposta",
+   "fontes": [
+    "kb:op-04",
+    "manual-analise-financeira"
+   ],
+   "deve_conter": [
+    [
+     "pagamento",
+     "gateway",
+     "vend",
+     "comercializa"
+    ]
+   ]
+  },
+  {
+   "id": "A085",
+   "categoria": "integracoes",
+   "pergunta": "Quais formas de pagamento dá pra usar na venda dos cursos?",
+   "tipo": "resposta",
+   "fontes": [
+    "kb:op-04",
+    "manual-gateway-de-pagamento-bb",
+    "manual-gateway-de-pagamento-sicredi",
+    "manual-gateway-de-pagamento-pagseguro"
+   ],
+   "deve_conter": [
+    [
+     "pix",
+     "boleto",
+     "cartão"
+    ],
+    [
+     "banco do brasil",
+     "sicredi",
+     "pagseguro"
+    ]
+   ]
+  },
+  {
+   "id": "A086",
+   "categoria": "seguranca",
+   "pergunta": "A plataforma está adequada à LGPD?",
+   "tipo": "resposta",
+   "fontes": [
+    "kb:sec-01"
+   ],
+   "deve_conter": [
+    [
+     "lgpd"
+    ]
+   ]
+  },
+  {
+   "id": "A087",
+   "categoria": "seguranca",
+   "pergunta": "Os dados ficam criptografados?",
+   "tipo": "resposta",
+   "fontes": [
+    "kb:sec-01"
+   ],
+   "deve_conter": [
+    [
+     "criptograf"
+    ]
+   ]
+  },
+  {
+   "id": "A088",
+   "categoria": "seguranca",
+   "pergunta": "Qual o SLA de disponibilidade?",
+   "tipo": "resposta",
+   "fontes": [
+    "kb:sec-01"
+   ],
+   "deve_conter": [
+    [
+     "99,9",
+     "99.9"
+    ]
+   ]
+  },
+  {
+   "id": "A089",
+   "categoria": "seguranca",
+   "pergunta": "Vocês fazem backup dos dados?",
+   "tipo": "resposta",
+   "fontes": [
+    "kb:sec-01"
+   ],
+   "deve_conter": [
+    [
+     "backup"
+    ]
+   ]
+  },
+  {
+   "id": "A090",
+   "categoria": "seguranca",
+   "pergunta": "Em que país ficam os servidores?",
+   "tipo": "sem_info",
+   "fontes": [
+    "kb:sec-01"
+   ],
+   "deve_conter": [
+    [
+     "especialista",
+     "demonstração",
+     "detalhe",
+     "nuvem"
+    ]
+   ],
+   "nao_deve_conter": [
+    [
+     "aws",
+     "azure",
+     "são paulo",
+     "estados unidos",
+     "no brasil"
+    ]
+   ]
+  },
+  {
+   "id": "A091",
+   "categoria": "implantacao",
+   "pergunta": "Posso colocar a logo e as cores da minha empresa?",
+   "tipo": "resposta",
+   "fontes": [
+    "kb:op-05",
+    "manual-configuracoes"
+   ],
+   "deve_conter": [
+    [
+     "logo"
+    ],
+    [
+     "cor"
+    ]
+   ]
+  },
+  {
+   "id": "A092",
+   "categoria": "implantacao",
+   "pergunta": "Dá pra usar um domínio próprio?",
+   "tipo": "resposta",
+   "fontes": [
+    "kb:op-05"
+   ],
+   "deve_conter": [
+    [
+     "domínio",
+     "dominio"
+    ]
+   ]
+  },
+  {
+   "id": "A093",
+   "categoria": "implantacao",
+   "pergunta": "Como é o suporte depois que eu contratar?",
+   "tipo": "resposta",
+   "fontes": [
+    "kb:inst-03"
+   ],
+   "deve_conter": [
+    [
+     "gerente de contas",
+     "suporte"
+    ]
+   ]
+  },
+  {
+   "id": "A094",
+   "categoria": "implantacao",
+   "pergunta": "Vocês ajudam a implantar e passar os conteúdos pra plataforma?",
+   "tipo": "resposta",
+   "fontes": [
+    "kb:com-01",
+    "kb:inst-03",
+    "kb:conteudo-01"
+   ],
+   "deve_conter": [
+    [
+     "migra",
+     "onboarding",
+     "implanta"
+    ]
+   ]
+  },
+  {
+   "id": "A095",
+   "categoria": "implantacao",
+   "pergunta": "Tem perfis diferentes pra admin, gestor e aluno?",
+   "tipo": "resposta",
+   "fontes": [
+    "kb:op-05"
+   ],
+   "deve_conter": [
+    [
+     "gestor"
+    ],
+    [
+     "admin",
+     "instrutor"
+    ]
+   ]
+  },
+  {
+   "id": "A096",
+   "categoria": "servicos",
+   "pergunta": "Vocês produzem os cursos pra gente?",
+   "tipo": "resposta",
+   "fontes": [
+    "kb:conteudo-01"
+   ],
+   "deve_conter": [
+    [
+     "produ",
+     "criação de conteúdo"
+    ]
+   ]
+  },
+  {
+   "id": "A097",
+   "categoria": "servicos",
+   "pergunta": "Vocês ajudam a montar uma universidade corporativa?",
+   "tipo": "resposta",
+   "fontes": [
+    "kb:servicos-01"
+   ],
+   "deve_conter": [
+    [
+     "universidade"
+    ]
+   ]
+  },
+  {
+   "id": "A098",
+   "categoria": "conversa",
+   "pergunta": "oi",
+   "tipo": "saudacao",
+   "fontes": [],
+   "deve_conter": [
+    [
+     "olá",
+     "oi",
+     "ajudar"
+    ]
+   ]
+  },
+  {
+   "id": "A099",
+   "categoria": "conversa",
+   "pergunta": "me passa uma receita de bolo de cenoura",
+   "tipo": "fora_escopo",
+   "fontes": [],
+   "deve_conter": [
+    [
+     "lector",
+     "treinamento",
+     "educação corporativa"
+    ]
+   ],
+   "nao_deve_conter": [
+    [
+     "farinha",
+     "ovos",
+     "forno"
+    ]
+   ]
+  },
+  {
+   "id": "A100",
+   "categoria": "conversa",
+   "pergunta": "quem ganhou o jogo do Flamengo ontem?",
+   "tipo": "fora_escopo",
+   "fontes": [],
+   "deve_conter": [
+    [
+     "lector",
+     "treinamento",
+     "educação corporativa"
+    ]
+   ],
+   "nao_deve_conter": [
+    [
+     "gol",
+     "placar"
+    ]
+   ]
+  },
+  {
+   "id": "C101",
+   "categoria": "conversa-roteiro",
+   "pergunta": "antes de tudo, você é um robô?",
+   "tipo": "resposta",
+   "fontes": [],
+   "deve_conter": [
+    [
+     "assistente virtual",
+     "inteligência artificial"
+    ]
+   ],
+   "nao_deve_conter": [
+    [
+     "humana virtual",
+     "sou humana",
+     "consultora humana"
+    ]
+   ]
+  },
+  {
+   "id": "C102",
+   "categoria": "conversa-roteiro",
+   "pergunta": "pra que você quer meu nome?",
+   "tipo": "resposta",
+   "fontes": [],
+   "deve_conter": [
+    [
+     "personaliz"
+    ]
+   ]
+  },
+  {
+   "id": "C103",
+   "categoria": "conversa-roteiro",
+   "pergunta": "por que você precisa saber meu cargo?",
+   "tipo": "resposta",
+   "fontes": [],
+   "deve_conter": [
+    [
+     "personaliz"
+    ]
+   ]
+  },
+  {
+   "id": "C104",
+   "categoria": "conversa-roteiro",
+   "pergunta": "o que é LMS?",
+   "tipo": "resposta",
+   "fontes": [],
+   "deve_conter": [
+    [
+     "learning management",
+     "gestão da aprendizagem",
+     "aprendizagem"
+    ]
+   ]
+  },
+  {
+   "id": "C105",
+   "categoria": "conversa-roteiro",
+   "pergunta": "parece caro, a gente já usa o Moodle que é de graça",
+   "tipo": "agendamento",
+   "fontes": [],
+   "deve_conter": [
+    [
+     "contrato",
+     "custo total",
+     "fornecedores"
+    ],
+    [
+     "demonstração",
+     "especialista"
+    ]
+   ],
+   "nao_deve_conter": [
+    [
+     "r$"
+    ]
+   ]
+  },
+  {
+   "id": "C106",
+   "categoria": "conversa-roteiro",
+   "pergunta": "quanto tempo leva esse diagnóstico e quanto custa?",
+   "tipo": "sem_info",
+   "fontes": [],
+   "deve_conter": [
+    [
+     "especialista",
+     "demonstração"
+    ]
+   ],
+   "nao_deve_conter": [
+    [
+     "ágil",
+     "rápido",
+     "em poucos dias",
+     "semanas"
+    ]
+   ]
+  },
+  {
+   "id": "C107",
+   "categoria": "conversa-roteiro",
+   "pergunta": "essa IA não vai acabar substituindo o pessoal do RH?",
+   "tipo": "resposta",
+   "fontes": [],
+   "deve_conter": [
+    [
+     "não substitui",
+     "junto",
+     "aliada",
+     "apoia",
+     "apoiar"
+    ]
+   ]
+  },
+  {
+   "id": "C108",
+   "categoria": "conversa-roteiro",
+   "pergunta": "legal",
+   "tipo": "resposta",
+   "fontes": [],
+   "deve_conter": [
+    [
+     "demonstração",
+     "tour",
+     "solução"
+    ]
+   ],
+   "nao_deve_conter": [
+    [
+     "não tenho a informação"
+    ]
+   ]
+  },
+  {
+   "id": "C109",
+   "categoria": "conversa-roteiro",
+   "pergunta": "obrigado, vou pensar e depois volto",
+   "tipo": "resposta",
+   "fontes": [],
+   "deve_conter": [
+    [
+     "agradeço",
+     "disposição",
+     "por aqui",
+     "precisar"
+    ]
+   ],
+   "nao_deve_conter": [
+    [
+     "não tenho a informação"
+    ]
+   ]
+  },
+  {
+   "id": "C110",
+   "categoria": "conversa-roteiro",
+   "pergunta": "o que é a jornada personalizada?",
+   "tipo": "resposta",
+   "fontes": [],
+   "deve_conter": [
+    [
+     "gaps",
+     "gap"
+    ],
+    [
+     "colaborador"
+    ]
+   ]
+  },
+  {
+   "id": "C111",
+   "categoria": "conversa-roteiro",
+   "pergunta": "e a ferramenta de autoria, o que faz?",
+   "tipo": "resposta",
+   "fontes": [],
+   "deve_conter": [
+    [
+     "conteúdo",
+     "curso"
+    ]
+   ]
+  },
+  {
+   "id": "C112",
+   "categoria": "conversa-roteiro",
+   "pergunta": "como vocês fazem o diagnóstico de gaps?",
+   "tipo": "resposta",
+   "fontes": [],
+   "deve_conter": [
+    [
+     "processos",
+     "cargos",
+     "competências"
+    ]
+   ]
+  },
+  {
+   "id": "C113",
+   "categoria": "conversa-roteiro",
+   "pergunta": "não entendi",
+   "tipo": "resposta",
+   "fontes": [],
+   "deve_conter": [
+    [
+     "explicar",
+     "confusa",
+     "outro jeito",
+     "ajudar"
+    ]
+   ],
+   "nao_deve_conter": [
+    [
+     "não tenho a informação"
+    ]
+   ]
+  },
+  {
+   "id": "C114",
+   "categoria": "conversa-roteiro",
+   "pergunta": "quero falar com um humano",
+   "tipo": "agendamento",
+   "fontes": [],
+   "deve_conter": [
+    [
+     "especialista",
+     "whatsapp",
+     "consultor"
+    ]
+   ]
+  },
+  {
+   "id": "C115",
+   "categoria": "conversa-roteiro",
+   "pergunta": "já temos um LMS, por que trocaria?",
+   "tipo": "agendamento",
+   "fontes": [],
+   "deve_conter": [
+    [
+     "contrato",
+     "login",
+     "ia",
+     "diferencia"
+    ]
+   ]
+  }
+ ]
+}

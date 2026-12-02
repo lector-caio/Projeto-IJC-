@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Módulo SCORM — Conhecendo o Suporte Lector</title>
+<!--
+  Placeholder do pacote SCORM: um pacote real é um .zip com imsmanifest.xml
+  servido pelo LMS. Aqui só simulamos a navegação por telas para a trilha ter
+  um conteúdo do tipo SCORM funcionando no protótipo.
+-->
+<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  *{box-sizing:border-box;}
+  [hidden]{display:none !important;}
+  body{margin:0;font-family:'Source Sans 3',system-ui,sans-serif;background:#f4f6f8;color:#1a1a1a;height:100vh;display:flex;flex-direction:column;}
+  .sc-top{flex:none;display:flex;align-items:center;gap:12px;padding:12px 20px;background:#fff;border-bottom:1px solid #e3e6ea;}
+  .sc-badge{font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#B45309;background:#FEF8EC;border-radius:4px;padding:4px 8px;}
+  .sc-name{font-size:14px;font-weight:700;}
+  .sc-count{margin-left:auto;font-size:12px;color:#6b7280;}
+  .sc-bar{flex:none;height:4px;background:#e3e6ea;}
+  .sc-bar i{display:block;height:100%;background:#E87722;transition:width .3s ease;}
+  .sc-stage{flex:1;min-height:0;overflow-y:auto;display:flex;align-items:center;justify-content:center;padding:32px 24px;}
+  .sc-card{width:min(620px,100%);background:#fff;border:1px solid #e3e6ea;border-radius:8px;padding:32px;box-shadow:0 1px 3px rgba(0,0,0,.06);}
+  .sc-step{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#E87722;}
+  .sc-card h2{margin:8px 0 14px;font-size:24px;line-height:1.2;color:#1C4B82;}
+  .sc-card p{margin:0 0 12px;font-size:15px;line-height:1.6;color:#333;}
+  .sc-card ul{margin:0;padding-left:20px;font-size:15px;line-height:1.7;color:#333;}
+  .sc-nav{flex:none;display:flex;justify-content:space-between;gap:12px;padding:14px 20px calc(14px + env(safe-area-inset-bottom));background:#fff;border-top:1px solid #e3e6ea;}
+  .sc-btn{height:38px;padding:0 18px;border:0;border-radius:19px;background:#E87722;color:#fff;font-family:inherit;font-size:14px;font-weight:700;cursor:pointer;}
+  .sc-btn:hover{background:#c9610f;}
+  .sc-btn.ghost{background:#fff;color:#E87722;border:1px solid #E87722;}
+  .sc-btn:disabled{opacity:.35;cursor:default;}
+  .sc-done{color:#1a7f4b;font-weight:700;font-size:14px;display:flex;align-items:center;}
+</style>
+</head>
+<body>
+  <div class="sc-top">
+    <span class="sc-badge">SCORM</span>
+    <span class="sc-name">Conhecendo o Suporte Lector</span>
+    <span class="sc-count" id="scCount"></span>
+  </div>
+  <div class="sc-bar"><i id="scBar" style="width:0"></i></div>
+
+  <div class="sc-stage">
+    <div class="sc-card">
+      <div class="sc-step" id="scStep"></div>
+      <h2 id="scTitle"></h2>
+      <div id="scBody"></div>
+    </div>
+  </div>
+
+  <div class="sc-nav">
+    <button class="sc-btn ghost" type="button" id="scPrev">Anterior</button>
+    <span class="sc-done" id="scDone" hidden>Módulo concluído ✓</span>
+    <button class="sc-btn" type="button" id="scNext">Próximo</button>
+  </div>
+
+<script>
+(function(){
+  var TELAS = [
+    { titulo:'Quem somos', corpo:'<p>O Suporte Lector é o time responsável por atender clientes que usam a plataforma no dia a dia — desde dúvidas de navegação até a resolução de incidentes.</p><p>Este módulo apresenta a rotina do time, os canais de atendimento e o que se espera de você nas primeiras semanas.</p>' },
+    { titulo:'Canais de atendimento', corpo:'<p>Os chamados chegam por três canais:</p><ul><li><strong>Portal</strong> — abertura direta pelo cliente, é o canal principal;</li><li><strong>E-mail</strong> — vira chamado automaticamente;</li><li><strong>Telefone</strong> — registrado pelo atendente durante a ligação.</li></ul>' },
+    { titulo:'A rotina do time', corpo:'<p>O dia começa com a triagem da fila: chamados novos são classificados por tipo e prioridade antes de qualquer resposta.</p><p>Chamados que passam do prazo do primeiro nível são escalonados — sempre com o registro do que já foi tentado.</p>' },
+    { titulo:'Próximos passos', corpo:'<p>Você concluiu a apresentação do time. Siga para os próximos conteúdos da trilha para conhecer a plataforma e o processo de chamados em detalhe.</p>' }
+  ];
+  var i = 0;
+  var elStep = document.getElementById('scStep'), elTitle = document.getElementById('scTitle'),
+      elBody = document.getElementById('scBody'), elCount = document.getElementById('scCount'),
+      elBar = document.getElementById('scBar'), elPrev = document.getElementById('scPrev'),
+      elNext = document.getElementById('scNext'), elDone = document.getElementById('scDone');
+
+  function render(){
+    var t = TELAS[i];
+    elStep.textContent = 'Tela ' + (i+1) + ' de ' + TELAS.length;
+    elTitle.textContent = t.titulo;
+    elBody.innerHTML = t.corpo;
+    elCount.textContent = (i+1) + '/' + TELAS.length;
+    elBar.style.width = ((i+1)/TELAS.length*100) + '%';
+    elPrev.disabled = i === 0;
+    var ultima = i === TELAS.length - 1;
+    elNext.hidden = ultima;
+    elDone.hidden = !ultima;
+  }
+  elPrev.addEventListener('click', function(){ if(i > 0){ i--; render(); } });
+  elNext.addEventListener('click', function(){ if(i < TELAS.length - 1){ i++; render(); } });
+  render();
+})();
+</script>
+</body>
+</html>

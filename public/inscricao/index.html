@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<link rel="icon" href="/favicon.ico" sizes="any" />
+<title>Lector Live — Inscrições</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  --brand: #E87722;
+  --brand-dark: #C4611A;
+  --brand-light: #FDF0E6;
+  --teal: #1B8CA6;
+  --green: #5BAD72;
+  --navy: #1C4B82;
+  --text-primary: #1A1A1A;
+  --text-secondary: #444444;
+  --text-muted: #666666;
+  --border: #E0E0E0;
+  --bg: #FFFFFF;
+  --font: 'Source Sans 3', 'Source Sans Pro', 'Segoe UI', system-ui, sans-serif;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --shadow-sm: 0 1px 3px rgba(0,0,0,0.08);
+  --shadow-md: 0 4px 12px rgba(0,0,0,0.10);
+  --shadow-lg: 0 12px 32px rgba(0,0,0,0.12);
+}
+body {
+  font-family: var(--font);
+  color: var(--text-primary);
+  background: linear-gradient(135deg, #F0F2F5 0%, #FDF0E6 100%);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  -webkit-font-smoothing: antialiased;
+}
+header {
+  padding: 24px 32px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+header img { height: 32px; }
+main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 32px 24px 64px;
+}
+.hero { text-align: center; max-width: 640px; margin-bottom: 48px; }
+.hero h1 {
+  font-size: 36px;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 12px;
+  letter-spacing: -0.02em;
+}
+.hero p {
+  font-size: 17px;
+  color: var(--text-secondary);
+  line-height: 1.5;
+}
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 24px;
+  width: 100%;
+  max-width: 880px;
+}
+.card {
+  background: var(--bg);
+  border-radius: var(--radius-lg);
+  padding: 32px;
+  text-decoration: none;
+  color: inherit;
+  box-shadow: var(--shadow-sm);
+  border: 1px solid var(--border);
+  transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-lg);
+  border-color: var(--brand);
+}
+.card-icon {
+  width: 56px;
+  height: 56px;
+  border-radius: var(--radius-md);
+  background: var(--brand-light);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--brand);
+}
+.card h2 {
+  font-size: 20px;
+  font-weight: 600;
+}
+.card p {
+  font-size: 15px;
+  color: var(--text-muted);
+  line-height: 1.5;
+  flex: 1;
+}
+.card-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--brand);
+  margin-top: 8px;
+}
+.card:hover .card-cta { color: var(--brand-dark); }
+footer {
+  text-align: center;
+  padding: 24px;
+  font-size: 13px;
+  color: var(--text-muted);
+}
+</style>
+</head>
+<body>
+<main>
+  <div class="hero">
+    <h1>Inscrições Lector Live</h1>
+    <p>Inscrição direta abre o conteúdo na hora. Os cenários de aprovação ficam em telas próprias.</p>
+  </div>
+  <div class="cards">
+    <a class="card" href="Inscricao%20Treinamento.html">
+      <div class="card-icon">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+      </div>
+      <h2>Inscrição em Treinamento</h2>
+      <p>Turmas gratuitas e sem aprovação. Ao confirmar, o treinamento abre na hora.</p>
+      <span class="card-cta">Acessar formulário →</span>
+    </a>
+    <a class="card" href="Inscricao%20Trilha.html">
+      <div class="card-icon">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M3 12h18M3 18h18"/><circle cx="6" cy="6" r="1.5" fill="currentColor"/><circle cx="12" cy="12" r="1.5" fill="currentColor"/><circle cx="18" cy="18" r="1.5" fill="currentColor"/></svg>
+      </div>
+      <h2>Inscrição em Trilha</h2>
+      <p>Turmas gratuitas e sem aprovação. Ao confirmar, a trilha abre na hora.</p>
+      <span class="card-cta">Acessar formulário →</span>
+    </a>
+    <a class="card" href="Aprovacao%20Treinamento.html">
+      <div class="card-icon" style="background:#E4EBF5;color:#1C4B82">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+      </div>
+      <h2>Aprovações — Treinamento</h2>
+      <p>Turmas com aprovação do gestor, pagamento, campos personalizados e recusa.</p>
+      <span class="card-cta">Ver cenários →</span>
+    </a>
+    <a class="card" href="Aprovacao%20Trilha.html">
+      <div class="card-icon" style="background:#E4EBF5;color:#1C4B82">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+      </div>
+      <h2>Aprovações — Trilha</h2>
+      <p>Turmas com aprovação do gestor, pagamento, campos personalizados e recusa.</p>
+      <span class="card-cta">Ver cenários →</span>
+    </a>
+  </div>
+</main>
+<footer>© Lector Live</footer>
+
+<!-- navegacao entre telas do prototipo -->
+<script src="/nav-lector.js"></script>
+<script>
+  NavLector.navbar();
+</script>
+</body>
+</html>

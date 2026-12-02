@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 300" width="100%" height="100%">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f8fafc"/>
+      <stop offset="100%" stop-color="#f1f5f9"/>
+    </linearGradient>
+    <linearGradient id="caseGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1e293b"/>
+      <stop offset="100%" stop-color="#0f172a"/>
+    </linearGradient>
+    <linearGradient id="glowGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.8"/>
+      <stop offset="100%" stop-color="#0284c7" stop-opacity="0.2"/>
+    </linearGradient>
+    <filter id="dropShadow" x="-10%" y="-10%" width="120%" height="130%">
+      <feDropShadow dx="0" dy="12" stdDeviation="12" flood-color="#0f172a" flood-opacity="0.18"/>
+    </filter>
+  </defs>
+  <rect width="300" height="300" rx="20" fill="url(#bgGrad)"/>
+  <!-- Case do fone -->
+  <g filter="url(#dropShadow)">
+    <rect x="85" y="80" width="130" height="140" rx="36" fill="url(#caseGrad)"/>
+    <!-- Linha de abertura -->
+    <path d="M 85 135 Q 150 145 215 135" stroke="#334155" stroke-width="2" fill="none"/>
+    <!-- LED indicador -->
+    <circle cx="150" cy="165" r="4" fill="#38bdf8"/>
+    <circle cx="150" cy="165" r="8" fill="url(#glowGrad)"/>
+  </g>
+  <!-- Fone esquerdo saindo -->
+  <g filter="url(#dropShadow)">
+    <ellipse cx="65" cy="110" rx="16" ry="20" fill="#334155"/>
+    <rect x="61" y="115" width="8" height="32" rx="4" fill="#1e293b"/>
+    <circle cx="65" cy="106" r="6" fill="#ff7a1a"/>
+  </g>
+  <!-- Fone direito saindo -->
+  <g filter="url(#dropShadow)">
+    <ellipse cx="235" cy="110" rx="16" ry="20" fill="#334155"/>
+    <rect x="231" y="115" width="8" height="32" rx="4" fill="#1e293b"/>
+    <circle cx="235" cy="106" r="6" fill="#ff7a1a"/>
+  </g>
+</svg>

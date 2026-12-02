@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 300" width="100%" height="100%">
+  <defs>
+    <linearGradient id="uberGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#000000"/>
+      <stop offset="100%" stop-color="#1c1917"/>
+    </linearGradient>
+    <filter id="cardShadow" x="-10%" y="-10%" width="120%" height="130%">
+      <feDropShadow dx="0" dy="12" stdDeviation="12" flood-color="#000" flood-opacity="0.25"/>
+    </filter>
+  </defs>
+  <rect width="300" height="300" rx="20" fill="#f8fafc"/>
+  <g filter="url(#cardShadow)">
+    <rect x="45" y="75" width="210" height="150" rx="16" fill="url(#uberGrad)"/>
+    <!-- Uber Logo -->
+    <text x="75" y="125" font-family="system-ui, sans-serif" font-weight="700" font-size="28" fill="#ffffff" letter-spacing="-0.5">Uber</text>
+    <text x="75" y="150" font-family="system-ui, sans-serif" font-weight="600" font-size="12" fill="#a8a29e">GIFT CARD</text>
+    <!-- Valor -->
+    <rect x="75" y="175" width="80" height="30" rx="6" fill="#292524"/>
+    <text x="115" y="195" text-anchor="middle" font-family="system-ui, sans-serif" font-weight="800" font-size="15" fill="#ffffff">R$ 50</text>
+  </g>
+</svg>

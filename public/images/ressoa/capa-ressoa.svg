@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675">
+  <rect width="1200" height="675" fill="#F4ECDF"/>
+  <g fill="none" stroke="#D7192A" stroke-opacity=".35" stroke-width="2"><circle cx="600" cy="330" r="120"/><circle cx="600" cy="330" r="220"/><circle cx="600" cy="330" r="330"/><circle cx="600" cy="330" r="450"/></g>
+  <g font-family="Anton, Impact, sans-serif" font-size="290" text-anchor="middle">
+    <text x="612" y="432" fill="#700B13">RESSOA</text><text x="608" y="428" fill="#8E0E18">RESSOA</text><text x="604" y="424" fill="#A9101E">RESSOA</text><text x="600" y="420" fill="#D7192A">RESSOA</text>
+  </g>
+  <text x="600" y="540" text-anchor="middle" font-family="Instrument Serif, Georgia, serif" font-style="italic" font-size="52" fill="#15110F">Fale para ficar.</text>
+  <rect x="0" y="615" width="1200" height="60" fill="#15110F"/>
+  <text x="600" y="655" text-anchor="middle" font-family="Inter, sans-serif" font-weight="700" letter-spacing="10" font-size="20" fill="#F4ECDF">COMUNICAÇÃO · PERSUASÃO · INFLUÊNCIA</text>
+</svg>

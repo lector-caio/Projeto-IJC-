@@ -1,0 +1,224 @@
+{
+ "descricao": "30 mensagens de topo e meio de funil (2026-09-18) usadas para alimentar o modo sem API.",
+ "casos": [
+  {
+   "id": "F01",
+   "pergunta": "meus funcionários não terminam os treinamentos, o que eu faço?",
+   "faq": [
+    "engajamento-treinamentos"
+   ]
+  },
+  {
+   "id": "F02",
+   "pergunta": "temos treinamento espalhado em pasta, youtube e planilha, é uma bagunça",
+   "faq": [
+    "problemas-que-resolve"
+   ]
+  },
+  {
+   "id": "F03",
+   "pergunta": "vale a pena investir em educação corporativa?",
+   "faq": [
+    "por-que-investir"
+   ]
+  },
+  {
+   "id": "F04",
+   "pergunta": "perdemos muito conhecimento quando um funcionário antigo sai da empresa",
+   "faq": [
+    "gestao-conhecimento"
+   ]
+  },
+  {
+   "id": "F05",
+   "pergunta": "demoro semanas pra criar um treinamento novo",
+   "faq": [
+    "ia"
+   ]
+  },
+  {
+   "id": "F06",
+   "pergunta": "como saber se o treinamento tá dando resultado?",
+   "faq": [
+    "resultados-roi"
+   ]
+  },
+  {
+   "id": "F07",
+   "pergunta": "nossa equipe é metade remota, como treinar todo mundo junto?",
+   "faq": [
+    "remoto-hibrido"
+   ]
+  },
+  {
+   "id": "F08",
+   "pergunta": "o que é uma plataforma de educação corporativa?",
+   "faq": [
+    "sobre-lector",
+    "o-que-e-lms"
+   ]
+  },
+  {
+   "id": "F09",
+   "pergunta": "hoje a gente faz tudo presencial, faz sentido ir pro online?",
+   "faq": [
+    "remoto-hibrido"
+   ]
+  },
+  {
+   "id": "F10",
+   "pergunta": "tenho dificuldade de provar pra auditoria que o pessoal foi treinado",
+   "faq": [
+    "auditoria-seguranca"
+   ]
+  },
+  {
+   "id": "F11",
+   "pergunta": "novos vendedores demoram muito pra começar a vender",
+   "faq": [
+    "copiloto-vendas"
+   ]
+  },
+  {
+   "id": "F12",
+   "pergunta": "não sei quais são as maiores lacunas de conhecimento do meu time",
+   "faq": [
+    "gaps",
+    "diagnostico-gaps"
+   ]
+  },
+  {
+   "id": "F13",
+   "pergunta": "o pessoal acha treinamento chato",
+   "faq": [
+    "engajamento-treinamentos"
+   ]
+  },
+  {
+   "id": "F14",
+   "pergunta": "uso várias ferramentas diferentes pra treinar e pagar isso tudo tá caro",
+   "faq": [
+    "problemas-que-resolve"
+   ]
+  },
+  {
+   "id": "F15",
+   "pergunta": "como reter o conhecimento dos especialistas da empresa?",
+   "faq": [
+    "gestao-conhecimento"
+   ]
+  },
+  {
+   "id": "F16",
+   "pergunta": "quais os benefícios de usar a lector?",
+   "faq": [
+    "problemas-que-resolve",
+    "diferenciais"
+   ]
+  },
+  {
+   "id": "F17",
+   "pergunta": "qual o retorno sobre o investimento?",
+   "faq": [
+    "resultados-roi"
+   ]
+  },
+  {
+   "id": "F18",
+   "pergunta": "serve pra qual tipo de empresa?",
+   "faq": [
+    "clientes-referencia",
+    "porte-empresa"
+   ]
+  },
+  {
+   "id": "F19",
+   "pergunta": "tem clientes da área da saúde?",
+   "faq": [
+    "clientes-referencia"
+   ]
+  },
+  {
+   "id": "F20",
+   "pergunta": "como outras empresas usam a plataforma?",
+   "faq": [
+    "clientes-referencia"
+   ]
+  },
+  {
+   "id": "F21",
+   "pergunta": "por que a lector e não montar tudo com ferramentas gratuitas?",
+   "faq": [
+    "objecao-preco",
+    "diferenciais"
+   ]
+  },
+  {
+   "id": "F22",
+   "pergunta": "o que diferencia a ia de vocês?",
+   "faq": [
+    "diferenciais",
+    "ia"
+   ]
+  },
+  {
+   "id": "F23",
+   "pergunta": "em quanto tempo eu vejo resultado?",
+   "faq": [
+    "resultados-roi"
+   ]
+  },
+  {
+   "id": "F24",
+   "pergunta": "dá pra medir o impacto dos treinamentos nos resultados da empresa?",
+   "faq": [
+    "resultados-roi"
+   ]
+  },
+  {
+   "id": "F25",
+   "pergunta": "quais problemas a plataforma resolve?",
+   "faq": [
+    "problemas-que-resolve"
+   ]
+  },
+  {
+   "id": "F26",
+   "pergunta": "preciso convencer minha diretoria, quais os argumentos?",
+   "faq": [
+    "resultados-roi",
+    "problemas-que-resolve"
+   ]
+  },
+  {
+   "id": "F27",
+   "pergunta": "como a lector ajuda no engajamento dos colaboradores?",
+   "faq": [
+    "engajamento-treinamentos",
+    "gamificacao"
+   ]
+  },
+  {
+   "id": "F28",
+   "pergunta": "vocês têm algum case de sucesso?",
+   "faq": [
+    "clientes-referencia"
+   ]
+  },
+  {
+   "id": "F29",
+   "pergunta": "a plataforma ajuda empresas com equipes em várias cidades?",
+   "faq": [
+    "remoto-hibrido",
+    "vitrines"
+   ]
+  },
+  {
+   "id": "F30",
+   "pergunta": "qual o primeiro passo pra implantar educação corporativa na empresa?",
+   "faq": [
+    "processo-contratacao"
+   ]
+  }
+ ]
+}

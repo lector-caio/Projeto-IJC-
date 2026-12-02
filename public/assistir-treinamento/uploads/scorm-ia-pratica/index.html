@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SCORM 1 — IA na Prática: Aplicações nos Negócios</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --orange:#E87722; --orange-dark:#C4611A; --orange-subtle:#FDF0E6;
+    --teal:#1B8CA6; --teal-light:#E4F4F8;
+    --green:#3D8A52; --green-light:#EAF6EE;
+    --navy:#1C4B82; --navy-light:#E4EBF5;
+    --n100:#F5F5F5; --n200:#EBEBEB; --n300:#E0E0E0; --n500:#999; --n600:#666;
+    --ink:#1A1A1A;
+    --sans:'Source Sans 3','Segoe UI',system-ui,sans-serif;
+  }
+  *{box-sizing:border-box;}
+  html,body{height:100%;}
+  body{margin:0;font-family:var(--sans);color:var(--ink);background:#fff;display:flex;flex-direction:column;}
+
+  .scorm-head{flex:none;padding:14px 20px 12px;border-bottom:1px solid var(--n300);background:#fff;}
+  .scorm-kicker{display:flex;align-items:center;gap:8px;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--navy);}
+  .scorm-kicker::before{content:"";width:8px;height:8px;border-radius:2px;background:var(--navy);}
+  .scorm-title{margin:4px 0 0;font-size:17px;font-weight:700;}
+  .scorm-progress{display:flex;align-items:center;gap:10px;margin-top:10px;}
+  .scorm-bar{flex:1;height:6px;border-radius:3px;background:var(--n200);overflow:hidden;}
+  .scorm-bar i{display:block;height:100%;width:0;border-radius:3px;background:var(--orange);transition:width .3s ease;}
+  .scorm-step{font-size:12px;font-weight:600;color:var(--n600);white-space:nowrap;}
+
+  .scorm-body{flex:1;min-height:0;overflow:auto;padding:22px 20px;}
+  .slide{max-width:660px;margin:0 auto;display:none;}
+  .slide.active{display:block;}
+  .slide h2{margin:0 0 10px;font-size:20px;font-weight:700;color:var(--navy);}
+  .slide p{margin:0 0 14px;font-size:15px;line-height:1.55;color:#333;}
+  .slide ul{margin:0 0 14px;padding-left:20px;font-size:15px;line-height:1.6;color:#333;}
+  .slide li{margin-bottom:6px;}
+  .callout{display:flex;gap:12px;padding:14px 16px;border-radius:8px;background:var(--teal-light);border-left:3px solid var(--teal);font-size:14px;line-height:1.5;margin-bottom:16px;}
+  .callout b{display:block;margin-bottom:2px;}
+  .cover{display:flex;align-items:center;justify-content:center;height:132px;margin-bottom:18px;border-radius:10px;background:linear-gradient(135deg,var(--navy) 0%,#2f6fae 100%);color:#fff;font-size:15px;font-weight:600;letter-spacing:.02em;}
+
+  .quiz-opt{display:flex;align-items:flex-start;gap:10px;width:100%;text-align:left;margin-bottom:8px;padding:12px 14px;border:1px solid var(--n300);border-radius:8px;background:#fff;font-family:var(--sans);font-size:14.5px;color:var(--ink);cursor:pointer;transition:border-color .15s,background .15s;}
+  .quiz-opt:hover{border-color:var(--orange);background:var(--orange-subtle);}
+  .quiz-opt.correct{border-color:var(--green);background:var(--green-light);}
+  .quiz-opt.wrong{border-color:#c0392b;background:#fdecea;}
+  .quiz-opt .mark{flex:none;width:20px;height:20px;border-radius:50%;border:1px solid var(--n300);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;color:var(--n600);background:#fff;}
+  .quiz-fb{margin-top:10px;font-size:14px;font-weight:600;min-height:20px;}
+  .quiz-fb.ok{color:var(--green);}
+  .quiz-fb.no{color:#c0392b;}
+
+  .map-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:20px 0;}
+  .map-item{border:1px solid var(--n300);padding:14px;border-radius:8px;background:var(--n100);}
+  .map-item b{display:block;margin-bottom:4px;color:var(--navy);font-size:14px;}
+  .map-item span{font-size:12.5px;color:var(--n600);}
+
+  .done{text-align:center;padding-top:16px;}
+  .done .badge{width:64px;height:64px;margin:0 auto 14px;border-radius:50%;background:var(--green-light);color:var(--green);display:flex;align-items:center;justify-content:center;font-size:30px;font-weight:700;}
+  .done h2{margin-bottom:6px;}
+
+  .scorm-foot{flex:none;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 20px;border-top:1px solid var(--n300);background:#fff;}
+  .btn{height:38px;padding:0 18px;border-radius:19px;border:1px solid var(--n300);background:#fff;color:var(--n600);font-family:var(--sans);font-size:13.5px;font-weight:700;cursor:pointer;}
+  .btn:hover:not(:disabled){border-color:var(--orange);color:var(--orange-dark);}
+  .btn:disabled{opacity:.45;cursor:not-allowed;}
+  .btn.primary{border:0;background:var(--orange);color:#fff;box-shadow:0 2px 5px rgba(232,119,34,.28);}
+  .btn.primary:hover:not(:disabled){background:var(--orange-dark);color:#fff;}
+</style>
+</head>
+<body>
+
+<header class="scorm-head">
+  <div class="scorm-kicker">Módulo Interativo SCORM</div>
+  <h1 class="scorm-title">IA na Prática: Aplicações nos Negócios</h1>
+  <div class="scorm-progress">
+    <div class="scorm-bar"><i id="bar"></i></div>
+    <span class="scorm-step" id="step">Tela 1 de 6</span>
+  </div>
+</header>
+
+<main class="scorm-body">
+  <!-- Slide 1: Intro -->
+  <section class="slide active" data-slide>
+    <div class="cover">Jornada Interativa · 10 min</div>
+    <h2>Diagnóstico de IA na Empresa Fictícia</h2>
+    <p>Você foi contratado para mapear oportunidades de Inteligência Artificial em uma empresa em crescimento. Ao longo desta simulação, você passará por 4 departamentos com desafios reais:</p>
+    <ul>
+      <li><strong>Atendimento:</strong> Equipe sobrecarregada com dúvidas repetitivas.</li>
+      <li><strong>Marketing:</strong> Lentidão na produção de criativos e campanhas.</li>
+      <li><strong>Vendas:</strong> Alto volume de contatos e baixa qualificação comercial.</li>
+      <li><strong>Gestão:</strong> Excesso de dados brutos e lentidão na tomada de decisão.</li>
+    </ul>
+    <div class="callout">
+      <div><b>Objetivo</b>Escolha a melhor intervenção de IA para cada setor e desbloqueie o Mapa de Oportunidades final.</div>
+    </div>
+  </section>
+
+  <!-- Slide 2: Atendimento -->
+  <section class="slide" data-slide>
+    <h2>Cenário 1 — Atendimento ao Cliente</h2>
+    <p><strong>Problema:</strong> A equipe de suporte perde 4 horas por dia respondendo as mesmas 15 perguntas sobre notas fiscais e prazos de entrega.</p>
+    <p>Qual é a solução mais eficiente com Inteligência Artificial?</p>
+    <button class="quiz-opt" data-correct="false" onclick="handleOpt(this, 'Contratar mais 5 pessoas aumenta o custo sem resolver a causa raiz.')">
+      <span class="mark">A</span> Contratar mais atendentes para atender em regime de escala.
+    </button>
+    <button class="quiz-opt" data-correct="true" onclick="handleOpt(this, 'Excelente! O agente inteligente atende 24/7 de forma personalizada, liberando os analistas para casos complexos.')">
+      <span class="mark">B</span> Implementar um Chatbot inteligente com IA e base de conhecimento da empresa.
+    </button>
+    <button class="quiz-opt" data-correct="false" onclick="handleOpt(this, 'Desativar o atendimento causa frustração imediata aos clientes.')">
+      <span class="mark">C</span> Desativar o suporte em tempo real e responder apenas semanalmente.
+    </button>
+    <div class="quiz-fb" id="fb2"></div>
+  </section>
+
+  <!-- Slide 3: Marketing -->
+  <section class="slide" data-slide>
+    <h2>Cenário 2 — Marketing & Comunicação</h2>
+    <p><strong>Problema:</strong> A empresa precisa lançar 20 variações de campanhas por semana, mas o time criativo demora dias em cada redação.</p>
+    <p>Como a IA pode acelerar a operação?</p>
+    <button class="quiz-opt" data-correct="true" onclick="handleOpt(this, 'Perfeito! A IA generativa acelera a ideação e os testes em escala, com curadoria final do time criativo.')">
+      <span class="mark">A</span> Usar IA Generativa para gerar rascunhos, testes A/B de copywriting e sugestões de criativos.
+    </button>
+    <button class="quiz-opt" data-correct="false" onclick="handleOpt(this, 'Repetir campanhas antigas desgasta a marca com o público.')">
+      <span class="mark">B</span> Reutilizar as mesmas peças do ano anterior sem modificações.
+    </button>
+    <button class="quiz-opt" data-correct="false" onclick="handleOpt(this, 'Proibir IA reduz a competitividade da empresa.')">
+      <span class="mark">C</span> Proibir o uso de ferramentas de IA para manter o processo 100% manual.
+    </button>
+    <div class="quiz-fb" id="fb3"></div>
+  </section>
+
+  <!-- Slide 4: Vendas -->
+  <section class="slide" data-slide>
+    <h2>Cenário 3 — Vendas & Qualificação</h2>
+    <p><strong>Problema:</strong> O time comercial recebe 3.000 contatos por mês, mas os vendedores perdem tempo ligando para leads desqualificados.</p>
+    <p>Qual solução resolve o gargalo?</p>
+    <button class="quiz-opt" data-correct="false" onclick="handleOpt(this, 'Ligar aleatoriamente gera exaustão e baixíssima conversão.')">
+      <span class="mark">A</span> Fazer os vendedores ligarem aleatoriamente para todos os números.
+    </button>
+    <button class="quiz-opt" data-correct="true" onclick="handleOpt(this, 'Correto! Modelos de Machine Learning priorizam os clientes com maior propensão de compra.')">
+      <span class="mark">B</span> Adotar Lead Scoring preditivo com Machine Learning para ranquear os contatos.
+    </button>
+    <button class="quiz-opt" data-correct="false" onclick="handleOpt(this, 'Descartar sem critério faz a empresa perder clientes lucrativos.')">
+      <span class="mark">C</span> Descartar todos os contatos que não forem grandes corporações.
+    </button>
+    <div class="quiz-fb" id="fb4"></div>
+  </section>
+
+  <!-- Slide 5: Gestão -->
+  <section class="slide" data-slide>
+    <h2>Cenário 4 — Gestão & Tomada de Decisão</h2>
+    <p><strong>Problema:</strong> A diretoria possui centenas de relatórios dispersos e demora semanas para identificar tendências de mercado e custos.</p>
+    <p>Qual abordagem gera inteligência estratégica?</p>
+    <button class="quiz-opt" data-correct="true" onclick="handleOpt(this, 'Excelente! Decisões passam a ser tomadas em tempo real com base em evidências consolidadas.')">
+      <span class="mark">A</span> Integrar os dados com um Copiloto Analítico de IA que responde perguntas em linguagem natural.
+    </button>
+    <button class="quiz-opt" data-correct="false" onclick="handleOpt(this, 'Imprimir tudo é lento, caro e propenso a erros humanos.')">
+      <span class="mark">B</span> Imprimir todos os relatórios em papel para leitura individual.
+    </button>
+    <button class="quiz-opt" data-correct="false" onclick="handleOpt(this, 'Decidir por intuição sem dados gera alto risco financeiro.')">
+      <span class="mark">C</span> Decidir apenas por intuição sem consultar os números históricos.
+    </button>
+    <div class="quiz-fb" id="fb5"></div>
+  </section>
+
+  <!-- Slide 6: Mapa de Oportunidades -->
+  <section class="slide" data-slide>
+    <div class="done">
+      <div class="badge">✓</div>
+      <h2>Mapa de Oportunidades Desbloqueado!</h2>
+      <p>Você identificou com sucesso os 5 pilares onde a IA gera maior valor nos negócios:</p>
+      
+      <div class="map-grid">
+        <div class="map-item">
+          <b>🔄 Processos Repetitivos</b>
+          <span>Dúvidas frequentes e tarefas de rotina padronizadas.</span>
+        </div>
+        <div class="map-item">
+          <b>⏳ Atividades Demoradas</b>
+          <span>Geração de rascunhos, sínteses e criação de campanhas.</span>
+        </div>
+        <div class="map-item">
+          <b>📊 Grande Volume de Dados</b>
+          <span>Classificação de milhares de contatos e análises.</span>
+        </div>
+        <div class="map-item">
+          <b>❌ Processos com Erros</b>
+          <span>Conferência de dados, digitação e conformidade.</span>
+        </div>
+        <div class="map-item" style="grid-column: span 2;">
+          <b>🎯 Personalização em Escala</b>
+          <span>Recomendações e comunicações adaptadas a cada cliente.</span>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="scorm-foot">
+  <button class="btn" id="btnPrev" onclick="prevSlide()" disabled>Voltar</button>
+  <button class="btn primary" id="btnNext" onclick="nextSlide()">Avançar</button>
+</footer>
+
+<script>
+  let cur = 0;
+  const slides = document.querySelectorAll('[data-slide]');
+  const total = slides.length;
+  const bar = document.getElementById('bar');
+  const step = document.getElementById('step');
+  const btnPrev = document.getElementById('btnPrev');
+  const btnNext = document.getElementById('btnNext');
+
+  function updateUI(){
+    slides.forEach((s,i)=>s.classList.toggle('active', i===cur));
+    bar.style.width = ((cur+1)/total*100)+'%';
+    step.textContent = 'Tela '+(cur+1)+' de '+total;
+    btnPrev.disabled = cur === 0;
+    btnNext.textContent = cur === total-1 ? 'Concluir' : 'Avançar';
+  }
+
+  function handleOpt(btn, msg){
+    const parent = btn.parentElement;
+    parent.querySelectorAll('.quiz-opt').forEach(b=>{
+      b.classList.remove('correct','wrong');
+    });
+    const isOk = btn.getAttribute('data-correct') === 'true';
+    btn.classList.add(isOk ? 'correct' : 'wrong');
+    const fb = parent.querySelector('.quiz-fb');
+    if(fb){
+      fb.className = 'quiz-fb ' + (isOk ? 'ok' : 'no');
+      fb.textContent = msg;
+    }
+  }
+
+  function nextSlide(){
+    if(cur < total-1){
+      cur++;
+      updateUI();
+    } else {
+      alert('Parabéns! Módulo SCORM 1 concluído com sucesso!');
+    }
+  }
+
+  function prevSlide(){
+    if(cur > 0){
+      cur--;
+      updateUI();
+    }
+  }
+
+  updateUI();
+</script>
+</body>
+</html>

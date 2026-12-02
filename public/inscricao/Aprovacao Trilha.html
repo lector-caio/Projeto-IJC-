@@ -1,0 +1,1205 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<link rel="icon" href="/favicon.ico" sizes="any" />
+<title>Aprovações — Trilha — Lector Live</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+<script src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+<script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+<script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+<link rel="stylesheet" href="assets/lector-icons/css/lector-icons.css"/>
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  --brand: #E87722;
+  --brand-dark: #C4611A;
+  --brand-light: #FDF0E6;
+  --teal: #1B8CA6;
+  --green: #5BAD72;
+  --navy: #1C4B82;
+  --text-primary: #1A1A1A;
+  --text-secondary: #444444;
+  --text-muted: #666666;
+  --text-placeholder: #999999;
+  --border: #E0E0E0;
+  --border-subtle: #EBEBEB;
+  --bg: #FFFFFF;
+  --bg-subtle: #F5F5F5;
+  --success: #4CAF50;
+  --danger: #E53935;
+  --warning: #F59E0B;
+  --font: 'Source Sans 3', 'Source Sans Pro', 'Segoe UI', system-ui, sans-serif;
+  --shadow-sm: 0 1px 3px rgba(0,0,0,0.08);
+  --shadow-md: 0 4px 12px rgba(0,0,0,0.10);
+  --shadow-lg: 0 8px 24px rgba(0,0,0,0.12);
+}
+body { font-family: var(--font); font-size: 14px; color: var(--text-primary); background: #F0F2F5; -webkit-font-smoothing: antialiased; }
+::-webkit-scrollbar { width: 4px; height: 4px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: #D1D5DB; border-radius: 4px; }
+::-webkit-scrollbar-thumb:hover { background: #9CA3AF; }
+button { font-family: var(--font); }
+input, textarea { font-family: var(--font); }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes slideUp { from { opacity: 0; transform: translateY(16px) scale(0.98); } to { opacity: 1; transform: translateY(0) scale(1); } }
+@keyframes expandDown { from { opacity: 0; max-height: 0; } to { opacity: 1; max-height: 400px; } }
+
+/* ── MOBILE STYLES (≤ 639px) ────────────────────────────────── */
+/* Com a navbar global no topo, o usuário já aparece nela. */
+body.vitnav-on .topbar-user { display: none !important; }
+
+@media (max-width: 639px) {
+  .desktop-only { display: none !important; }
+  .app-root {
+    display: flex !important;
+    flex-direction: column !important;
+    height: 100dvh !important;
+    overflow: hidden !important;
+  }
+  .topbar-breadcrumb { display: none !important; }
+  .topbar-title { font-size: 14px !important; font-weight: 600 !important; color: var(--text-primary) !important; }
+  .mob-tabbar {
+    display: flex !important;
+    flex-shrink: 0;
+    background: #fff;
+    border-bottom: 1px solid var(--border-subtle);
+  }
+  .mob-tabbar button {
+    flex: 1; padding: 12px 8px;
+    font-size: 13px; font-weight: 600;
+    background: transparent; border: none;
+    border-bottom: 2px solid transparent;
+    cursor: pointer; color: var(--text-muted);
+    transition: color 130ms, border-color 130ms;
+  }
+  .mob-tabbar button.active { color: var(--brand); border-bottom-color: var(--brand); }
+  .mob-pane {
+    display: none !important;
+    flex: 1; overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+  .mob-pane.visible {
+    display: flex !important;
+    flex-direction: column;
+  }
+  .mob-pane-turmas { padding: 12px 14px; padding-bottom: 88px; }
+  .mob-pane-content { padding: 16px 16px; padding-bottom: 24px; }
+  .mob-bottom-bar {
+    display: flex !important;
+    position: fixed !important;
+    bottom: 0; left: 0; right: 0;
+    padding: 10px 14px;
+    padding-bottom: max(10px, env(safe-area-inset-bottom));
+    background: rgba(255,255,255,0.97);
+    border-top: 1px solid var(--border-subtle);
+    backdrop-filter: blur(8px);
+    gap: 8px; z-index: 90;
+    box-shadow: 0 -2px 12px rgba(0,0,0,0.06);
+  }
+  .hover-panel { display: none !important; }
+  .modal-sheet {
+    max-width: 100% !important; width: 100% !important;
+    max-height: 90dvh !important;
+    border-radius: 16px 16px 0 0 !important;
+    margin-top: auto !important; align-self: flex-end !important;
+  }
+}
+@media (min-width: 640px) {
+  .mob-tabbar, .mob-bottom-bar { display: none !important; }
+  .mob-pane { display: contents !important; }
+}
+
+/* Botao de voltar — copiado da topbar das telas de assistir */
+.btn-accent{width:38px;height:38px;border-radius:50%;border:none;background:var(--brand);color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;flex:none;transition:.12s;box-shadow:0 2px 6px rgba(232,119,34,.32);padding:0;}
+.btn-accent:hover{background:var(--brand-dark);}
+.btn-accent.center.middle{align-items:center;justify-content:center;}
+.btn-accent[class*=" icon-"]:before{width:auto;margin:0;font-size:18px;line-height:1;}
+</style>
+</head>
+<body>
+<div id="root"></div>
+<!-- navegacao entre telas do prototipo -->
+<script src="/nav-lector.js"></script>
+<script type="text/babel" src="components.jsx"></script>
+<script type="text/babel" src="tweaks-panel.jsx"></script>
+<script type="text/babel">
+/* ── NAVEGACAO ─────────────────────────────────────────────────── */
+/* MODO_APROVACAO
+ *   false → tela de inscricao direta: so turmas gratuitas, sem aprovacao
+ *           e sem campos. Confirmar leva direto ao conteudo.
+ *   true  → tela dos cenarios de aprovacao: aprovacao do gestor, pagamento,
+ *           campos personalizados e recusa.
+ */
+const MODO_APROVACAO = true;
+
+/* Titulo vem da vitrine em ?title=; senao usa o texto padrao. */
+const tituloDaVitrine = (padrao) =>
+  (window.NavLector && window.NavLector.param('title')) || padrao;
+
+/* So as turmas que pertencem ao modo desta tela. */
+const filtrarTurmas = (lista) => MODO_APROVACAO
+  ? lista.filter(t => t.needsApproval || t.hasCustomFields || t.rawPrice > 0)
+  : lista.filter(t => !t.needsApproval && !t.hasCustomFields && t.rawPrice === 0);
+
+if (window.NavLector) {
+  /* Mesmo cabecalho da vitrine, com o voltar levando de volta a ela. */
+  window.NavLector.navbar();
+}
+
+/* Barra de conclusao: leva para a tela de assistir. */
+const BarraPosInscricao = ({ status }) => {
+  if (!MODO_APROVACAO) return null;
+  if (status === 'default' || status === 'rejected') return null;
+  const inscrito = status === 'enrolled';
+  /* Enquanto depende do gestor, nao ha acesso ao conteudo. */
+  const liberado = inscrito || status === 'payment';
+  return (
+    <div style={{
+      position:'fixed', bottom: MODO_APROVACAO ? 76 : 24, left:'50%', transform:'translateX(-50%)',
+      zIndex:300, display:'flex', alignItems:'center', gap:12,
+      padding:'10px 12px 10px 16px', borderRadius:999,
+      background:'#fff', border:'1px solid var(--border)',
+      boxShadow:'var(--shadow-lg)', maxWidth:'calc(100vw - 32px)',
+    }}>
+      <span style={{ fontSize:12, fontWeight:600, color: inscrito ? '#2E7D32' : 'var(--text-secondary)' }}>
+        {inscrito ? 'Inscrição confirmada'
+          : status === 'payment' ? 'Pagamento registrado'
+          : 'Aguardando aprovação do gestor'}
+      </span>
+      {liberado && (
+        <button onClick={() => window.NavLector.paraAssistirTrilha()} style={{
+          display:'inline-flex', alignItems:'center', gap:6,
+          padding:'8px 16px', borderRadius:999, border:'none', cursor:'pointer',
+          background:'var(--brand)', color:'#fff', fontSize:12, fontWeight:700,
+          fontFamily:'inherit', whiteSpace:'nowrap',
+        }}>Acessar trilha →</button>
+      )}
+    </div>
+  );
+};
+
+/* Botao circular de voltar — o mesmo da topbar das telas de assistir. */
+const BotaoVoltar = () => (
+  <button
+    type="button"
+    className="btn-accent icon-undo center middle"
+    title="Voltar para a vitrine"
+    aria-label="Voltar para a vitrine"
+    onClick={() => window.NavLector.paraVitrine()}
+  />
+);
+
+/* ── DATA ──────────────────────────────────────────────────────────── */
+const TURMAS_BASE = [
+  { id:1, title:'1ª Gratuita com aprovação do gestor', prazo:'15/05/2026 até 30/11/2026', price:'Gratuito', rawPrice:0, vagas:'80 vagas', needsApproval:true, aulaPresencial:'10/05/2026 15:40:00 até 15/07/2026 15:45:00', instrutores:'Alex Sandro', local:'Matriz Lector Blumenau/SC', observacoes:'Entrada pela portaria ao lado direito do prédio' },
+  { id:2, title:'2ª Gratuita sem aprovação do gestor', prazo:'Indeterminado',              price:'Gratuito', rawPrice:0, vagas:'Ilimitadas', aulaPresencial:'10/05/2026 15:40:00 até 15/07/2026 15:45:00', instrutores:'Alex Sandro', local:'Matriz Lector Blumenau/SC', observacoes:'Entrada pela portaria ao lado direito do prédio' },
+  { id:3, title:'3ª Paga com aprovação + campos',      prazo:'01/06/2026 até 01/12/2026', price:'R$ 850,00', rawPrice:850, vagas:'30 vagas', needsApproval:true, hasCustomFields:true, aulaPresencial:'10/05/2026 15:40:00 até 15/07/2026 15:45:00', instrutores:'Alex Sandro', local:'Matriz Lector Blumenau/SC', observacoes:'Entrada pela portaria ao lado direito do prédio' },
+  { id:4, title:'4ª Paga sem aprovação + campos',      prazo:'Indeterminado',              price:'R$ 980,00', rawPrice:980, vagas:'50 vagas', hasCustomFields:true, aulaPresencial:'10/05/2026 15:40:00 até 15/07/2026 15:45:00', instrutores:'Alex Sandro', local:'Matriz Lector Blumenau/SC', observacoes:'Entrada pela portaria ao lado direito do prédio' },
+  { id:5, title:'5ª Gratuita com aprovação + campos',  prazo:'10/05/2026 até 20/08/2026', price:'Gratuito', rawPrice:0, vagas:'15 vagas', needsApproval:true, hasCustomFields:true, aulaPresencial:'10/05/2026 15:40:00 até 15/07/2026 15:45:00', instrutores:'Alex Sandro', local:'Matriz Lector Blumenau/SC', observacoes:'Entrada pela portaria ao lado direito do prédio' },
+  { id:6, title:'6ª Gratuita sem aprovação + campos',  prazo:'Indeterminado',              price:'Gratuito', rawPrice:0, vagas:'Ilimitadas', hasCustomFields:true, aulaPresencial:'10/05/2026 15:40:00 até 15/07/2026 15:45:00', instrutores:'Alex Sandro', local:'Matriz Lector Blumenau/SC', observacoes:'Entrada pela portaria ao lado direito do prédio' },
+  { id:7, title:'7ª Paga com aprovação do gestor',     prazo:'05/06/2026 até 05/10/2026', price:'R$ 1.100,00', rawPrice:1100, vagas:'10 vagas', needsApproval:true, aulaPresencial:'10/05/2026 15:40:00 até 15/07/2026 15:45:00', instrutores:'Alex Sandro', local:'Matriz Lector Blumenau/SC', observacoes:'Entrada pela portaria ao lado direito do prédio' },
+  { id:8, title:'8ª Paga sem aprovação do gestor',     prazo:'Indeterminado',              price:'R$ 1.050,00', rawPrice:1050, vagas:'25 vagas', aulaPresencial:'10/05/2026 15:40:00 até 15/07/2026 15:45:00', instrutores:'Alex Sandro', local:'Matriz Lector Blumenau/SC', observacoes:'Entrada pela portaria ao lado direito do prédio' },
+  { id:9, title:'9ª Com cupom de desconto',            prazo:'Indeterminado',              price:'R$ 49,90', rawPrice:49.9, vagas:'Ilimitadas', hasCoupon:true, aulaPresencial:'10/05/2026 15:40:00 até 15/07/2026 15:45:00', instrutores:'Alex Sandro', local:'Matriz Lector Blumenau/SC', observacoes:'Entrada pela portaria ao lado direito do prédio' },
+  { id: 101, title: 'Turma Manhã — início em 04/05/2026', prazo: '04/05/2026 até 30/06/2026', price: 'Gratuito', rawPrice: 0, vagas: '40 vagas', aulaPresencial: '04/05/2026 09:00:00 até 30/06/2026 11:00:00', instrutores: 'Alex Sandro', local: 'Matriz Lector Blumenau/SC', observacoes: 'Entrada pela portaria ao lado direito do prédio' },
+  { id: 102, title: 'Turma Noite — início em 11/05/2026', prazo: '11/05/2026 até 31/07/2026', price: 'Gratuito', rawPrice: 0, vagas: 'Ilimitadas', aulaPresencial: '11/05/2026 19:00:00 até 31/07/2026 21:00:00', instrutores: 'Camila Prado', local: 'Online — Lector Live', observacoes: 'Link enviado por e-mail 1h antes de cada encontro' },
+  { id: 103, title: 'Turma Livre — sem data de encerramento', prazo: 'Indeterminado', price: 'Gratuito', rawPrice: 0, vagas: 'Ilimitadas', aulaPresencial: 'Sem aula presencial', instrutores: 'Alex Sandro', local: 'Online — Lector Live', observacoes: 'Conteúdo liberado imediatamente após a inscrição' },
+];
+const turmas = filtrarTurmas(TURMAS_BASE);
+
+const etapas = [
+  {
+    id:'etapa-1', title:'Etapa 1: Fundamentos da Liderança',
+    contents:[
+      { id:'c1',  type:'Documentos',    title:'Guia da Trilha (PDF)' },
+      { id:'c2',  type:'Vídeos',        title:'Boas-vindas com a Diretoria' },
+      { id:'t1',  type:'Tópico',        title:'Treinamento: O Papel do Líder', isTreinamento:true,
+        subContents:[
+          { id:'sc1', type:'Tópico',     title:'Módulo 1: Autoconhecimento' },
+          { id:'sc2', type:'Vídeos',     title:'Estilos de Liderança' },
+          { id:'sc3', type:'Avaliação',  title:'Teste de Perfil Comportamental' },
+        ]},
+      { id:'c3',  type:'Documentos',    title:'Artigo Complementar' },
+    ]
+  },
+  {
+    id:'etapa-2', title:'Etapa 2: Gestão de Equipes',
+    contents:[
+      { id:'c4',  type:'Scorm',         title:'Módulo Interativo: Feedback Efetivo' },
+      { id:'t2',  type:'Tópico',        title:'Treinamento: Comunicação Não Violenta', isTreinamento:true,
+        subContents:[
+          { id:'sc4', type:'Aula presencial', title:'Workshop de CNV' },
+          { id:'sc5', type:'Documentos',      title:'Material de Apoio' },
+        ]},
+      { id:'c5',  type:'Avaliação de reação/pesquisa', title:'Pesquisa de Clima Simulado' },
+      { id:'c6',  type:'Webconferência', title:'Mentoria em Grupo' },
+    ]
+  },
+  {
+    id:'etapa-3', title:'Etapa 3: Prática e Encerramento',
+    contents:[
+      { id:'c7',  type:'Gravado',       title:'Webinar Gravado: Resolução de Conflitos' },
+      { id:'c8',  type:'Entrega de atividade', title:'Projeto Final: Plano de Ação' },
+      { id:'c9',  type:'Avaliação',     title:'Avaliação Final da Trilha' },
+      { id:'c10', type:'Certificado',   title:'Emissão do Certificado' },
+    ]
+  },
+];
+
+/* ── SHARED MODAL COMPONENTS (same as treinamento) ─────────────────── */
+function ModalOverlay({ onClose, children, maxWidth=480 }) {
+  return (
+    <div style={{ position:'fixed', inset:0, zIndex:300, display:'flex', alignItems:'center', justifyContent:'center', padding:16, background:'rgba(0,0,0,0.48)', backdropFilter:'blur(2px)', animation:'fadeIn 0.15s ease' }}
+      onClick={e => e.target===e.currentTarget && onClose()}>
+      <div style={{ width:'100%', maxWidth, background:'#fff', borderRadius:10, boxShadow:'var(--shadow-lg)', display:'flex', flexDirection:'column', maxHeight:'90vh', overflow:'hidden', animation:'slideUp 0.2s ease' }}>
+        {children}
+      </div>
+    </div>
+  );
+}
+function ModalHeader({ title, onClose }) {
+  return (
+    <div style={{ display:'flex', alignItems:'center', justifyContent:'space-between', padding:'16px 20px', borderBottom:'1px solid var(--border-subtle)', flexShrink:0 }}>
+      <span style={{ fontSize:15, fontWeight:600, color:'var(--text-primary)' }}>{title}</span>
+      <button onClick={onClose} style={{ width:28, height:28, display:'flex', alignItems:'center', justifyContent:'center', borderRadius:4, border:'none', background:'none', cursor:'pointer', color:'var(--text-muted)', transition:'background 120ms' }}
+        onMouseEnter={e=>e.currentTarget.style.background='var(--bg-subtle)'}
+        onMouseLeave={e=>e.currentTarget.style.background='none'}
+      ><Icon name="x" size={16}/></button>
+    </div>
+  );
+}
+
+function PaymentModal({ isOpen, onClose, turma, onSuccess }) {
+  const [method, setMethod] = React.useState('pix');
+  const [option, setOption] = React.useState(null);
+  const [coupon, setCoupon] = React.useState('');
+  const [couponState, setCouponState] = React.useState('idle');
+  const [discount, setDiscount] = React.useState(0);
+  const [processing, setProcessing] = React.useState(false);
+  const [copied, setCopied] = React.useState(false);
+  React.useEffect(() => { if (isOpen) { setMethod('pix'); setOption(null); setCoupon(''); setCouponState('idle'); setDiscount(0); setProcessing(false); setCopied(false); } }, [isOpen]);
+  if (!isOpen || !turma) return null;
+  const rawPrice = turma.rawPrice || 0;
+  const finalPrice = Math.max(0, rawPrice - discount);
+  const isPaid = rawPrice > 0;
+  const applyCoupon = () => {
+    if (!coupon.trim()) return;
+    setCouponState('loading');
+    setTimeout(() => { if (coupon.toUpperCase()==='LECTOR10') { setDiscount(rawPrice*0.1); setCouponState('ok'); } else if (coupon.toUpperCase()==='DESCONTO') { setDiscount(rawPrice*0.2); setCouponState('ok'); } else { setCouponState('error'); } }, 700);
+  };
+  const confirm = () => { if (isPaid && method!=='pix' && !option) return; setProcessing(true); setTimeout(() => { setProcessing(false); onSuccess(); }, 1400); };
+  const ModeTab = ({ id, label, icon }) => (
+    <button onClick={() => setMethod(id)} style={{ flex:1, padding:'8px 10px', display:'flex', alignItems:'center', justifyContent:'center', gap:5, background:method===id?'var(--brand-light)':'transparent', border:'none', borderRadius:6, cursor:'pointer', color:method===id?'var(--brand)':'var(--text-muted)', fontSize:12, fontWeight:method===id?600:400, transition:'all 120ms' }}>
+      <Icon name={icon} size={13} color={method===id?'var(--brand)':'var(--text-muted)'}/>{label}
+    </button>
+  );
+  const OptionCard = ({ id, icon, label, sub }) => (
+    <div onClick={() => setOption(id)} style={{ display:'flex', alignItems:'center', gap:12, padding:'11px 14px', borderRadius:8, cursor:'pointer', border:`1.5px solid ${option===id?'var(--brand)':'var(--border)'}`, background:option===id?'var(--brand-light)':'#fff', transition:'all 130ms' }}>
+      <div style={{ width:34, height:34, borderRadius:6, background:option===id?'var(--brand)':'var(--bg-subtle)', display:'flex', alignItems:'center', justifyContent:'center', flexShrink:0 }}>
+        <Icon name={icon} size={15} color={option===id?'#fff':'var(--text-muted)'}/>
+      </div>
+      <div><div style={{ fontSize:13, fontWeight:600, color:option===id?'var(--brand-dark)':'var(--text-primary)' }}>{label}</div>{sub&&<div style={{ fontSize:11, color:'var(--text-muted)', marginTop:1 }}>{sub}</div>}</div>
+      <div style={{ marginLeft:'auto', width:16, height:16, borderRadius:'50%', border:`2px solid ${option===id?'var(--brand)':'var(--border)'}`, display:'flex', alignItems:'center', justifyContent:'center', flexShrink:0 }}>
+        {option===id && <div style={{ width:7, height:7, borderRadius:'50%', background:'var(--brand)' }}/>}
+      </div>
+    </div>
+  );
+  return (
+    <ModalOverlay onClose={onClose} maxWidth={420}>
+      <ModalHeader title="Finalizar inscrição" onClose={onClose}/>
+      <div style={{ overflowY:'auto', flex:1 }}>
+        <div style={{ padding:'14px 20px', background:'var(--bg-subtle)', borderBottom:'1px solid var(--border-subtle)', display:'flex', alignItems:'flex-start', justifyContent:'space-between', gap:12 }}>
+          <div>
+            <div style={{ fontSize:11, color:'var(--text-muted)', marginBottom:2 }}>Trilha</div>
+            <div style={{ fontSize:13, fontWeight:600, color:'var(--text-primary)', lineHeight:1.3 }}>Liderança do Futuro</div>
+            <div style={{ fontSize:11, color:'var(--text-muted)', marginTop:2 }}>{turma.title}</div>
+          </div>
+          <div style={{ textAlign:'right', flexShrink:0 }}>
+            {discount>0 && <div style={{ fontSize:11, color:'var(--text-muted)', textDecoration:'line-through' }}>R$ {rawPrice.toFixed(2).replace('.',',')}</div>}
+            <div style={{ fontSize:18, fontWeight:700, color:isPaid?'var(--text-primary)':'var(--success)' }}>{isPaid?`R$ ${finalPrice.toFixed(2).replace('.',',')}`:'Gratuito'}</div>
+          </div>
+        </div>
+        <div style={{ padding:'16px 20px', display:'flex', flexDirection:'column', gap:16 }}>
+          {(turma.hasCoupon||isPaid) && (
+            <div>
+              <div style={{ fontSize:11, fontWeight:600, color:'var(--text-muted)', marginBottom:8, textTransform:'uppercase', letterSpacing:'0.06em' }}>Cupom de desconto</div>
+              {couponState==='ok' ? (
+                <div style={{ display:'flex', alignItems:'center', gap:8, padding:'7px 12px', background:'#EDF7EE', border:'1px solid #C8E6C9', borderRadius:6 }}>
+                  <Icon name="tag" size={13} color="var(--success)"/>
+                  <span style={{ fontSize:13, fontWeight:600, color:'#2E7D32', flex:1 }}>{coupon.toUpperCase()} — {Math.round(discount/rawPrice*100)}% off</span>
+                  <button onClick={() => { setCouponState('idle'); setCoupon(''); setDiscount(0); }} style={{ background:'none', border:'none', cursor:'pointer', color:'#2E7D32', padding:2 }}><Icon name="x" size={13} color="#2E7D32"/></button>
+                </div>
+              ) : (
+                <div style={{ display:'flex', gap:6 }}>
+                  <input value={coupon} onChange={e => { setCoupon(e.target.value); if (couponState==='error') setCouponState('idle'); }}
+                    onKeyDown={e => e.key==='Enter' && applyCoupon()}
+                    placeholder="Digite o cupom" style={{ flex:1, height:34, padding:'0 12px', border:`1px solid ${couponState==='error'?'var(--danger)':'var(--border)'}`, borderRadius:6, fontSize:13, outline:'none', color:'var(--text-primary)', background:'#fff' }}
+                    onFocus={e => { if (couponState!=='error') e.target.style.borderColor='var(--brand)'; }}
+                    onBlur={e => { if (couponState!=='error') e.target.style.borderColor='var(--border)'; }}
+                  />
+                  <Button onClick={applyCoupon} variant="outline" size="sm" disabled={!coupon.trim()||couponState==='loading'}>{couponState==='loading'?<Spinner size={14}/>:'Aplicar'}</Button>
+                </div>
+              )}
+              {couponState==='error' && <div style={{ fontSize:11, color:'var(--danger)', marginTop:4 }}>Cupom inválido ou expirado</div>}
+              <div style={{ fontSize:11, color:'var(--text-muted)', marginTop:6 }}>Tente: LECTOR10 ou DESCONTO</div>
+            </div>
+          )}
+          {isPaid && (
+            <>
+              <div>
+                <div style={{ fontSize:11, fontWeight:600, color:'var(--text-muted)', marginBottom:8, textTransform:'uppercase', letterSpacing:'0.06em' }}>Forma de pagamento</div>
+                <div style={{ display:'flex', gap:4, background:'var(--bg-subtle)', padding:4, borderRadius:8 }}>
+                  <ModeTab id="pix" label="Pix" icon="qr-code"/>
+                  <ModeTab id="boleto" label="Boleto" icon="file-text"/>
+                  <ModeTab id="cartao" label="Cartão" icon="credit-card"/>
+                </div>
+              </div>
+              {method==='pix' && (
+                <div style={{ textAlign:'center', padding:'8px 0' }}>
+                  <div style={{ fontSize:13, fontWeight:600, color:'var(--text-primary)', marginBottom:4 }}>Escaneie o QR Code para pagar</div>
+                  <div style={{ fontSize:12, color:'var(--text-muted)', marginBottom:16 }}>O pagamento é confirmado em instantes</div>
+                  <div style={{ display:'inline-flex', padding:12, border:'1px solid var(--border)', borderRadius:8, marginBottom:16, background:'#fff' }}>
+                    <svg width="110" height="110" viewBox="0 0 120 120" fill="none">
+                      <rect x="4" y="4" width="46" height="46" rx="4" fill="none" stroke="var(--text-primary)" strokeWidth="4"/>
+                      <rect x="70" y="4" width="46" height="46" rx="4" fill="none" stroke="var(--text-primary)" strokeWidth="4"/>
+                      <rect x="4" y="70" width="46" height="46" rx="4" fill="none" stroke="var(--text-primary)" strokeWidth="4"/>
+                      <rect x="18" y="18" width="18" height="18" fill="var(--text-primary)" rx="2"/>
+                      <rect x="84" y="18" width="18" height="18" fill="var(--text-primary)" rx="2"/>
+                      <rect x="18" y="84" width="18" height="18" fill="var(--text-primary)" rx="2"/>
+                      <rect x="70" y="60" width="8" height="8" fill="var(--text-primary)"/>
+                      <rect x="82" y="60" width="8" height="8" fill="var(--text-primary)"/>
+                      <rect x="70" y="72" width="8" height="8" fill="var(--text-primary)"/>
+                      <rect x="82" y="84" width="8" height="8" fill="var(--text-primary)"/>
+                      <rect x="94" y="72" width="8" height="8" fill="var(--text-primary)"/>
+                    </svg>
+                  </div>
+                  <div>
+                    <button onClick={() => { setCopied(true); setTimeout(()=>setCopied(false),2000); }} style={{ display:'inline-flex', alignItems:'center', gap:6, padding:'7px 14px', background:copied?'#EDF7EE':'var(--bg-subtle)', border:'1px solid var(--border)', borderRadius:6, color:copied?'var(--success)':'var(--text-secondary)', fontSize:12, fontWeight:600, cursor:'pointer' }}>
+                      <Icon name={copied?'check':'copy'} size={13} color={copied?'var(--success)':'var(--text-secondary)'}/>
+                      {copied?'Código copiado!':'Pix copia e cola'}
+                    </button>
+                  </div>
+                </div>
+              )}
+              {method==='boleto' && (
+                <div style={{ display:'flex', flexDirection:'column', gap:10 }}>
+                  <OptionCard id="cash" icon="wallet" label="Compra à vista" sub={`R$ ${finalPrice.toFixed(2).replace('.',',')} — boleto único`}/>
+                  <OptionCard id="installments" icon="calendar" label="Compra parcelada" sub="5x sem acréscimo — planos mensais"/>
+                  {option==='installments' && (
+                    <div style={{ background:'var(--bg-subtle)', borderRadius:8, padding:'10px 12px', display:'flex', flexDirection:'column', gap:6, animation:'fadeIn 0.15s ease' }}>
+                      {[1,2,3,4,5].map(n => (
+                        <div key={n} style={{ display:'flex', alignItems:'center', justifyContent:'space-between', padding:'6px 8px', background:'#fff', borderRadius:6, border:'1px solid var(--border-subtle)' }}>
+                          <div style={{ display:'flex', alignItems:'center', gap:8 }}>
+                            <span style={{ fontSize:11, fontWeight:700, color:'var(--text-muted)', width:28 }}>{n}/5</span>
+                            <span style={{ fontSize:13, fontWeight:600, color:'var(--text-primary)' }}>R$ {(finalPrice/5).toFixed(2).replace('.',',')}</span>
+                          </div>
+                          {n===1 && <Badge variant="recommended" size="xs">Vence primeiro</Badge>}
+                        </div>
+                      ))}
+                    </div>
+                  )}
+                </div>
+              )}
+              {method==='cartao' && (
+                <div style={{ display:'flex', flexDirection:'column', gap:10 }}>
+                  <input type="text" placeholder="Número do cartão" style={{ height:36, padding:'0 12px', border:'1px solid var(--border)', borderRadius:6, fontSize:13, outline:'none' }} onFocus={e=>e.target.style.borderColor='var(--brand)'} onBlur={e=>e.target.style.borderColor='var(--border)'}/>
+                  <div style={{ display:'grid', gridTemplateColumns:'1fr 1fr', gap:10 }}>
+                    {['MM/AA','CVV'].map(p=><input key={p} type="text" placeholder={p} style={{ height:36, padding:'0 12px', border:'1px solid var(--border)', borderRadius:6, fontSize:13, outline:'none' }} onFocus={e=>e.target.style.borderColor='var(--brand)'} onBlur={e=>e.target.style.borderColor='var(--border)'}/>)}
+                  </div>
+                  <input type="text" placeholder="Nome no cartão" style={{ height:36, padding:'0 12px', border:'1px solid var(--border)', borderRadius:6, fontSize:13, outline:'none' }} onFocus={e=>e.target.style.borderColor='var(--brand)'} onBlur={e=>e.target.style.borderColor='var(--border)'}/>
+                </div>
+              )}
+            </>
+          )}
+        </div>
+      </div>
+      <div style={{ padding:'14px 20px', borderTop:'1px solid var(--border-subtle)', display:'flex', flexDirection:'column', gap:8, flexShrink:0 }}>
+        <div style={{ display:'flex', alignItems:'center', justifyContent:'space-between', marginBottom:4 }}>
+          <span style={{ fontSize:12, color:'var(--text-muted)' }}>Total a pagar</span>
+          <span style={{ fontSize:16, fontWeight:700, color:isPaid?'var(--text-primary)':'var(--success)' }}>{isPaid?`R$ ${finalPrice.toFixed(2).replace('.',',')}`:'Gratuito'}</span>
+        </div>
+        <Button variant="primary" size="lg" fullWidth onClick={confirm} disabled={processing||(isPaid&&method!=='pix'&&!option)}>
+          {processing?<><Spinner size={16} color="#fff"/>&nbsp;Processando...</>:isPaid?'Confirmar pagamento':'Confirmar inscrição'}
+        </Button>
+        <Button variant="secondary" size="sm" fullWidth onClick={onClose}>Cancelar</Button>
+      </div>
+    </ModalOverlay>
+  );
+}
+
+function BoletoModal({ isOpen, onClose, price }) {
+  const [copied, setCopied] = React.useState(false);
+  if (!isOpen) return null;
+  return (
+    <ModalOverlay onClose={onClose} maxWidth={440}>
+      <ModalHeader title="Boleto bancário" onClose={onClose}/>
+      <div style={{ padding:'20px', display:'flex', flexDirection:'column', gap:16 }}>
+        <div style={{ display:'flex', alignItems:'center', gap:12, padding:'12px 14px', background:'#EDF7EE', border:'1px solid #C8E6C9', borderRadius:8 }}>
+          <div style={{ width:32, height:32, borderRadius:'50%', background:'#4CAF50', display:'flex', alignItems:'center', justifyContent:'center', flexShrink:0 }}><Icon name="check" size={16} color="#fff"/></div>
+          <div><div style={{ fontSize:13, fontWeight:600, color:'#2E7D32' }}>Boleto gerado com sucesso</div><div style={{ fontSize:11, color:'#4CAF50', marginTop:1 }}>Vencimento: 25/05/2026</div></div>
+        </div>
+        <div style={{ background:'var(--bg-subtle)', borderRadius:8, overflow:'hidden', border:'1px solid var(--border-subtle)' }}>
+          {[['Beneficiário','Lector Tecnologia'],['Pagador','João Silva'],['Valor',`R$ ${price.toFixed(2).replace('.',',')}`],['Parcela','1 de 5']].map(([l,v],i)=>(
+            <div key={l} style={{ display:'flex', justifyContent:'space-between', alignItems:'center', padding:'9px 14px', borderBottom:i<3?'1px solid var(--border-subtle)':'none' }}>
+              <span style={{ fontSize:12, color:'var(--text-muted)' }}>{l}</span>
+              <span style={{ fontSize:13, fontWeight:600, color:'var(--text-primary)' }}>{v}</span>
+            </div>
+          ))}
+        </div>
+        <div style={{ padding:'12px 14px', background:'#fff', border:'1px solid var(--border)', borderRadius:8 }}>
+          <div style={{ fontSize:11, color:'var(--text-muted)', marginBottom:8, fontFamily:'monospace' }}>Linha digitável:</div>
+          <div style={{ fontSize:12, fontFamily:'monospace', fontWeight:600, color:'var(--text-primary)', wordBreak:'break-all', lineHeight:1.6, background:'var(--bg-subtle)', padding:'8px 10px', borderRadius:6 }}>23790.12345 60000.123456 12345.67890 1 93280000020000</div>
+          <div style={{ marginTop:12, height:40, display:'flex', gap:1.5, overflow:'hidden', borderRadius:2 }}>
+            {Array.from({length:60},(_,i)=><div key={i} style={{ background:i%7===0||i%13===0||i%3===0?'var(--text-primary)':i%5===0?'var(--text-primary)':'transparent', width:i%7===0?3:i%13===0?2:1.5, flexShrink:0 }}/>)}
+          </div>
+        </div>
+        <Button variant="primary" size="lg" fullWidth icon={copied?'check':'copy'} onClick={() => { setCopied(true); setTimeout(()=>setCopied(false),2000); }}>{copied?'Código copiado!':'Copiar código de barras'}</Button>
+        <Button variant="secondary" size="md" fullWidth onClick={onClose}>Fechar</Button>
+        <p style={{ fontSize:11, color:'var(--text-muted)', textAlign:'center' }}>Simulação para fins de demonstração visual</p>
+      </div>
+    </ModalOverlay>
+  );
+}
+
+function CustomFieldsModal({ isOpen, onClose, onConfirm }) {
+  const [sending, setSending] = React.useState(false);
+  const [success, setSuccess] = React.useState(false);
+  const [skipText, setSkipText] = React.useState(false);
+  const [skipNumber, setSkipNumber] = React.useState(false);
+  const [skipFile, setSkipFile] = React.useState(false);
+  React.useEffect(() => { if (isOpen) { setSending(false); setSuccess(false); setSkipText(false); setSkipNumber(false); setSkipFile(false); } }, [isOpen]);
+  if (!isOpen) return null;
+  const handleConfirm = () => { setSending(true); setTimeout(()=>{ setSending(false); setSuccess(true); setTimeout(()=>{ setSuccess(false); onConfirm(); },1600); },1100); };
+  if (success) return (
+    <ModalOverlay onClose={onClose} maxWidth={380}>
+      <div style={{ padding:'40px 20px', textAlign:'center' }}>
+        <div style={{ width:56, height:56, borderRadius:'50%', background:'#EDF7EE', display:'flex', alignItems:'center', justifyContent:'center', margin:'0 auto 16px' }}><Icon name="check-circle" size={28} color="#4CAF50"/></div>
+        <div style={{ fontSize:16, fontWeight:600, color:'var(--text-primary)', marginBottom:6 }}>Dados enviados!</div>
+        <div style={{ fontSize:13, color:'var(--text-muted)', lineHeight:1.5 }}>Sua solicitação de matrícula foi recebida com sucesso.</div>
+        <div style={{ marginTop:16, display:'inline-flex', alignItems:'center', gap:6, padding:'5px 12px', background:'#EDF7EE', borderRadius:6, fontSize:12, fontWeight:600, color:'#2E7D32' }}><Icon name="clock" size={12} color="#2E7D32"/> Aguardando aprovação</div>
+      </div>
+    </ModalOverlay>
+  );
+  const FieldRow = ({ label, type='text', placeholder, skip, onSkip, skipLabel='Não preencher' }) => (
+    <div style={{ display:'flex', flexDirection:'column', gap:6 }}>
+      <div style={{ fontSize:11, fontWeight:600, color:'var(--text-muted)', textTransform:'uppercase', letterSpacing:'0.06em' }}>{label}</div>
+      <label style={{ display:'flex', alignItems:'center', gap:8, cursor:'pointer', width:'fit-content' }}>
+        <input type="checkbox" checked={skip} onChange={e=>onSkip(e.target.checked)} style={{ width:14, height:14, accentColor:'var(--brand)', cursor:'pointer' }}/>
+        <span style={{ fontSize:12, color:'var(--text-muted)' }}>{skipLabel}</span>
+      </label>
+      {type==='file'?(
+        <button disabled={skip||sending} style={{ display:'flex', alignItems:'center', gap:6, padding:'7px 14px', background:'var(--bg-subtle)', border:'1px solid var(--border)', borderRadius:6, fontSize:12, fontWeight:600, color:'var(--text-secondary)', cursor:skip?'not-allowed':'pointer', opacity:skip?0.4:1, width:'fit-content' }}>
+          <Icon name="upload-cloud" size={14} color="var(--text-secondary)"/> Escolher arquivo
+        </button>
+      ):(
+        <input type={type} placeholder={placeholder} disabled={skip||sending} style={{ height:36, padding:'0 12px', border:'1px solid var(--border)', borderRadius:6, fontSize:13, outline:'none', color:'var(--text-primary)', background:'#fff', opacity:skip?0.4:1, cursor:skip?'not-allowed':'text', transition:'border-color 120ms' }}
+          onFocus={e => { if (!skip) e.target.style.borderColor='var(--brand)'; }}
+          onBlur={e => e.target.style.borderColor='var(--border)'}
+        />
+      )}
+    </div>
+  );
+  return (
+    <ModalOverlay onClose={!sending?onClose:()=>{}} maxWidth={380}>
+      <ModalHeader title="Campos personalizados" onClose={!sending?onClose:()=>{}}/>
+      <div style={{ padding:'16px 20px', display:'flex', flexDirection:'column', gap:16, overflowY:'auto' }}>
+        <p style={{ fontSize:12, color:'var(--text-muted)', lineHeight:1.5 }}>Preencha os campos abaixo para prosseguir com sua inscrição.</p>
+        <FieldRow label="Campo 06/02 para teste" placeholder="Digite aqui" skip={skipText} onSkip={setSkipText}/>
+        <FieldRow label="Valor estimado" type="number" placeholder="0,00" skip={skipNumber} onSkip={setSkipNumber}/>
+        <FieldRow label="Anexo de documento" type="file" skip={skipFile} onSkip={setSkipFile} skipLabel="Não enviar"/>
+      </div>
+      <div style={{ padding:'14px 20px', borderTop:'1px solid var(--border-subtle)', display:'flex', gap:8 }}>
+        <Button variant="primary" size="md" fullWidth icon={sending?undefined:'send'} onClick={handleConfirm} disabled={sending}>
+          {sending?<><Spinner size={14} color="#fff"/>&nbsp;Enviando...</>:'Confirmar'}
+        </Button>
+        <Button variant="secondary" size="md" fullWidth onClick={onClose} disabled={sending}>Cancelar</Button>
+      </div>
+    </ModalOverlay>
+  );
+}
+
+/* ── ETAPA ACCORDION ─────────────────────────────────────────────────── */
+function EtapaBlock({ etapa, defaultOpen=true }) {
+  const [open, setOpen] = React.useState(defaultOpen);
+  const [expandedTraining, setExpandedTraining] = React.useState(() => {
+    const init = {};
+    (etapa.contents || []).forEach(item => {
+      if (item.isTreinamento) init[item.id] = true;
+    });
+    return init;
+  });
+  return (
+    <div style={{ border:'1px solid var(--border)', borderRadius:8, overflow:'hidden', background:'#fff', boxShadow:'var(--shadow-sm)' }}>
+      {/* Header */}
+      <button onClick={() => setOpen(v=>!v)} style={{ width:'100%', display:'flex', alignItems:'center', gap:10, padding:'10px 14px', background:'var(--bg-subtle)', border:'none', borderBottom: open?'1px solid var(--border-subtle)':'none', cursor:'pointer', transition:'background 150ms', textAlign:'left' }}
+        onMouseEnter={e=>e.currentTarget.style.background='#EBEBEB'}
+        onMouseLeave={e=>e.currentTarget.style.background='var(--bg-subtle)'}
+      >
+        <div style={{ width:20, height:20, borderRadius:'50%', border:'1px solid var(--border)', background:'#fff', display:'flex', alignItems:'center', justifyContent:'center', flexShrink:0, transition:'border-color 0.2s ease' }}>
+          <div style={{ transform: open ? 'rotate(180deg)' : 'rotate(0deg)', transition: 'transform 0.28s cubic-bezier(0.4, 0, 0.2, 1)', display:'flex' }}>
+            <Icon name="chevron-down" size={11} color="var(--text-muted)"/>
+          </div>
+        </div>
+        <span style={{ fontSize:12, fontWeight:700, color:'var(--navy)', flex:1 }}>{etapa.title}</span>
+        <span style={{ fontSize:11, color:'var(--text-muted)' }}>{etapa.contents.length} itens</span>
+      </button>
+      {/* Contents — grid trick for smooth height animation */}
+      <div style={{ display:'grid', gridTemplateRows: open ? '1fr' : '0fr', transition:'grid-template-rows 0.28s cubic-bezier(0.4, 0, 0.2, 1)' }}>
+        <div style={{ overflow:'hidden' }}>
+        <div style={{ display:'flex', flexDirection:'column' }}>
+          {/* Column headers */}
+          <div style={{ display:'flex', alignItems:'center', padding:'6px 14px', background:'#FAFAFA', borderBottom:'1px solid var(--border-subtle)' }}>
+            <span style={{ fontSize:10, fontWeight:600, color:'var(--text-muted)', textTransform:'uppercase', letterSpacing:'0.06em', width:120, flexShrink:0 }}>Tipo</span>
+            <span style={{ fontSize:10, fontWeight:600, color:'var(--text-muted)', textTransform:'uppercase', letterSpacing:'0.06em' }}>Conteúdo</span>
+          </div>
+          {etapa.contents.map((item, idx) => {
+            const isLast = idx === etapa.contents.length - 1;
+            const isTraining = item.isTreinamento;
+            const trainOpen = expandedTraining[item.id];
+            return (
+              <div key={item.id} style={{ borderBottom: isLast?'none':'1px solid var(--border-subtle)' }}>
+                <div
+                  onClick={() => isTraining && setExpandedTraining(p=>({...p,[item.id]:!p[item.id]}))}
+                  style={{
+                    display:'flex', alignItems:'center', padding:'9px 14px',
+                    background: isTraining ? 'color-mix(in srgb, var(--brand) 4%, white)' : 'transparent',
+                    cursor: isTraining?'pointer':'default',
+                    transition:'background 120ms'
+                  }}
+                  onMouseEnter={e => { if (!isTraining) e.currentTarget.style.background='var(--bg-subtle)'; else e.currentTarget.style.background='color-mix(in srgb, var(--brand) 8%, white)'; }}
+                  onMouseLeave={e => e.currentTarget.style.background = isTraining?'color-mix(in srgb, var(--brand) 4%, white)':'transparent'}
+                >
+                  <div style={{ width:120, flexShrink:0, display:'flex', alignItems:'center', gap:8 }}>
+                    <ContentTypeIcon type={isTraining?'Tópico':item.type} size={20}/>
+                    <span style={{ fontSize:10, fontWeight:600, color: isTraining?'var(--brand)':'var(--text-muted)', textTransform:'uppercase', letterSpacing:'0.04em', lineHeight:1.2, maxWidth:80 }}>{isTraining?'Treinamento':item.type}</span>
+                  </div>
+                  <div style={{ flex:1, display:'flex', alignItems:'center', gap:8 }}>
+                    {isTraining && (
+                      <div style={{ width:18, height:18, borderRadius:'50%', background:'var(--brand-light)', display:'flex', alignItems:'center', justifyContent:'center', flexShrink:0 }}>
+                        <Icon name={trainOpen?'chevron-up':'chevron-down'} size={11} color="var(--brand)"/>
+                      </div>
+                    )}
+                    <span style={{ fontSize:13, fontWeight: isTraining?600:500, color: isTraining?'var(--text-primary)':'var(--text-secondary)' }}>{item.title}</span>
+                    {isTraining && (
+                      <div style={{ marginLeft:'auto', transform: trainOpen ? 'rotate(90deg)' : 'rotate(0deg)', transition:'transform 0.22s cubic-bezier(0.4, 0, 0.2, 1)', display:'flex', flexShrink:0 }}>
+                        <Icon name="chevron-right" size={13} color="var(--text-muted)"/>
+                      </div>
+                    )}
+                  </div>
+                </div>
+                {/* Sub-contents for treinamento */}
+                {isTraining && item.subContents && (
+                  <div style={{ display:'grid', gridTemplateRows: trainOpen ? '1fr' : '0fr', transition:'grid-template-rows 0.22s cubic-bezier(0.4, 0, 0.2, 1)' }}>
+                  <div style={{ overflow:'hidden' }}>
+                  <div style={{ background:'var(--bg-subtle)', borderTop:'1px solid var(--border-subtle)' }}>
+                    {item.subContents.map((sub, si) => (
+                      <div key={sub.id} style={{ display:'flex', alignItems:'center', padding:'7px 14px 7px 28px', borderBottom: si<item.subContents.length-1?'1px solid var(--border-subtle)':'none', transition:'background 120ms' }}
+                        onMouseEnter={e=>e.currentTarget.style.background='#EBEBEB'}
+                        onMouseLeave={e=>e.currentTarget.style.background='transparent'}
+                      >
+                        <div style={{ width:112, flexShrink:0, display:'flex', alignItems:'center', gap:6 }}>
+                          <ContentTypeIcon type={sub.type} size={16}/>
+                          <span style={{ fontSize:10, color:'var(--text-muted)', textTransform:'uppercase', letterSpacing:'0.04em' }}>{sub.type}</span>
+                        </div>
+                        <span style={{ fontSize:12, color:'var(--text-secondary)' }}>{sub.title}</span>
+                      </div>
+                    ))}
+                  </div>
+                  </div>
+                  </div>
+                )}
+              </div>
+            );
+          })}
+        </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+/* ── MAIN APP ─────────────────────────────────────────────────────────── */
+const TRILHA_TWEAKS = /*EDITMODE-BEGIN*/{
+  "sidebarWidth": 260,
+  "showCoverImage": true,
+  "accentColor": "orange"
+}/*EDITMODE-END*/;
+
+function App() {
+  const [tweaks, setTweak] = useTweaks(TRILHA_TWEAKS);
+
+  // Mobile detection
+  const [isMobile, setIsMobile] = React.useState(() => window.innerWidth < 640);
+  const [mobTab, setMobTab] = React.useState('turmas');
+  React.useEffect(() => {
+    const mq = window.matchMedia('(max-width: 639px)');
+    const handler = e => setIsMobile(e.matches);
+    mq.addEventListener('change', handler);
+    return () => mq.removeEventListener('change', handler);
+  }, []);
+
+  const [activeTab, setActiveTab] = React.useState('conteudos');
+  const [descExpanded, setDescExpanded] = React.useState(false);
+  const [turmasExpanded, setTurmasExpanded] = React.useState(false);
+  const [selectedId, setSelectedId] = React.useState(turmas[0]?.id || 1);
+  const [enrollStatus, setEnrollStatus] = React.useState('default');
+
+  /* Inscricao direta: confirmada a matricula, abre o conteudo na hora. */
+  React.useEffect(() => {
+    if (MODO_APROVACAO || enrollStatus !== 'enrolled') return;
+    window.NavLector.paraAssistirTrilha();
+  }, [enrollStatus]);
+  const [modal, setModal] = React.useState(null);
+  const [hoveredId, setHoveredId] = React.useState(null);
+
+  const cardRefs = React.useRef(new Map());
+  const sidebarRef = React.useRef(null);
+
+  React.useEffect(() => {
+    const colors = { orange:'#E87722', teal:'#1B8CA6', navy:'#1C4B82', green:'#5BAD72' };
+    const dark   = { orange:'#C4611A', teal:'#126880', navy:'#122F54', green:'#3D8A52' };
+    const light  = { orange:'#FDF0E6', teal:'#E4F4F8', navy:'#E4EBF5', green:'#EAF6EE' };
+    document.documentElement.style.setProperty('--brand',       colors[tweaks.accentColor]||'#E87722');
+    document.documentElement.style.setProperty('--brand-dark',  dark[tweaks.accentColor]  ||'#C4611A');
+    document.documentElement.style.setProperty('--brand-light', light[tweaks.accentColor] ||'#FDF0E6');
+  }, [tweaks.accentColor]);
+
+  const selected = selectedId ? turmas.find(t=>t.id===selectedId) : null;
+  const LIMIT = 8;
+  let visible = turmasExpanded ? turmas : turmas.slice(0, LIMIT);
+  if ((enrollStatus === 'pending' || enrollStatus === 'enrolled') && selectedId) {
+    visible = turmas.filter(t => t.id === selectedId);
+  }
+  const hiddenCount = turmas.length - LIMIT;
+
+  const tabs = [
+    { id:'conteudos', label:'Conteúdos' },
+    { id:'resumo',    label:'Resumo'    },
+    { id:'autor',     label:'Sobre o autor' },
+  ];
+
+  const handleTurmaClick = (id) => {
+    if (enrollStatus !== 'default') return;
+    setSelectedId(prev => prev===id ? null : id);
+  };
+
+  const handleMainAction = () => {
+    if (!selectedId || !selected) return;
+    if (selected.hasCustomFields) { setModal('fields'); return; }
+    if (selected.rawPrice > 0)    { setModal('payment'); return; }
+    if (selected.needsApproval)   { setEnrollStatus('pending'); return; }
+    setEnrollStatus('enrolled'); // gratuita sem aprovacao -> matricula imediata
+  };
+
+  const handleFieldsConfirm = () => {
+    setModal(null);
+    if (selected?.rawPrice > 0) { setModal('payment'); }
+    else if (selected?.needsApproval) { setEnrollStatus('pending'); }
+    else { setEnrollStatus('enrolled'); }
+  };
+
+  const handlePaymentSuccess = () => {
+    setModal(null);
+    setEnrollStatus('payment');
+    setTimeout(() => setModal('boleto'), 200);
+  };
+
+  const sidebarW = tweaks.sidebarWidth;
+
+  return (
+    <div className="app-root" style={{ display:'flex', flexDirection:'column', height:'100dvh', background:'#fff', fontFamily:'var(--font)' }}>
+
+      {/* Topbar */}
+      <nav style={{ flexShrink:0, display:'flex', alignItems:'center', gap:14, height:56, padding:'0 20px', borderBottom:'1px solid var(--border-subtle)', background:'#fff' }}>
+        <BotaoVoltar />
+        <div className="topbar-breadcrumb" style={{ display:'flex', alignItems:'center', gap:6, fontSize:12, color:'var(--text-muted)' }}>
+          {['Trilhas','Liderança'].map((crumb) => (
+            <React.Fragment key={crumb}>
+              <span style={{ cursor:'pointer', transition:'color 120ms' }}
+                onMouseEnter={e=>e.currentTarget.style.color='var(--text-primary)'}
+                onMouseLeave={e=>e.currentTarget.style.color='var(--text-muted)'}
+              >{crumb}</span>
+              <span style={{ color:'var(--border)', fontSize:14 }}>/</span>
+            </React.Fragment>
+          ))}
+          <span style={{ color:'var(--brand)', fontWeight:600 }}>Liderança do Futuro</span>
+        </div>
+        <span className="topbar-title" style={{ display:'none' }}>Liderança do Futuro</span>
+
+        {/* User Profile */}
+        <div className="topbar-user" style={{ marginLeft: 'auto', display: 'flex', alignItems: 'center', gap: 10 }}>
+          <a href="/minha-area.html" style={{ display: 'flex', alignItems: 'center', gap: 8, textDecoration: 'none', color: 'inherit' }}>
+            <img
+              src={`https://ui-avatars.com/api/?name=${encodeURIComponent((window.NavLector && window.NavLector.obterNomeUsuario) ? window.NavLector.obterNomeUsuario() : 'Aluno')}&background=FF7A1A&color=fff&size=80`}
+              alt="Usuário"
+              className="ma-user-avatar-img"
+              style={{ width: 30, height: 30, borderRadius: '50%', objectFit: 'cover', border: '1.5px solid var(--brand)' }}
+            />
+            <span className="user-name" style={{ fontSize: 13, fontWeight: 600, color: 'var(--text-primary)' }}>
+              {(window.NavLector && window.NavLector.obterNomeUsuario) ? window.NavLector.obterNomeUsuario() : 'Aluno'}
+            </span>
+          </a>
+        </div>
+      </nav>
+
+      {/* Mobile hero — título + capa + descrição (sempre visível acima das tabs) */}
+      {isMobile && (
+        <div style={{
+          flexShrink: 0,
+          background: '#fff',
+          borderBottom: '1px solid var(--border-subtle)',
+        }}>
+          {/* Title — sempre acima da capa */}
+          <div style={{ padding: '12px 14px 10px' }}>
+            <div style={{ fontSize: 18, fontWeight: 700, color: 'var(--text-primary)', lineHeight: 1.35 }}>
+              Trilha de Formação: Liderança do Futuro
+            </div>
+          </div>
+          {/* Cover image */}
+          {tweaks.showCoverImage && (
+            <div style={{ width: '100%', aspectRatio: '16/7', overflow: 'hidden', position: 'relative' }}>
+              <img
+                src="https://picsum.photos/seed/leadership/600/263"
+                alt=""
+                style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }}
+                referrerPolicy="no-referrer"
+              />
+              <div style={{
+                position: 'absolute', inset: 0,
+                background: 'linear-gradient(to top, rgba(0,0,0,0.35) 0%, transparent 55%)',
+              }}/>
+            </div>
+          )}
+          {/* Description */}
+          <div style={{ padding: '10px 14px 12px' }}>
+            <p style={{
+              fontSize: 13, color: 'var(--text-secondary)', lineHeight: 1.6, margin: 0,
+              display: descExpanded ? 'block' : '-webkit-box',
+              WebkitLineClamp: descExpanded ? undefined : 2,
+              WebkitBoxOrient: descExpanded ? undefined : 'vertical',
+              overflow: descExpanded ? 'visible' : 'hidden',
+            }}>
+              Esta trilha foi desenhada para desenvolver as competências essenciais dos líderes da nossa organização. Combinando teoria, prática e autoconhecimento em uma jornada estruturada e imersiva.
+            </p>
+            <button onClick={() => setDescExpanded(v => !v)} style={{
+              display: 'flex', alignItems: 'center', gap: 3, marginTop: 4,
+              fontSize: 12, color: 'var(--brand)', background: 'none', border: 'none',
+              cursor: 'pointer', padding: 0, fontFamily: 'var(--font)'
+            }}>
+              {descExpanded ? <>Recolher <Icon name="chevron-up" size={11} color="var(--brand)"/></> : <>Ler mais <Icon name="chevron-down" size={11} color="var(--brand)"/></>}
+            </button>
+          </div>
+        </div>
+      )}
+
+      {/* Mobile tab switcher */}
+      {isMobile && (
+        <div className="mob-tabbar">
+          <button className={mobTab === 'turmas' ? 'active' : ''} onClick={() => setMobTab('turmas')}>
+            Turmas
+          </button>
+          <button className={mobTab === 'conteudo' ? 'active' : ''} onClick={() => setMobTab('conteudo')}>
+            Conteúdo
+          </button>
+        </div>
+      )}
+
+      {/* Main layout */}
+      <div style={{ display: isMobile ? 'contents' : 'flex', flex:1, overflow:'hidden' }}>
+
+        {/* ── SIDEBAR / TURMAS PANE ── */}
+        <aside ref={sidebarRef}
+          className={isMobile ? `mob-pane mob-pane-turmas${mobTab === 'turmas' ? ' visible' : ''}` : ''}
+          style={isMobile ? { background:'#fff' } : { position:'relative', flexShrink:0, width:sidebarW, display:'flex', flexDirection:'column', borderRight:'1px solid var(--border-subtle)', background:'#fff' }}>
+
+          {/* Cover — hidden on mobile */}
+          {!isMobile && (<div style={{ flexShrink:0, padding:'12px 12px 10px', borderBottom:'1px solid var(--border-subtle)' }}>
+            {tweaks.showCoverImage && (
+              <div style={{ width:'100%', aspectRatio:'3/2', borderRadius:6, overflow:'hidden', border:'1px solid var(--border-subtle)', position:'relative' }}>
+                <img src="https://picsum.photos/seed/leadership/300/200" alt="" style={{ width:'100%', height:'100%', objectFit:'cover', display:'block' }} referrerPolicy="no-referrer"/>
+                <div style={{ position:'absolute', inset:0, background:'linear-gradient(to top, rgba(0,0,0,0.5) 0%, transparent 60%)', display:'flex', alignItems:'flex-end', padding:'8px 10px' }}>
+                  <span style={{ fontSize:11, fontWeight:700, color:'#fff', lineHeight:1.3 }}>Trilha de Formação: Liderança do Futuro</span>
+                </div>
+              </div>
+            )}
+          </div>)}
+
+          {/* Turma list */}
+          <div style={{ flex:1, overflowY:'auto', padding:'10px 12px' }}>
+            <div style={{ fontSize:10, fontWeight:600, color:'var(--text-muted)', textTransform:'uppercase', letterSpacing:'0.07em', marginBottom:6 }}>Escolha sua turma</div>
+            {!selectedId && (
+              <div style={{ display:'flex', alignItems:'center', gap:5, marginBottom:10 }}>
+                <Icon name="info" size={12} color="var(--text-muted)"/>
+                <span style={{ fontSize:11, color:'var(--text-muted)' }}>Selecione uma turma para continuar</span>
+              </div>
+            )}
+
+            {visible.map(t => {
+              const isSel = selectedId===t.id;
+              const isHov = hoveredId===t.id && !isSel;
+              const prazoShort = t.prazo==='Indeterminado'?'Indeterminado':t.prazo.split(' ')[0];
+              const btnLabelInline = t.rawPrice>0?`Comprar por ${t.price}`:'Fazer inscrição';
+
+              /* ── MOBILE card ── */
+              if (isMobile) return (
+                <div key={t.id}
+                  ref={el => el ? cardRefs.current.set(t.id,el) : cardRefs.current.delete(t.id)}
+                  onClick={() => handleTurmaClick(t.id)}
+                  style={{
+                    borderRadius: 10, marginBottom: 8,
+                    border: `2px solid ${isSel ? 'var(--brand)' : 'var(--border-subtle)'}`,
+                    background: isSel ? 'var(--brand-light)' : '#fff',
+                    boxShadow: isSel ? '0 2px 10px rgba(232,119,34,0.13)' : '0 1px 3px rgba(0,0,0,0.05)',
+                    transition: 'border-color 0.2s, background 0.2s, box-shadow 0.2s',
+                    overflow: 'hidden',
+                    cursor: enrollStatus !== 'default' ? 'default' : 'pointer',
+                    WebkitTapHighlightColor: 'transparent',
+                  }}
+                >
+                  <div style={{ padding: '14px 14px 12px', display: 'flex', gap: 12, alignItems: 'flex-start' }}>
+                    {/* Selection indicator */}
+                    <div style={{
+                      flexShrink: 0, width: 20, height: 20, borderRadius: '50%', marginTop: 2,
+                      border: `2px solid ${isSel ? 'var(--brand)' : 'var(--border)'}`,
+                      background: isSel ? 'var(--brand)' : '#fff',
+                      display: 'flex', alignItems: 'center', justifyContent: 'center',
+                      transition: 'all 0.18s ease',
+                    }}>
+                      {isSel && (
+                        <svg width="10" height="8" viewBox="0 0 10 8" fill="none">
+                          <path d="M1 4L3.5 6.5L9 1" stroke="#fff" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"/>
+                        </svg>
+                      )}
+                    </div>
+                    {/* Info */}
+                    <div style={{ flex: 1, minWidth: 0 }}>
+                      <div style={{
+                        fontSize: 14, fontWeight: 600, lineHeight: 1.35,
+                        color: isSel ? 'var(--brand-dark)' : 'var(--text-primary)', marginBottom: 6,
+                      }}>{t.title}</div>
+                      <div style={{ display: 'flex', flexDirection: 'column', gap: 3 }}>
+                        <div style={{ display: 'flex', gap: 8, alignItems: 'center' }}>
+                          <Icon name="calendar" size={12} color="var(--text-muted)"/>
+                          <span style={{ fontSize: 12, color: 'var(--text-muted)' }}>{t.prazo}</span>
+                        </div>
+                        <div style={{ display: 'flex', gap: 8, alignItems: 'center' }}>
+                          <Icon name="users" size={12} color="var(--text-muted)"/>
+                          <span style={{ fontSize: 12, color: 'var(--text-muted)' }}>{t.vagas}</span>
+                        </div>
+                      </div>
+                    </div>
+                    {/* Price */}
+                    <div style={{ flexShrink: 0 }}>
+                      <span style={{
+                        fontSize: 15, fontWeight: 700,
+                        color: t.rawPrice === 0 ? 'var(--success)' : isSel ? 'var(--brand-dark)' : 'var(--text-secondary)',
+                      }}>{t.price}</span>
+                    </div>
+                  </div>
+                  {/* Status strip */}
+                  {isSel && enrollStatus === 'pending' && (
+                    <div style={{ display:'flex', alignItems:'center', gap:8, padding:'9px 14px', borderTop:'1px solid var(--brand)', background:'rgba(232,119,34,0.06)', fontSize:12, fontWeight:600, color:'var(--brand)' }}>
+                      <Icon name="clock" size={14} color="var(--brand)"/> Aguardando aprovação do gestor
+                    </div>
+                  )}
+                  {isSel && enrollStatus === 'enrolled' && (
+                    <div style={{ padding:'10px 14px', borderTop:'1px solid #C7E6CB', background:'#EDF7EE', display:'flex', flexDirection:'column', gap:8 }}>
+                      <span style={{ display:'flex', alignItems:'center', gap:8, fontSize:12, fontWeight:600, color:'#2E7D32' }}>
+                        <Icon name="check" size={14} color="#2E7D32"/> Inscrição confirmada
+                      </span>
+                      <Button variant="primary" size="sm" fullWidth
+                        onClick={e => { e.stopPropagation(); window.NavLector.paraAssistirTrilha(); }}>
+                        Acessar trilha
+                      </Button>
+                    </div>
+                  )}
+                  {isSel && enrollStatus === 'payment' && (
+                    <div style={{ padding:'10px 14px', borderTop:'1px solid var(--border-subtle)', background:'rgba(255,255,255,0.8)' }}>
+                      <Button variant="primary" size="sm" fullWidth icon="credit-card" onClick={e => { e.stopPropagation(); setModal('boleto'); }}>Efetuar pagamento</Button>
+                    </div>
+                  )}
+                  {isSel && enrollStatus === 'rejected' && (
+                    <div style={{ display:'flex', alignItems:'center', gap:8, padding:'9px 14px', borderTop:'1px solid #FECACA', background:'#FDECEC', fontSize:12, fontWeight:500, color:'#B91C1C' }}>
+                      <Icon name="alert-circle" size={14} color="var(--danger)"/> Matrícula recusada — toque em Reenviar abaixo
+                    </div>
+                  )}
+                </div>
+              );
+
+              /* ── DESKTOP card (original, untouched) ── */
+              return (
+                <div key={t.id}
+                  ref={el => el ? cardRefs.current.set(t.id,el) : cardRefs.current.delete(t.id)}
+                  style={{ borderRadius:6, marginBottom:4, transition:'border-color 0.22s ease, background 0.22s ease, box-shadow 0.22s ease', border:`1.5px solid ${isSel?'var(--brand)':isHov?'var(--border)':'var(--border-subtle)'}`, background:isSel?'var(--brand-light)':'#fff', boxShadow:isSel?'0 2px 8px rgba(232,119,34,0.12)':'none', overflow:'hidden' }}
+                >
+                  <div
+                    onClick={() => handleTurmaClick(t.id)}
+                    onMouseEnter={() => setHoveredId(t.id)}
+                    onMouseLeave={() => setHoveredId(null)}
+                    style={{ display:'flex', alignItems:'center', gap:8, padding:'7px 8px', cursor:enrollStatus!=='default'?'default':'pointer', background:!isSel&&isHov?'var(--bg-subtle)':'transparent', transition:'background 0.13s' }}
+                  >
+                    <div style={{ flexShrink:0, width:14, height:14, borderRadius:'50%', border:`2px solid ${isSel?'var(--brand)':'var(--border)'}`, display:'flex', alignItems:'center', justifyContent:'center', transition:'border-color 0.2s ease' }}>
+                      <div style={{ width:6, height:6, borderRadius:'50%', background:'var(--brand)', opacity:isSel?1:0, transform:isSel?'scale(1)':'scale(0)', transition:'opacity 0.18s ease, transform 0.18s ease' }}/>
+                    </div>
+                    <div style={{ flex:1, minWidth:0 }}>
+                      <div style={{ fontSize:12, fontWeight:600, lineHeight:1.3, color:isSel?'var(--brand-dark)':'var(--text-primary)', overflow:'hidden', textOverflow:'ellipsis', whiteSpace:'nowrap' }}>{t.title}</div>
+                      <div style={{ fontSize:11, color:'var(--text-muted)', marginTop:1 }}>{prazoShort} · {t.vagas}</div>
+                    </div>
+                    <div style={{ flexShrink:0, display:'flex', flexDirection:'column', alignItems:'flex-end', gap:3 }}>
+                      <span style={{ fontSize:12, fontWeight:600, color:t.rawPrice===0?'var(--success)':isSel?'var(--brand-dark)':'var(--text-secondary)' }}>{t.price}</span>
+                    </div>
+                  </div>
+                  <div style={{ display:'grid', gridTemplateRows:isSel?'1fr':'0fr', transition:'grid-template-rows 0.26s cubic-bezier(0.4, 0, 0.2, 1)' }}>
+                    <div style={{ overflow:'hidden' }}>
+                      {enrollStatus==='default' && (
+                        <div style={{ padding:'0 8px 10px 8px' }}>
+                          <div style={{ padding:'8px 10px', background:'rgba(255,255,255,0.7)', borderRadius:6, marginBottom:8, border:'1px solid var(--border-subtle)' }}>
+                            <div style={{ fontSize:11, fontWeight:600, color:'var(--text-primary)', lineHeight:1.4, marginBottom:4 }}>{t.title}</div>
+                            <div style={{ display:'flex', flexDirection:'column', gap:2 }}>
+                              {[['Período',t.prazo],['Vagas',t.vagas],['Aula presencial',t.aulaPresencial],['Instrutores',t.instrutores],['Local',t.local]].map(([k,v])=>(
+                                <div key={k} style={{ display:'flex', gap:6 }}>
+                                  <span style={{ fontSize:10, color:'var(--text-muted)', width:72, flexShrink:0 }}>{k}</span>
+                                  <span style={{ fontSize:10, fontWeight:600, color:'var(--text-secondary)' }}>{v}</span>
+                                </div>
+                              ))}
+                              {t.observacoes && (
+                                <div style={{ display:'flex', gap:6, marginTop:2 }}>
+                                  <span style={{ fontSize:10, color:'var(--text-muted)', width:72, flexShrink:0 }}>Observações</span>
+                                  <span style={{ fontSize:10, color:'var(--text-secondary)', lineHeight:1.4 }}>{t.observacoes}</span>
+                                </div>
+                              )}
+                            </div>
+                          </div>
+                          <div style={{ display:'flex', flexDirection:'column', gap:5 }}>
+                            <Button variant="primary" size="sm" fullWidth onClick={handleMainAction}>{btnLabelInline}</Button>
+                            <Button variant="secondary" size="xs" fullWidth>Registrar interesse</Button>
+                          </div>
+                        </div>
+                      )}
+                      {enrollStatus==='pending' && (
+                        <div style={{ padding:'0 8px 10px' }}>
+                          <div style={{ display:'flex', alignItems:'center', justifyContent:'center', gap:8, padding:'8px', borderRadius:6, fontSize:11, fontWeight:600, color:'var(--brand)', background:'rgba(255,255,255,0.8)', border:'1px solid var(--brand)' }}>
+                            <Icon name="clock" size={13} color="var(--brand)"/> Aguardando aprovação
+                          </div>
+                        </div>
+                      )}
+                      {enrollStatus==='enrolled' && (
+                        <div style={{ padding:'0 8px 10px', display:'flex', flexDirection:'column', gap:6 }}>
+                          <div style={{ display:'flex', alignItems:'center', justifyContent:'center', gap:8, padding:'8px', borderRadius:6, fontSize:11, fontWeight:600, color:'#2E7D32', background:'#EDF7EE', border:'1px solid #C7E6CB' }}>
+                            <Icon name="check" size={13} color="#2E7D32"/> Inscrição confirmada
+                          </div>
+                          <Button variant="primary" size="sm" fullWidth onClick={()=>window.NavLector.paraAssistirTrilha()}>Acessar trilha</Button>
+                        </div>
+                      )}
+                      {enrollStatus==='payment' && (
+                        <div style={{ padding:'0 8px 10px', display:'flex', flexDirection:'column', gap:6 }}>
+                          <Button variant="primary" size="sm" fullWidth icon="credit-card" onClick={()=>setModal('boleto')}>Efetuar pagamento</Button>
+                          <Button variant="secondary" size="xs" fullWidth onClick={()=>window.NavLector.paraAssistirTrilha()}>Acessar trilha</Button>
+                        </div>
+                      )}
+                      {enrollStatus==='rejected' && (
+                        <div style={{ padding:'0 8px 10px', display:'flex', flexDirection:'column', gap:6 }}>
+                          <div style={{ display:'flex', alignItems:'center', gap:7, padding:'7px 10px', background:'#FDECEC', border:'1px solid #FECACA', borderRadius:6 }}>
+                            <Icon name="alert-circle" size={13} color="var(--danger)"/>
+                            <span style={{ fontSize:11, color:'#B91C1C', fontWeight:500 }}>Matrícula recusada pelo gestor</span>
+                          </div>
+                          <Button variant="primary" size="sm" fullWidth icon="refresh-cw" onClick={()=>setModal('fields')}>Reenviar campos</Button>
+                        </div>
+                      )}
+                    </div>
+                  </div>
+                </div>
+              );
+            })}
+
+
+            {turmas.length > LIMIT && enrollStatus === 'default' && (
+              <button onClick={()=>setTurmasExpanded(v=>!v)} style={{ width:'100%', display:'flex', alignItems:'center', justifyContent:'center', gap:5, padding:'6px', marginTop:4, borderRadius:6, border:'1px dashed var(--border)', background:'transparent', fontSize:11, color:'var(--text-muted)', cursor:'pointer', transition:'all 130ms' }}
+                onMouseEnter={e=>{e.currentTarget.style.background='var(--bg-subtle)';e.currentTarget.style.color='var(--text-primary)';}}
+                onMouseLeave={e=>{e.currentTarget.style.background='transparent';e.currentTarget.style.color='var(--text-muted)';}}
+              >
+                <Icon name={turmasExpanded?'chevron-up':'chevron-down'} size={11}/>
+                {turmasExpanded?'Mostrar menos':`Ver mais ${hiddenCount} turma${hiddenCount!==1?'s':''}`}
+              </button>
+            )}
+          </div>
+
+          {/* Footer hint */}
+          {!selectedId && (
+            <div style={{ flexShrink:0, borderTop:'1px solid var(--border-subtle)', padding:'10px 12px' }}>
+              <div style={{ fontSize:11, color:'var(--text-muted)', textAlign:'center', lineHeight:1.5 }}>Selecione uma turma para ver as opções de inscrição</div>
+            </div>
+          )}
+        </aside>
+
+        {/* ── CONTENT AREA ── */}
+        <main
+          className={isMobile ? `mob-pane mob-pane-content${mobTab === 'conteudo' ? ' visible' : ''}` : ''}
+          style={isMobile ? { background:'#fff' } : { flex:1, overflowY:'auto', padding:'20px 28px' }}>
+
+          {/* ── h1, descrição e badges — apenas no desktop ── */}
+          {!isMobile && (
+            <>
+              <h1 style={{ fontSize: 22, fontWeight: 700, lineHeight: 1.35, color: 'var(--text-primary)', marginBottom: 6 }}>
+                {tituloDaVitrine('Trilha de Formação: Liderança do Futuro')}
+              </h1>
+
+              <p style={{ fontSize:13, color:'var(--text-secondary)', lineHeight:1.65, marginBottom:4, display:descExpanded?'block':'-webkit-box', WebkitLineClamp:descExpanded?undefined:2, WebkitBoxOrient:descExpanded?undefined:'vertical', overflow:descExpanded?'visible':'hidden' }}>
+                Esta trilha foi desenhada para desenvolver as competências essenciais dos líderes da nossa organização. Através de uma jornada estruturada em etapas, você passará por fundamentos teóricos, práticas de gestão de equipes e resolução de conflitos, combinando diversos formatos de conteúdo e treinamentos imersivos. A liderança contemporânea exige empatia, visão estratégica e a capacidade de inspirar pessoas.
+              </p>
+              <button onClick={()=>setDescExpanded(v=>!v)} style={{ display:'flex', alignItems:'center', gap:4, marginBottom:12, fontSize:12, color:'var(--brand)', background:'none', border:'none', cursor:'pointer', padding:0 }}>
+                {descExpanded?<>Recolher <Icon name="chevron-up" size={11} color="var(--brand)"/></> : <>Ler descrição completa <Icon name="chevron-down" size={11} color="var(--brand)"/></>}
+              </button>
+
+              <div style={{ display:'flex', gap:6, marginBottom:16 }}>
+                <Badge variant="default">120 horas</Badge>
+                <Badge variant="navy">3 etapas</Badge>
+                <Badge variant="teal">7 treinamentos</Badge>
+              </div>
+
+              <div style={{ height:1, background:'var(--border-subtle)', margin:'0 -28px' }}/>
+
+              {/* Tabs */}
+              <div style={{ display:'flex', borderBottom:'1px solid var(--border-subtle)', margin:'0 -28px', padding:'0 28px' }}>
+                {tabs.map(tab=>(
+                  <button key={tab.id} onClick={()=>setActiveTab(tab.id)} style={{ fontSize:13, padding:'9px 16px', marginBottom:-1, color:activeTab===tab.id?'var(--brand)':'var(--text-muted)', borderBottom:`2px solid ${activeTab===tab.id?'var(--brand)':'transparent'}`, fontWeight:activeTab===tab.id?600:400, background:'transparent', border:'none', borderTop:'none', borderLeft:'none', borderRight:'none', cursor:'pointer', transition:'color 130ms', whiteSpace:'nowrap' }}
+                    onMouseEnter={e=>{if(activeTab!==tab.id)e.currentTarget.style.color='var(--text-primary)';}}
+                    onMouseLeave={e=>{if(activeTab!==tab.id)e.currentTarget.style.color='var(--text-muted)';}}
+                  >{tab.label}</button>
+                ))}
+              </div>
+
+              {/* Tab content */}
+              <div style={{ paddingTop:16, animation:'fadeIn 0.15s ease' }} key={activeTab}>
+                {activeTab==='conteudos' && (
+                  <div style={{ display:'flex', flexDirection:'column', gap:10 }}>
+                    {etapas.map((etapa)=><EtapaBlock key={etapa.id} etapa={etapa} defaultOpen={true}/>)}
+                  </div>
+                )}
+                {activeTab==='resumo' && (
+                  <p style={{ fontSize:13, color:'var(--text-secondary)', lineHeight:1.7, fontStyle:'italic' }}>
+                    "Uma jornada completa de desenvolvimento para formar os líderes do futuro, combinando teoria, prática e autoconhecimento em uma trilha estruturada e imersiva."
+                  </p>
+                )}
+                {activeTab==='autor' && (
+                  <div style={{ display:'flex', alignItems:'center', gap:14 }}>
+                    <img src="https://picsum.photos/seed/leader/100/100" alt="Autor" referrerPolicy="no-referrer" style={{ width:44, height:44, borderRadius:'50%', border:'1px solid var(--border)', objectFit:'cover', flexShrink:0 }}/>
+                    <div>
+                      <div style={{ fontSize:13, fontWeight:600, color:'var(--text-primary)' }}>Equipe de Desenvolvimento Humano</div>
+                      <div style={{ fontSize:12, color:'var(--text-muted)', marginTop:2 }}>Especialistas em Liderança e Gestão de Pessoas</div>
+                    </div>
+                  </div>
+                )}
+              </div>
+            </>
+          )}
+
+          {/* ── MOBILE: tudo empilhado em página (sem tabs) ── */}
+          {isMobile && (
+            <div style={{ display:'flex', flexDirection:'column' }}>
+
+              {/* Seção: Conteúdos */}
+              <div style={{ padding:'16px 0 0' }}>
+                <div style={{ fontSize:11, fontWeight:700, color:'var(--text-muted)', textTransform:'uppercase', letterSpacing:'0.08em', marginBottom:10 }}>
+                  Conteúdos
+                </div>
+                <div style={{ display:'flex', flexDirection:'column', gap:10 }}>
+                  {etapas.map((etapa)=><EtapaBlock key={etapa.id} etapa={etapa} defaultOpen={true}/>)}
+                </div>
+              </div>
+
+              {/* Divider */}
+              <div style={{ height:1, background:'var(--border-subtle)', margin:'20px 0 0' }}/>
+
+              {/* Seção: Resumo */}
+              <div style={{ padding:'16px 0' }}>
+                <div style={{ fontSize:11, fontWeight:700, color:'var(--text-muted)', textTransform:'uppercase', letterSpacing:'0.08em', marginBottom:8 }}>
+                  Resumo
+                </div>
+                <p style={{ fontSize:14, color:'var(--text-secondary)', lineHeight:1.7, fontStyle:'italic', margin:0 }}>
+                  "Uma jornada completa de desenvolvimento para formar os líderes do futuro, combinando teoria, prática e autoconhecimento em uma trilha estruturada e imersiva."
+                </p>
+              </div>
+
+              {/* Divider */}
+              <div style={{ height:1, background:'var(--border-subtle)' }}/>
+
+              {/* Seção: Sobre o autor */}
+              <div style={{ padding:'16px 0 24px' }}>
+                <div style={{ fontSize:11, fontWeight:700, color:'var(--text-muted)', textTransform:'uppercase', letterSpacing:'0.08em', marginBottom:12 }}>
+                  Sobre o autor
+                </div>
+                <div style={{ display:'flex', alignItems:'center', gap:14 }}>
+                  <img src="https://picsum.photos/seed/leader/100/100" alt="Autor" referrerPolicy="no-referrer" style={{ width:48, height:48, borderRadius:'50%', border:'1px solid var(--border)', objectFit:'cover', flexShrink:0 }}/>
+                  <div>
+                    <div style={{ fontSize:14, fontWeight:600, color:'var(--text-primary)' }}>Equipe de Desenvolvimento Humano</div>
+                    <div style={{ fontSize:13, color:'var(--text-muted)', marginTop:3 }}>Especialistas em Liderança e Gestão de Pessoas</div>
+                  </div>
+                </div>
+              </div>
+
+            </div>
+          )}
+        </main>
+      </div>
+
+
+      {/* Mobile bottom CTA bar */}
+      {isMobile && mobTab === 'turmas' && (
+        <div className="mob-bottom-bar">
+          <Button variant="secondary" size="sm" style={{ flex:'0 0 auto', minWidth:120 }}>Registrar interesse</Button>
+          <Button
+            variant="primary" size="md" fullWidth
+            onClick={selectedId ? handleMainAction : undefined}
+            disabled={!selectedId}
+          >
+            {!selectedId
+              ? 'Selecione uma turma'
+              : selected?.rawPrice > 0
+                ? `Inscrever por ${selected.price}`
+                : 'Fazer inscrição'
+            }
+          </Button>
+        </div>
+      )}
+
+      {/* Modals */}
+      <PaymentModal isOpen={modal==='payment'} onClose={()=>setModal(null)} turma={selected} onSuccess={handlePaymentSuccess}/>
+      <BoletoModal  isOpen={modal==='boleto'}  onClose={()=>setModal(null)} price={selected?.rawPrice??0}/>
+      <CustomFieldsModal isOpen={modal==='fields'} onClose={()=>setModal(null)} onConfirm={handleFieldsConfirm}/>
+
+      {/* Cenarios de aprovacao (so nesta tela) */}
+      {MODO_APROVACAO && (<>
+        {/* Demo controls */}
+        <div style={{ position:'fixed', bottom:24, left:'50%', transform:'translateX(-50%)', background:'rgba(255,255,255,0.9)', backdropFilter:'blur(8px)', border:'1px solid var(--border)', borderRadius:999, padding:'6px 10px', display:'flex', alignItems:'center', gap:6, boxShadow:'var(--shadow-md)', zIndex:200, fontSize:11, color:'var(--text-muted)' }}>
+          <span style={{ marginRight:4 }}>Demo:</span>
+          {[{label:'Default',val:'default'},{label:'Inscrito',val:'enrolled'},{label:'Pendente',val:'pending'},{label:'Pagamento',val:'payment'},{label:'Recusado',val:'rejected'}].map(s=>(
+            <button key={s.val} onClick={()=>setEnrollStatus(s.val)} style={{ padding:'3px 10px', borderRadius:999, fontSize:11, fontWeight:600, cursor:'pointer', background:enrollStatus===s.val?'var(--brand)':'var(--bg-subtle)', color:enrollStatus===s.val?'#fff':'var(--text-secondary)', border:'none', transition:'all 130ms' }}>{s.label}</button>
+          ))}
+          <div style={{ width:1, height:16, background:'var(--border)', margin:'0 2px' }}/>
+          <button onClick={()=>setModal('payment')} style={{ padding:'3px 10px', borderRadius:999, fontSize:11, fontWeight:600, cursor:'pointer', background:'var(--bg-subtle)', color:'var(--text-secondary)', border:'none' }}>Modal Pag.</button>
+          <button onClick={()=>setModal('fields')} style={{ padding:'3px 10px', borderRadius:999, fontSize:11, fontWeight:600, cursor:'pointer', background:'var(--bg-subtle)', color:'var(--text-secondary)', border:'none' }}>Campos</button>
+        </div>
+
+        {/* Fluxo: apos a inscricao segue para a tela de assistir */}
+        <BarraPosInscricao status={enrollStatus} />
+      </>)}
+
+      <TweaksPanel>
+        <TweakSection label="Aparência"/>
+        <TweakRadio label="Cor de destaque" value={tweaks.accentColor} options={[{value:'orange',label:'Laranja'},{value:'teal',label:'Teal'},{value:'navy',label:'Navy'},{value:'green',label:'Verde'}]} onChange={v=>setTweak('accentColor',v)}/>
+        <TweakToggle label="Imagem de capa" value={tweaks.showCoverImage} onChange={v=>setTweak('showCoverImage',v)}/>
+        <TweakSlider label="Largura da sidebar" value={tweaks.sidebarWidth} min={200} max={320} step={10} unit="px" onChange={v=>setTweak('sidebarWidth',v)}/>
+      </TweaksPanel>
+    </div>
+  );
+}
+
+const root = ReactDOM.createRoot(document.getElementById('root'));
+root.render(React.createElement(App));
+</script>
+</body>
+</html>

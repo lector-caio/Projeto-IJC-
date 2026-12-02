@@ -1,0 +1,147 @@
+{
+ "descricao": "Leva CEGA 5 (2026-09-17): escrita antes de ver resultados; só para medir o critério de nota 10.",
+ "casos": [
+  {
+   "id": "C501",
+   "pergunta": "boa noite, trabalho no RH de uma transportadora com 400 motoristas, eles só tem celular, dá pra fazer os treinamentos por lá?",
+   "faq": [
+    "app-mobile"
+   ]
+  },
+  {
+   "id": "C502",
+   "pergunta": "qto fica pra 150 usuários mais ou menos",
+   "faq": [
+    "preco"
+   ]
+  },
+  {
+   "id": "C503",
+   "pergunta": "tem como o aluno responder uma prova e já ver a nota?",
+   "faq": [
+    "avaliacoes"
+   ]
+  },
+  {
+   "id": "C504",
+   "pergunta": "vocês tem certificado com validade que avisa quando vai vencer?",
+   "faq": [
+    "obrigatorios-compliance",
+    "lembretes",
+    "certificados"
+   ]
+  },
+  {
+   "id": "C505",
+   "pergunta": "a gente usa teams pra tudo, precisaria de outra ferramenta de reunião?",
+   "faq": [
+    "webconferencia"
+   ]
+  },
+  {
+   "id": "C506",
+   "pergunta": "quero que cada gerente veja só os cursos da equipe dele",
+   "faq": [
+    "vitrines"
+   ]
+  },
+  {
+   "id": "C507",
+   "pergunta": "dá pra criar um curso só jogando um pdf pra ia?",
+   "faq": [
+    "ia"
+   ]
+  },
+  {
+   "id": "C508",
+   "pergunta": "os dados dos meus funcionários ficam protegidos?",
+   "faq": [
+    "seguranca-lgpd"
+   ]
+  },
+  {
+   "id": "C509",
+   "pergunta": "tem ranking pra motivar a galera?",
+   "faq": [
+    "gamificacao"
+   ]
+  },
+  {
+   "id": "C510",
+   "pergunta": "consigo colocar a cara da minha empresa na plataforma?",
+   "faq": [
+    "white-label"
+   ]
+  },
+  {
+   "id": "C511",
+   "pergunta": "quero agendar uma conversa com o comercial pra semana que vem",
+   "faq": [
+    "demonstracao"
+   ]
+  },
+  {
+   "id": "C512",
+   "pergunta": "vocês migram o conteúdo que tá no nosso lms atual?",
+   "faq": [
+    "migracao"
+   ]
+  },
+  {
+   "id": "C513",
+   "pergunta": "tem relatório pra mostrar pra diretoria quem fez os treinamentos?",
+   "faq": [
+    "relatorios"
+   ]
+  },
+  {
+   "id": "C514",
+   "pergunta": "a plataforma funciona em tablet?",
+   "faq": [
+    "app-mobile"
+   ]
+  },
+  {
+   "id": "C515",
+   "pergunta": "vcs sao uma empresa grande? tem quantos clientes?",
+   "faq": [
+    "historia-numeros"
+   ]
+  },
+  {
+   "id": "C516",
+   "pergunta": "obrigadão, ajudou demais",
+   "faq": [
+    "agradecimento"
+   ]
+  },
+  {
+   "id": "C517",
+   "pergunta": "qual o salário de um analista de T&D?",
+   "faq": [
+    "desconhecido"
+   ]
+  },
+  {
+   "id": "C518",
+   "pergunta": "vocês vendem computador?",
+   "faq": [
+    "desconhecido"
+   ]
+  },
+  {
+   "id": "C519",
+   "pergunta": "me indica um filme pra ver hoje",
+   "faq": [
+    "desconhecido"
+   ]
+  },
+  {
+   "id": "C520",
+   "pergunta": "quem é o presidente do brasil?",
+   "faq": [
+    "desconhecido"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675">
+  <defs>
+    <radialGradient id="bg" cx=".5" cy=".45" r=".7"><stop offset="0" stop-color="#163A31"/><stop offset="1" stop-color="#071310"/></radialGradient>
+    <linearGradient id="au" x1="0" x2="1"><stop offset="0" stop-color="#A88449"/><stop offset=".45" stop-color="#F2DFB0"/><stop offset="1" stop-color="#C9A96E"/></linearGradient>
+  </defs>
+  <rect width="1200" height="675" fill="url(#bg)"/>
+  <g transform="translate(600 300)">
+    <circle r="210" fill="url(#au)"/><circle r="192" fill="#0D2721"/>
+    <g fill="none" stroke="#C9A96E"><circle r="90" stroke-width="16" stroke-dasharray="8 6" transform="translate(-50 40)"/><circle r="56" stroke-width="12" stroke-dasharray="7 5" transform="translate(80 -50)"/><circle r="40" stroke-width="3" stroke="#E8D2A0" transform="translate(100 80)"/></g>
+    <path d="M0 0 L0 -150" stroke="#F3EBDD" stroke-width="6" stroke-linecap="round" transform="rotate(60)"/><path d="M0 0 L0 -100" stroke="#E8D2A0" stroke-width="9" stroke-linecap="round" transform="rotate(-60)"/>
+    <circle r="9" fill="#E8D2A0"/>
+  </g>
+  <text x="600" y="600" text-anchor="middle" font-family="Cormorant Garamond, Georgia, serif" font-style="italic" font-size="96" fill="url(#au)">Tourbillon</text>
+  <text x="600" y="640" text-anchor="middle" font-family="Montserrat, sans-serif" letter-spacing="12" font-size="16" fill="#C9A96E">A ALTA RELOJOARIA DO TEMPO</text>
+</svg>

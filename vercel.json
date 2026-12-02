@@ -1,0 +1,16 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": "vite",
+  "buildCommand": "npm run build",
+  "outputDirectory": "dist",
+  "rewrites": [
+    { "source": "/admin", "destination": "/admin.html" },
+    { "source": "/admin/:path*", "destination": "/admin.html" },
+    { "source": "/treinamento/:path*", "destination": "/index.html" },
+    { "source": "/trilha/:path*", "destination": "/index.html" },
+    { "source": "/trilha", "destination": "/index.html" },
+    { "source": "/minha-area", "destination": "/minha-area.html" },
+    { "source": "/social", "destination": "/social.html" },
+    { "source": "/((?!assets/|images/|uploads/|.*\\..*).*)", "destination": "/index.html" }
+  ]
+}

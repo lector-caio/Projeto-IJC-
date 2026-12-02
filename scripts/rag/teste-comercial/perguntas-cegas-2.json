@@ -1,0 +1,110 @@
+{
+ "descricao": "Leva CEGA 2 (2026-09-17): só para medir. Não ajuste olhando para ela.",
+ "casos": [
+  {
+   "id": "K001",
+   "pergunta": "quanto fica o plano pra uma empresa de 80 pessoas?",
+   "faq": [
+    "preco"
+   ]
+  },
+  {
+   "id": "K002",
+   "pergunta": "os colaboradores conseguem acessar pelo celular sem baixar nada?",
+   "faq": [
+    "app-mobile"
+   ]
+  },
+  {
+   "id": "K003",
+   "pergunta": "preciso engajar meu time nos treinamentos, o que vocês têm?",
+   "faq": [
+    "gamificacao"
+   ]
+  },
+  {
+   "id": "K004",
+   "pergunta": "dá pra subir meus vídeos de treinamento?",
+   "faq": [
+    "formatos-conteudo"
+   ]
+  },
+  {
+   "id": "K005",
+   "pergunta": "tem controle de treinamento vencido?",
+   "faq": [
+    "obrigatorios-compliance"
+   ]
+  },
+  {
+   "id": "K006",
+   "pergunta": "posso fazer reunião online dentro da plataforma?",
+   "faq": [
+    "webconferencia"
+   ]
+  },
+  {
+   "id": "K007",
+   "pergunta": "vocês integram com o senior?",
+   "faq": [
+    "integracoes"
+   ]
+  },
+  {
+   "id": "K008",
+   "pergunta": "como faço pra agendar uma apresentação?",
+   "faq": [
+    "demonstracao"
+   ]
+  },
+  {
+   "id": "K009",
+   "pergunta": "a plataforma é segura pros dados dos funcionários?",
+   "faq": [
+    "seguranca-lgpd"
+   ]
+  },
+  {
+   "id": "K010",
+   "pergunta": "dá pra colocar o logo da minha empresa?",
+   "faq": [
+    "white-label"
+   ]
+  },
+  {
+   "id": "K011",
+   "pergunta": "vocês têm suporte técnico?",
+   "faq": [
+    "suporte"
+   ]
+  },
+  {
+   "id": "K012",
+   "pergunta": "a ia monta prova automaticamente?",
+   "faq": [
+    "ia"
+   ]
+  },
+  {
+   "id": "K013",
+   "pergunta": "tem como mapear as habilidades da equipe?",
+   "faq": [
+    "talentos-pdi"
+   ]
+  },
+  {
+   "id": "K014",
+   "pergunta": "muito obrigado!",
+   "faq": [
+    "agradecimento"
+   ]
+  },
+  {
+   "id": "K015",
+   "pergunta": "qual o signo da lector?",
+   "faq": [
+    "desconhecido"
+   ]
+  }
+ ]
+}

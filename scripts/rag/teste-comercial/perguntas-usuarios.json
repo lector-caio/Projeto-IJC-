@@ -1,0 +1,218 @@
+{
+ "descricao": "30 mensagens de usuário (2026-09-17) usadas para alimentar o modo sem API.",
+ "casos": [
+  {
+   "id": "U001",
+   "pergunta": "oi tudo bem? queria entender melhor como funciona a plataforma de vocês",
+   "faq": [
+    "sobre-lector",
+    "ferramentas"
+   ]
+  },
+  {
+   "id": "U002",
+   "pergunta": "QUANTO CUSTA??",
+   "faq": [
+    "preco"
+   ]
+  },
+  {
+   "id": "U003",
+   "pergunta": "trabalho numa rede de supermercados com 1500 funcionários espalhados em várias lojas, dá pra treinar todo mundo pelo celular?",
+   "faq": [
+    "app-mobile"
+   ]
+  },
+  {
+   "id": "U004",
+   "pergunta": "vi o anúncio de vocês no instagram, o que é essa tal de IA que cria curso?",
+   "faq": [
+    "ia"
+   ]
+  },
+  {
+   "id": "U005",
+   "pergunta": "minha equipe odeia treinamento, como vocês fazem o pessoal engajar?",
+   "faq": [
+    "engajamento-treinamentos",
+    "gamificacao"
+   ]
+  },
+  {
+   "id": "U006",
+   "pergunta": "vcs tem cnpj? é empresa séria?",
+   "faq": [
+    "historia-numeros"
+   ]
+  },
+  {
+   "id": "U007",
+   "pergunta": "precisa instalar alguma coisa no computador dos funcionarios?",
+   "faq": [
+    "app-mobile"
+   ]
+  },
+  {
+   "id": "U008",
+   "pergunta": "dá pra mandar certificado com a assinatura do diretor?",
+   "faq": [
+    "certificados"
+   ]
+  },
+  {
+   "id": "U009",
+   "pergunta": "tenho uns 50 cursos em pdf e video, consigo colocar tudo lá?",
+   "faq": [
+    "formatos-conteudo"
+   ]
+  },
+  {
+   "id": "U010",
+   "pergunta": "quero fazer uma prova de múltipla escolha com nota mínima 7",
+   "faq": [
+    "avaliacoes"
+   ]
+  },
+  {
+   "id": "U011",
+   "pergunta": "somos uma indústria e precisamos controlar as NRs dos operadores",
+   "faq": [
+    "obrigatorios-compliance"
+   ]
+  },
+  {
+   "id": "U012",
+   "pergunta": "hoje uso google meet pras aulas, preciso continuar pagando?",
+   "faq": [
+    "webconferencia"
+   ]
+  },
+  {
+   "id": "U013",
+   "pergunta": "como sei quem assistiu a aula ao vivo até o fim?",
+   "faq": [
+    "gravacao-presenca"
+   ]
+  },
+  {
+   "id": "U014",
+   "pergunta": "a IA inventa informação errada?",
+   "faq": [
+    "ia-privacidade"
+   ]
+  },
+  {
+   "id": "U015",
+   "pergunta": "tem como os gestores verem o desempenho da equipe deles?",
+   "faq": [
+    "talentos-pdi"
+   ]
+  },
+  {
+   "id": "U016",
+   "pergunta": "preciso que todo mundo leia e assine o código de ética",
+   "faq": [
+    "documentos"
+   ]
+  },
+  {
+   "id": "U017",
+   "pergunta": "meus vendedores precisam treinar pitch, tem algo pra isso?",
+   "faq": [
+    "copiloto-vendas"
+   ]
+  },
+  {
+   "id": "U018",
+   "pergunta": "vocês integram com o totvs rm?",
+   "faq": [
+    "integracoes"
+   ]
+  },
+  {
+   "id": "U019",
+   "pergunta": "dá pra cadastrar 2 mil usuários de uma vez?",
+   "faq": [
+    "importar-usuarios"
+   ]
+  },
+  {
+   "id": "U020",
+   "pergunta": "quero vender meus cursos para alunos de fora da empresa, dá?",
+   "faq": [
+    "publico-externo",
+    "vender-cursos"
+   ]
+  },
+  {
+   "id": "U021",
+   "pergunta": "meu jurídico vai perguntar sobre lgpd",
+   "faq": [
+    "seguranca-lgpd"
+   ]
+  },
+  {
+   "id": "U022",
+   "pergunta": "dá pra ficar com o domínio treinamento.minhaempresa.com.br?",
+   "faq": [
+    "white-label"
+   ]
+  },
+  {
+   "id": "U023",
+   "pergunta": "e se der problema, tem alguém pra me atender?",
+   "faq": [
+    "suporte"
+   ]
+  },
+  {
+   "id": "U024",
+   "pergunta": "não tenho tempo de criar conteúdo, vocês criam?",
+   "faq": [
+    "conteudo-sob-demanda"
+   ]
+  },
+  {
+   "id": "U025",
+   "pergunta": "quanto tempo demora pra começar a usar?",
+   "faq": [
+    "prazo-implantacao"
+   ]
+  },
+  {
+   "id": "U026",
+   "pergunta": "dá pra testar uns dias antes de assinar?",
+   "faq": [
+    "teste-gratis"
+   ]
+  },
+  {
+   "id": "U027",
+   "pergunta": "prefiro falar pelo whatsapp",
+   "faq": [
+    "falar-humano"
+   ]
+  },
+  {
+   "id": "U028",
+   "pergunta": "obg pela atenção!!",
+   "faq": [
+    "agradecimento"
+   ]
+  },
+  {
+   "id": "U029",
+   "pergunta": "vcs são tipo o moodle?",
+   "faq": [
+    "diferenciais"
+   ]
+  },
+  {
+   "id": "U030",
+   "pergunta": "qual a cor preferida da lívia?",
+   "faq": [
+    "desconhecido"
+   ]
+  }
+ ]
+}

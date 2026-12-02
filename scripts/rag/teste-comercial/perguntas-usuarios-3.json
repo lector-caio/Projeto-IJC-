@@ -1,0 +1,219 @@
+{
+ "descricao": "30 mensagens de usuário, rodada 3 (2026-09-17), usadas para alimentar o modo sem API.",
+ "casos": [
+  {
+   "id": "X001",
+   "pergunta": "preço",
+   "faq": [
+    "preco"
+   ]
+  },
+  {
+   "id": "X002",
+   "pergunta": "demo",
+   "faq": [
+    "demonstracao"
+   ]
+  },
+  {
+   "id": "X003",
+   "pergunta": "app?",
+   "faq": [
+    "app-mobile"
+   ]
+  },
+  {
+   "id": "X004",
+   "pergunta": "a platafroma emite sertificado?",
+   "faq": [
+    "certificados"
+   ]
+  },
+  {
+   "id": "X005",
+   "pergunta": "do you have a mobile app?",
+   "faq": [
+    "app-mobile"
+   ]
+  },
+  {
+   "id": "X006",
+   "pergunta": "isso é golpe? nunca ouvi falar de vcs",
+   "faq": [
+    "historia-numeros"
+   ]
+  },
+  {
+   "id": "X007",
+   "pergunta": "vocês são melhores que a cornerstone?",
+   "faq": [
+    "diferenciais"
+   ]
+  },
+  {
+   "id": "X008",
+   "pergunta": "consigo sincronizar os treinamentos com a agenda do outlook?",
+   "faq": [
+    "calendario"
+   ]
+  },
+  {
+   "id": "X009",
+   "pergunta": "a plataforma tem acessibilidade pra deficientes visuais?",
+   "faq": [
+    "acessibilidade"
+   ]
+  },
+  {
+   "id": "X010",
+   "pergunta": "sou de uma cooperativa de crédito, vocês atendem esse segmento?",
+   "faq": [
+    "clientes-referencia"
+   ]
+  },
+  {
+   "id": "X011",
+   "pergunta": "construtora com muito peão de obra sem computador, funciona?",
+   "faq": [
+    "app-mobile"
+   ]
+  },
+  {
+   "id": "X012",
+   "pergunta": "preciso treinar o pessoal em LGPD, tem como?",
+   "faq": [
+    "obrigatorios-compliance",
+    "seguranca-lgpd"
+   ]
+  },
+  {
+   "id": "X013",
+   "pergunta": "dá pra fazer um curso com vários módulos e prova no fim de cada um?",
+   "faq": [
+    "trilhas",
+    "avaliacoes"
+   ]
+  },
+  {
+   "id": "X014",
+   "pergunta": "as questões da prova podem vir embaralhadas?",
+   "faq": [
+    "avaliacoes"
+   ]
+  },
+  {
+   "id": "X015",
+   "pergunta": "consigo ver quanto tempo cada um ficou na aula ao vivo?",
+   "faq": [
+    "gravacao-presenca"
+   ]
+  },
+  {
+   "id": "X016",
+   "pergunta": "o aluno consegue baixar o certificado depois?",
+   "faq": [
+    "certificados"
+   ]
+  },
+  {
+   "id": "X017",
+   "pergunta": "dá pra personalizar o layout do certificado?",
+   "faq": [
+    "certificados"
+   ]
+  },
+  {
+   "id": "X018",
+   "pergunta": "tem trilha de onboarding pronta?",
+   "faq": [
+    "onboarding",
+    "cursos-prontos"
+   ]
+  },
+  {
+   "id": "X019",
+   "pergunta": "quero que o novo colaborador faça a integração antes do primeiro dia",
+   "faq": [
+    "onboarding"
+   ]
+  },
+  {
+   "id": "X020",
+   "pergunta": "a ia cria prova a partir do meu procedimento?",
+   "faq": [
+    "ia"
+   ]
+  },
+  {
+   "id": "X021",
+   "pergunta": "posso pagar a plataforma parcelado?",
+   "faq": [
+    "condicoes-contrato"
+   ]
+  },
+  {
+   "id": "X022",
+   "pergunta": "o contrato é anual?",
+   "faq": [
+    "condicoes-contrato"
+   ]
+  },
+  {
+   "id": "X023",
+   "pergunta": "vcs tem escritório onde?",
+   "faq": [
+    "desconhecido"
+   ]
+  },
+  {
+   "id": "X024",
+   "pergunta": "tem suporte em português né?",
+   "faq": [
+    "suporte"
+   ]
+  },
+  {
+   "id": "X025",
+   "pergunta": "quantas empresas usam a lector?",
+   "faq": [
+    "historia-numeros"
+   ]
+  },
+  {
+   "id": "X026",
+   "pergunta": "vi que a microsoft usa, é verdade?",
+   "faq": [
+    "microsoft",
+    "clientes-referencia"
+   ]
+  },
+  {
+   "id": "X027",
+   "pergunta": "quero apresentar pra minha diretoria, tem material?",
+   "faq": [
+    "demonstracao"
+   ]
+  },
+  {
+   "id": "X028",
+   "pergunta": "me manda um vídeo mostrando a plataforma",
+   "faq": [
+    "demonstracao"
+   ]
+  },
+  {
+   "id": "X029",
+   "pergunta": "tá bom então",
+   "faq": [
+    "reacao-positiva"
+   ]
+  },
+  {
+   "id": "X030",
+   "pergunta": "tchau lívia",
+   "faq": [
+    "agradecimento"
+   ]
+  }
+ ]
+}

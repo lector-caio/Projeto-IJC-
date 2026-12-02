@@ -1,0 +1,3320 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="/favicon.ico" sizes="any" />
+<title>Treinamento Skill Suporte Lector — Conteúdo 2</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/lector-icons/css/lector-icons.css">
+<style>
+  :root{
+    --orange:#E87722; --orange-dark:#C4611A; --orange-subtle:#FDF0E6;
+    --teal:#1B8CA6; --teal-light:#E4F4F8;
+    --green:#3D8A52; --green-light:#EAF6EE; --success:#2E7D32;
+    --navy:#1C4B82; --navy-light:#E4EBF5;
+    --warn:#B45309; --warn-light:#FEF8EC;
+    --n0:#fff; --n50:#F9F9F9; --n100:#F5F5F5; --n200:#EBEBEB; --n300:#E0E0E0;
+    --n400:#CCCCCC; --n500:#999999; --n600:#666666; --n700:#444444; --n900:#1A1A1A;
+    --ink:#1A1A1A; --muted:#666; --sub:#999;
+    --sans:'Source Sans 3','Segoe UI',system-ui,sans-serif;
+    --r-sm:4px; --r-md:6px; --r-lg:8px;
+    --shadow-sm:0 1px 3px rgba(0,0,0,.08),0 1px 2px rgba(0,0,0,.04);
+    --shadow-md:0 4px 6px rgba(0,0,0,.07),0 2px 4px rgba(0,0,0,.05);
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;height:100%;}
+  body{font-family:var(--sans);color:var(--ink);background:var(--n0);font-size:14px;-webkit-font-smoothing:antialiased;}
+  .ui-icon{display:inline-flex;align-items:center;justify-content:center;line-height:1;flex:none;}
+  .ui-icon:before{width:auto;margin:0;}
+  .ui-teal{color:var(--teal);}
+  .ui-orange{color:var(--orange);}
+  .ui-warn{color:var(--warn);}
+  .ui-navy{color:var(--navy);}
+  .ui-green{color:var(--green);}
+  .ui-navy{color:var(--navy);}
+  .page-loader{position:fixed;inset:0;z-index:240;background:#fff;display:flex;align-items:center;justify-content:center;transition:opacity .32s ease,visibility .32s ease;}
+  body.page-loaded .page-loader{opacity:0;visibility:hidden;pointer-events:none;}
+  .lector-spinner{--size:56px;--blade-width:calc(var(--size)*.06);position:relative;width:var(--size);height:var(--size);transform:rotateZ(45deg);perspective:1000px;}
+  .ls-blade{position:absolute;inset:0;border-radius:50%;animation:lsSpin 1s linear infinite;}
+  .ls-blade-a{color:var(--orange);transform:rotateX(70deg);}
+  .ls-blade-b{color:var(--navy);transform:rotateY(70deg);animation-delay:.4s;}
+  @keyframes lsSpin{
+    0%,100%{box-shadow:var(--blade-width) 0 0 0 currentcolor;}
+    12%{box-shadow:var(--blade-width) var(--blade-width) 0 0 currentcolor;}
+    25%{box-shadow:0 var(--blade-width) 0 0 currentcolor;}
+    37%{box-shadow:calc(var(--blade-width) * -1) var(--blade-width) 0 0 currentcolor;}
+    50%{box-shadow:calc(var(--blade-width) * -1) 0 0 0 currentcolor;}
+    62%{box-shadow:calc(var(--blade-width) * -1) calc(var(--blade-width) * -1) 0 0 currentcolor;}
+    75%{box-shadow:0 calc(var(--blade-width) * -1) 0 0 currentcolor;}
+    87%{box-shadow:var(--blade-width) calc(var(--blade-width) * -1) 0 0 currentcolor;}
+  }
+  .app{display:flex;height:100vh;overflow:hidden;}
+  body.sidebar-collapsed .side{display:none;}
+
+  /* ───── Left panel ───── */
+  .side{width:clamp(288px,19vw,340px);flex:none;background:var(--n50);border-right:1px solid var(--n300);display:flex;flex-direction:column;}
+  .side-head{padding:14px 16px 8px;background:#ff8033;display:flex;align-items:flex-start;gap:12px;border:0;color:#fff;}
+  .side-head > div{order:2;min-width:0;padding-top:1px;}
+  .side-head .lbl{display:none;}
+  .side-head h1{max-width:170px;font-size:18px;font-weight:700;color:#fff;margin:0;line-height:1.15;}
+  .closebtn{width:34px;height:34px;border-radius:50%;border:1.5px solid var(--n300);background:#fff;color:var(--muted);display:flex;align-items:center;justify-content:center;cursor:pointer;flex:none;transition:.12s;}
+  .closebtn:hover{border-color:var(--orange);color:var(--orange);}
+  .side-head .closebtn{order:1;width:42px;height:42px;margin-top:2px;border:0;border-radius:4px;background:transparent;color:#fff;}
+  .side-head .closebtn svg{width:28px;height:28px;}
+  .side-head .closebtn .ui-icon{font-size:24px;}
+  .side-head .closebtn:hover{background:rgba(255,255,255,.14);color:#fff;border-color:transparent;}
+
+  .progress-box{padding:10px 16px 16px;background:#ff8033;border-bottom:0;display:block;}
+  .progress-box .pm{display:block;margin-top:14px;}
+  .progress-box .pm:first-child{margin-top:0;}
+  .ring{ --p:26; width:56px;height:56px;flex:none;border-radius:50%;position:relative;
+    background:conic-gradient(var(--orange) calc(var(--p)*1%), var(--n200) 0);}
+  .ring.teal{background:conic-gradient(var(--teal) calc(var(--p)*1%), var(--n200) 0);}
+  .ring::after{content:'';position:absolute;inset:6px;background:var(--n50);border-radius:50%;}
+  .ring b{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;z-index:1;font-size:14px;font-weight:700;color:var(--ink);}
+  .progress-box .ring{display:none;}
+  .pm .pt{font-size:12px;font-weight:700;letter-spacing:0;text-transform:uppercase;color:#fff;line-height:1;display:flex;align-items:center;justify-content:space-between;margin-bottom:7px;}
+  .pm .pt b{font-size:12px;font-weight:700;color:#fff;}
+  .meter{height:5px;border-radius:99px;background:rgba(255,255,255,.34);overflow:hidden;}
+  .meter i{display:block;width:calc(var(--p)*1%);height:100%;border-radius:inherit;background:#fff;}
+
+  .conteudos{flex:1;overflow-y:auto;padding:8px 6px;}
+  .conteudos-lista{border:1px solid var(--n300);border-radius:var(--r-md);background:#fff;overflow:hidden;}
+  .conteudo{display:flex;align-items:flex-start;gap:8px;padding:10px 8px;border-bottom:1px solid var(--n100);cursor:pointer;transition:background .1s;}
+  .conteudo:last-child{border-bottom:none;}
+  .conteudo:hover{background:var(--n50);}
+  .conteudo.checked:not(.active){background:rgba(61,138,82,.05);}
+  .conteudo.checked .ctico{color:var(--green);transition:color .15s;}
+  .ctico{transition:color .15s;}
+  @property --fpct{syntax:'<number>';initial-value:0;inherits:false;}
+  @keyframes fillDonut{from{--fpct:0}to{--fpct:100}}
+  @keyframes paAppear{from{opacity:0;transform:scale(.7)}to{opacity:1;transform:scale(1)}}
+  .pa-pie.filling{background:radial-gradient(circle at center,var(--n0) 0 54%,transparent 56%),conic-gradient(var(--orange) calc(var(--fpct)*1%),var(--n300) 0);animation:fillDonut .8s cubic-bezier(.25,.8,.25,1) forwards;}
+  .pa.pa-new{animation:paAppear .25s ease-out;}
+  .conteudo.active{background:var(--orange-subtle);border-left:3px solid var(--orange);padding-left:5px;}
+  .conteudo.locked{background:#f7f7f7;cursor:not-allowed;opacity:.74;}
+  .conteudo.locked:hover{background:#f7f7f7;}
+  .conteudo.locked .ctico{background:#eceff1!important;}
+  .conteudo.locked svg{stroke:#a8adb4!important;}
+  .conteudo.locked svg [fill]{fill:#a8adb4!important;}
+  .conteudo.locked .ui-icon{color:#a8adb4!important;}
+  .conteudo.locked .cc-name{color:#858b94;}
+  .conteudo.locked .cc-type{color:#a0a5ad;}
+  .ctico{width:18px;flex:none;display:flex;align-items:flex-start;padding-top:2px;color:var(--n400);}
+  .ctico .ui-icon{font-size:15px;}
+  .ctico .ui-icon{font-size:16px;}
+  .conteudo .cc-mid{flex:1;min-width:0;display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"try try" "name name" "type type" "meta pa";column-gap:10px;row-gap:1px;align-items:center;align-content:start;min-height:72px;}
+  .conteudo .cc-name{grid-area:name;font-size:13px;font-weight:600;color:var(--ink);line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:default;}
+  .conteudo.active .cc-name{font-weight:600;}
+  .conteudo .cc-type{grid-area:type;font-size:10px;font-weight:500;letter-spacing:.04em;text-transform:uppercase;color:var(--sub);margin-top:0;display:flex;align-items:center;gap:5px;min-width:0;}
+  .pa{grid-area:pa;display:flex;justify-content:flex-end;align-items:center;gap:7px;margin-top:0;padding-right:2px;align-self:center;white-space:nowrap;}
+  .pa-item{display:inline-flex;align-items:center;gap:4px;color:var(--orange-dark);}
+  .pa .lab{min-width:8px;text-align:center;font-size:12px;font-weight:700;color:var(--orange);line-height:1;}
+  .pa-pie{width:32px;height:32px;border-radius:50%;background:radial-gradient(circle at center, var(--n0) 0 56%, transparent 58%), conic-gradient(var(--orange) calc(var(--pct,100)*1%), var(--n300) 0);color:var(--orange-dark);display:inline-flex;align-items:center;justify-content:center;font-size:9.5px;font-weight:800;letter-spacing:0;line-height:1;box-shadow:inset 0 0 0 1px rgba(0,0,0,.06);}
+  .conteudo.active .pa-pie{background:radial-gradient(circle at center, var(--orange-subtle) 0 56%, transparent 58%), conic-gradient(var(--orange) calc(var(--pct,100)*1%), #f3c8a1 0);}
+  .conteudo.locked .pa-pie{background:radial-gradient(circle at center, #f7f7f7 0 56%, transparent 58%), conic-gradient(#a8adb4 calc(var(--pct,100)*1%), #d9dde2 0);color:#7a8089;}
+  .pa .lab-hint{position:relative;display:inline-flex;align-items:center;justify-content:center;cursor:help;outline:none;}
+  .pa .lab-hint::before,.pa .lab-hint::after{position:absolute;left:50%;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .12s ease,transform .12s ease,visibility .12s ease;z-index:30;}
+  .pa .lab-hint::before{content:"";bottom:calc(100% + 2px);transform:translateX(-50%) translateY(3px);border:5px solid transparent;border-top-color:#1f2937;}
+  .pa .lab-hint::after{content:attr(data-hint);bottom:calc(100% + 12px);transform:translateX(-50%) translateY(3px);background:#1f2937;color:#fff;border-radius:4px;padding:5px 7px;font-size:11px;font-weight:700;line-height:1;white-space:nowrap;box-shadow:0 4px 12px rgba(0,0,0,.16);}
+  .pa .lab-hint:hover::before,.pa .lab-hint:hover::after,.pa .lab-hint:focus-visible::before,.pa .lab-hint:focus-visible::after{opacity:1;visibility:visible;transform:translateX(-50%) translateY(0);}
+  .cc-status{grid-area:meta;font-size:11px;font-weight:700;margin-top:0;line-height:1.2;}
+  .cc-status.approved{color:var(--green);}
+  .cc-status.failed{color:#c2410c;}
+  .cc-status.progress{color:var(--teal);}
+  .cc-status.muted{color:var(--sub);}
+  .cc-status.blocked{color:#7a8089;}
+  .cc-try{grid-area:try;font-size:10px;font-weight:400;color:var(--sub);white-space:nowrap;align-self:center;}
+  .cc-meta-row{grid-area:meta;display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:0;}
+  .cc-meta-row .cc-status,.cc-meta-row .cc-try{margin-top:0;}
+  /* Curso de certificação (?id=cert1-0): status com ícone de cadeado e foco visível */
+  .cc-status.com-icone{display:inline-flex;align-items:center;gap:4px;}
+  .cc-status.com-icone .ui-icon{font-size:11px;}
+  .conteudo[data-cert]:focus-visible{outline:2px solid var(--orange);outline-offset:-2px;}
+
+  /* ───── Main column ───── */
+  .main{flex:1;display:flex;flex-direction:column;min-width:0;}
+  .topbar{height:56px;flex:none;display:flex;align-items:center;gap:14px;padding:0 24px;border-bottom:1px solid var(--n300);background:#fff;}
+  .topbar-training-title{font-size:14px;font-weight:600;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+  .btn-accent{width:38px;height:38px;border-radius:50%;border:none;background:var(--orange);color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;flex:none;transition:.12s;box-shadow:0 2px 6px rgba(232,119,34,.32);padding:0;}
+  .btn-accent:hover{background:var(--orange-dark);}
+  .btn-accent.center.middle{align-items:center;justify-content:center;}
+  .btn-accent[class*=" icon-"]:before{width:auto;margin:0;font-size:18px;line-height:1;}
+  .crumbs{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--muted);flex-wrap:wrap;min-width:0;}
+  .crumbs .sep{color:var(--n400);font-size:16px;line-height:1;}
+  .crumbs a{color:var(--muted);text-decoration:none;cursor:pointer;}
+  .crumbs a:hover{color:var(--orange);}
+  .crumbs .cur{color:var(--orange);font-weight:600;}
+  .mobile-crumbs{display:none;}
+  .topbar-actions{margin-left:auto;display:flex;align-items:center;gap:16px;}
+  .iconbtn{color:var(--sub);cursor:pointer;display:flex;}
+  .iconbtn:hover{color:var(--muted);}
+  .avatar{width:32px;height:32px;border-radius:50%;background:var(--orange);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:600;font-size:13px;cursor:pointer;}
+
+  .scroll{flex:1;overflow-y:auto;}
+  .pagehead{padding:14px 24px 0;}
+  .trail-summary{min-height:146px;background:#fff;border:1px solid #dcdcdc;border-radius:6px;box-shadow:0 1px 3px rgba(0,0,0,.14);display:flex;align-items:center;gap:24px;padding:20px 24px;}
+  .trail-cover{width:196px;height:112px;margin:0;border:1px solid #ececec;border-radius:7px;overflow:hidden;background:#f6f7f8;flex:none;}
+  .trail-cover img{display:block;width:100%;height:100%;object-fit:cover;}
+  .trail-copy{min-width:0;flex:1;}
+  .trail-copy h2{font-size:22px;font-weight:700;margin:0;color:#111;line-height:1.2;}
+  body.inline-pdf-open .trail-summary,body.inline-video-open .trail-summary{display:none;}
+  body.inline-pdf-open .inline-media-reader,body.inline-video-open .inline-media-reader{display:flex;flex:1;min-width:0;}
+  .inline-pdf-head{display:none;height:44px;flex:none;background:#fff;border-bottom:1px solid var(--n300);align-items:center;padding:0 16px;}
+  .inline-pdf-title{font-size:13px;font-weight:700;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+  .inline-media-caption{display:none;margin:14px 2px 2px;font-size:19px;font-weight:700;color:var(--ink);line-height:1.3;}
+  body.inline-pdf-open .inline-media-caption,body.inline-video-open .inline-media-caption,body.inline-avaliacao-open .inline-media-caption{display:block;}
+  .inline-reader-back{display:none;align-items:center;justify-content:center;width:32px;height:32px;margin:0 8px 0 -6px;border:0;border-radius:50%;background:transparent;color:var(--orange);font-size:16px;cursor:pointer;}
+  .inline-reader-back:hover{background:var(--orange-subtle);}
+  /* resource-viewer lateral nav (Lector Live style) */
+  .resource-viewer-wrap{display:none;align-items:stretch;}
+  body.inline-pdf-open .resource-viewer-wrap,body.inline-video-open .resource-viewer-wrap{display:flex;}
+  .inline-media-reader{display:none;height:clamp(520px,calc(100vh - 150px),820px);min-height:0;background:#252525;border:1px solid #dcdcdc;border-radius:6px;box-shadow:0 1px 3px rgba(0,0,0,.14);overflow:hidden;flex-direction:column;}
+  .left-arrow-resource-area,.right-arrow-resource-area{flex:none;width:80px;display:flex;align-items:center;justify-content:center;position:relative;overflow:visible;z-index:20;}
+  .resource-arrow-btn{cursor:pointer;position:absolute;overflow:hidden;width:375px;height:110px;max-width:60px;max-height:60px;display:flex;align-items:center;justify-content:center;border-radius:20px;border:2px solid #fff;background:#eb6200;color:#fff;transition:opacity .3s, max-width .12s ease-in-out, max-height .12s ease-in-out, border-radius .12s;opacity:0;}
+  .left-arrow-resource-area .resource-arrow-btn{left:10px;}
+  .right-arrow-resource-area .resource-arrow-btn{right:10px;}
+  .resource-arrow-btn[disabled]{background:#d2d2d2;color:#888;pointer-events:none;}
+  .resource-viewer-wrap:hover .resource-arrow-btn{opacity:1;}
+  .resource-arrow-btn:not([disabled]):hover{max-width:375px;max-height:110px;}
+  .resource-arrow-btn > .btn-icon{font-size:30px;}
+  .resource-arrow-btn:not([disabled]):hover > .btn-icon{display:none;}
+  .resource-preview-panel{display:none;width:375px;min-width:375px;height:110px;padding:20px;color:#fff;flex:0 0 auto;flex-direction:row-reverse;justify-content:space-between;align-items:center;}
+  .resource-arrow-btn:not([disabled]):hover .resource-preview-panel{display:flex;}
+  .left-arrow-resource-area .resource-preview-panel{flex-direction:row;}
+  .left-arrow-resource-area .resource-preview-text-info{align-items:flex-end;}
+  .resource-preview-icon{font-size:45px;flex:none;}
+  .resource-preview-text-info{display:flex;flex-direction:column;}
+  .resource-preview-label{font-size:14px;opacity:.5;text-align:start;}
+  .resource-preview-name{font-weight:600;font-size:16px;line-height:26px;text-align:start;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;text-overflow:ellipsis;word-break:break-all;}
+  /* Mobile bottom nav */
+  .inline-content-nav{display:none;justify-content:space-between;align-items:center;margin-top:10px;}
+  .inline-content-nav-btn{display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:50%;border:0;background:var(--orange);color:#fff;cursor:pointer;transition:.12s;}
+  .inline-content-nav-btn:hover{background:var(--orange-dark);}
+  .inline-content-nav-btn:disabled{opacity:.35;cursor:default;pointer-events:none;}
+  .inline-content-nav-btn .ui-icon{font-size:15px;}
+  .inline-pdf-frame{width:100%;flex:1;min-height:0;border:0;background:#252525;}
+  .inline-video-frame{display:none;width:100%;flex:1;min-height:0;background:#111;object-fit:contain;}
+  body.inline-video-open .inline-pdf-frame{display:none;}
+  body.inline-video-open .inline-video-frame{display:block;}
+  .inline-avaliacao-frame{display:none;width:100%;flex:1;min-height:0;border:0;background:#fff;}
+  body.inline-avaliacao-open .inline-pdf-frame{display:none;}
+  body.inline-avaliacao-open .inline-avaliacao-frame{display:block;}
+  body.inline-avaliacao-open .resource-viewer-wrap{display:flex;}
+  body.inline-avaliacao-open .trail-summary{display:none;}
+  body.inline-avaliacao-open .inline-media-reader{display:flex;flex:1;min-height:0;}
+  .inline-scorm-frame{display:none;width:100%;flex:1;min-height:0;border:0;background:#fff;}
+  body.inline-scorm-open .inline-pdf-frame{display:none;}
+  body.inline-scorm-open .inline-scorm-frame{display:block;}
+  body.inline-scorm-open .resource-viewer-wrap{display:flex;}
+  body.inline-scorm-open .trail-summary{display:none;}
+  body.inline-scorm-open .inline-media-reader{display:flex;flex:1;min-height:0;}
+  body.inline-scorm-open .inline-media-caption{display:block;}
+  .tabs-wrap{position:relative;}
+  .tabs{display:flex;border-bottom:1px solid var(--n300);padding:0 32px;margin-top:0;position:sticky;top:0;background:#fff;z-index:10;}
+  .tab{padding:11px 0;margin-right:28px;font-size:14px;font-weight:500;color:var(--muted);border-bottom:2px solid transparent;margin-bottom:-1px;cursor:pointer;letter-spacing:.04em;text-transform:uppercase;transition:color .12s;white-space:nowrap;}
+  .tab:hover{color:var(--ink);}
+  .tab.active{color:var(--orange);font-weight:600;border-bottom-color:var(--orange);}
+  .tabs-nav-btn{display:none;position:absolute;top:0;bottom:1px;width:38px;align-items:center;z-index:11;border:0;padding:0;margin:0;cursor:pointer;background:transparent;opacity:1;transition:opacity .15s;}
+  .tabs-nav-btn.prev{left:0;justify-content:flex-start;background:linear-gradient(to left, rgba(255,255,255,0), #fff 60%);}
+  .tabs-nav-btn.next{right:0;justify-content:flex-end;background:linear-gradient(to right, rgba(255,255,255,0), #fff 60%);}
+  .tabs-nav-btn .chip{display:flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:50%;background:#fff;border:1px solid var(--n300);box-shadow:var(--shadow-sm);color:var(--sub);transition:background .15s,border-color .15s,color .15s,transform .1s;}
+  .tabs-nav-btn.prev .chip{margin-left:3px;}
+  .tabs-nav-btn.next .chip{margin-right:3px;}
+  .tabs-nav-btn .chip .ui-icon{font-size:10px;}
+  .tabs-nav-btn:hover .chip{background:var(--orange-subtle);border-color:var(--orange);color:var(--orange-dark);}
+  .tabs-nav-btn:active .chip{transform:scale(.88);}
+  .tabs-wrap.tabs-at-start .tabs-nav-btn.prev{opacity:0;pointer-events:none;}
+  .tabs-wrap.tabs-at-end .tabs-nav-btn.next{opacity:0;pointer-events:none;}
+
+  .panel{padding:24px 32px 56px;display:none;}
+  .panel.show{display:block;animation:fade .2s ease;}
+  @keyframes fade{from{opacity:0;transform:translateY(4px);}to{opacity:1;transform:none;}}
+
+  /* KPI */
+  .kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:18px;}
+  .kpi{background:#fff;border:1px solid var(--n300);border-top:3px solid var(--orange);border-radius:var(--r-md);padding:16px 18px;box-shadow:var(--shadow-sm);}
+  .kpi.teal{border-top-color:var(--teal);}
+  .kpi.navy{border-top-color:var(--navy);}
+  .kpi .klbl{font-size:11px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--sub);}
+  .kpi .kval{font-size:28px;font-weight:700;color:var(--ink);margin-top:8px;line-height:1;}
+  .kpi.teal .kval{color:var(--teal);font-size:20px;}
+  .kpi.navy .kval{color:var(--navy);}
+  .kpi .ksub{font-size:12px;color:var(--muted);margin-top:6px;}
+
+  .card{background:#fff;border:1px solid var(--n300);border-radius:var(--r-md);box-shadow:var(--shadow-sm);}
+  .card-head{display:flex;align-items:center;justify-content:space-between;padding:16px 18px 12px;border-bottom:1px solid var(--n200);gap:12px;flex-wrap:wrap;}
+  .card-head h3{font-size:16px;font-weight:600;margin:0;color:var(--ink);}
+  .card-body{padding:18px;}
+  .filters{display:flex;gap:8px;}
+  .selpill{font-size:12px;font-weight:600;color:var(--muted);background:var(--n100);border:1px solid var(--n300);border-radius:var(--r-sm);padding:5px 10px;display:inline-flex;align-items:center;gap:6px;cursor:pointer;transition:.12s;}
+  .selpill:hover{border-color:var(--n400);}
+  .selpill.on{background:var(--orange-subtle);border-color:#f0c79a;color:var(--orange-dark);}
+  .selpill.static{cursor:default;}
+  .selpill.static:hover{border-color:#f0c79a;}
+  button.selpill{font-family:var(--sans);}
+  .dropdown{position:relative;}
+  .dropdown-menu{position:absolute;right:0;top:calc(100% + 6px);min-width:178px;background:#fff;border:1px solid var(--n300);border-radius:var(--r-md);box-shadow:var(--shadow-md);padding:5px;z-index:20;display:none;}
+  .dropdown.open .dropdown-menu{display:block;}
+  .dd-opt{font-size:13px;color:var(--n700);padding:8px 10px;border-radius:var(--r-sm);cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:8px;}
+  .dd-opt:hover{background:var(--n100);}
+  .dd-opt.is-sel{background:var(--orange-subtle);color:var(--orange-dark);font-weight:600;}
+  .dd-opt .ck{opacity:0;}
+  .dd-opt.is-sel .ck{opacity:1;}
+  .dd-chev{transition:transform .2s;}
+  .dd-chev.ui-icon{font-size:13px;}
+  .dropdown.open .dd-chev{transform:rotate(180deg);}
+  .chart-hint{font-size:12px;color:var(--sub);margin-top:12px;}
+
+  /* chart */
+  .chart-wrap{display:flex;gap:10px;}
+  .yaxis{display:flex;flex-direction:column;justify-content:space-between;height:240px;padding-bottom:42px;font-size:11px;color:var(--sub);text-align:right;width:30px;flex:none;}
+  .plot-scroll{flex:1;overflow-x:auto;overflow-y:hidden;}
+  .plot-scroll::-webkit-scrollbar{height:9px;}
+  .plot-scroll::-webkit-scrollbar-thumb{background:var(--n300);border-radius:99px;}
+  .plot-scroll::-webkit-scrollbar-thumb:hover{background:var(--n400);}
+  .plot-scroll::-webkit-scrollbar-track{background:var(--n100);border-radius:99px;}
+  .plot{position:relative;min-width:100%;}
+  .grid-lines{position:absolute;inset:0 0 42px 0;display:flex;flex-direction:column;justify-content:space-between;}
+  .grid-lines i{border-top:1px solid var(--n200);height:0;}
+  .bars{position:relative;display:flex;align-items:flex-end;gap:18px;height:240px;padding-bottom:42px;}
+  .bar-col{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;position:relative;min-width:0;}
+  .bar{width:62%;max-width:54px;background:var(--orange);border-radius:4px 4px 0 0;transition:height .55s cubic-bezier(.2,.7,.2,1),background .12s;cursor:pointer;}
+  .bar-col:hover .bar{background:var(--orange-dark);}
+  .bar-col .blabel{position:absolute;bottom:-24px;font-size:13px;color:var(--muted);font-weight:500;text-align:center;width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+  .bar-col .bval{position:absolute;top:-22px;font-size:12px;font-weight:700;color:var(--orange-dark);opacity:0;transition:opacity .12s;}
+  .bar-col:hover .bval{opacity:1;}
+
+  /* Descrição / Resumo / Fóruns */
+  .desc{max-width:680px;}
+  .desc p{font-size:14px;line-height:1.6;color:var(--n700);margin:0 0 14px;}
+
+  /* Material Complementar */
+  .material-wrap{display:flex;flex-direction:column;gap:16px;}
+  .material-folders{border:1px solid var(--n300);border-radius:var(--r-md);background:#fff;overflow:hidden;}
+  .material-folders-head{padding:12px 14px;font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--sub);display:flex;align-items:center;gap:8px;border-bottom:1px solid var(--n200);}
+  .material-folder{display:flex;align-items:center;gap:10px;padding:12px 14px;font-size:13px;font-weight:600;color:var(--n700);cursor:pointer;border-bottom:1px solid var(--n100);transition:background .1s;}
+  .material-folder:last-child{border-bottom:none;}
+  .material-folder:hover{background:var(--n50);}
+  .material-folder .ui-icon{color:var(--sub);font-size:15px;}
+  .material-folder .chev{margin-left:auto;font-size:12px;color:var(--n400);}
+  .material-folder.active{background:var(--orange-subtle);color:var(--orange-dark);border-left:3px solid var(--orange);padding-left:11px;}
+  .material-folder.active .ui-icon{color:var(--orange);}
+  .material-main-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:13px;color:var(--muted);margin-bottom:14px;}
+  .material-main-head b{color:var(--orange-dark);}
+  .material-count{font-size:11px;font-weight:700;color:var(--sub);}
+  .material-files{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px;}
+  .material-file{border:1px solid var(--n300);border-radius:var(--r-md);padding:16px;background:#fff;box-shadow:var(--shadow-sm);}
+  .mf-top{display:flex;align-items:center;justify-content:space-between;gap:8px;}
+  .mf-type{font-size:11px;font-weight:700;letter-spacing:.04em;color:var(--orange);}
+  .mf-size{font-size:11px;color:var(--sub);}
+  .mf-name{font-size:13px;font-weight:700;color:var(--ink);margin-top:10px;line-height:1.35;}
+  .mf-download{margin-top:14px;width:100%;display:inline-flex;align-items:center;justify-content:center;gap:7px;font-family:var(--sans);font-size:12px;font-weight:700;color:var(--orange-dark);background:var(--orange-subtle);border:1px solid #f0c79a;border-radius:var(--r-sm);padding:9px 12px;cursor:pointer;transition:background .12s;}
+  .mf-download:hover{background:#f7dfc4;}
+
+  /* Sobre o Autor */
+  .author-row{display:flex;align-items:center;gap:18px;}
+  .author-avatar{width:72px;height:72px;flex:none;border-radius:50%;background:var(--n200);color:var(--n500);display:flex;align-items:center;justify-content:center;}
+  .author-avatar .ui-icon{font-size:34px;}
+  .author-info h3{margin:0;font-size:18px;font-weight:700;color:var(--ink);}
+
+  /* Tutores */
+  .tutores-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:16px;}
+  .tutor-card{background:#fff;border:1px solid var(--n300);border-radius:var(--r-md);box-shadow:var(--shadow-sm);padding:20px 18px;text-align:center;}
+  .tutor-avatar{width:64px;height:64px;margin:0 auto 12px;border-radius:50%;background:var(--n200);color:var(--n500);display:flex;align-items:center;justify-content:center;position:relative;}
+  .tutor-avatar .ui-icon{font-size:28px;}
+  .tutor-avatar::after{content:'';position:absolute;right:2px;bottom:2px;width:12px;height:12px;border-radius:50%;border:2px solid #fff;background:var(--n400);}
+  .tutor-avatar.online::after{background:var(--green);}
+  .tutor-name{font-size:14px;font-weight:700;color:var(--ink);}
+  .tutor-role{font-size:12px;color:var(--muted);margin-top:2px;}
+  .tutor-btn{margin-top:14px;width:100%;display:inline-flex;align-items:center;justify-content:center;gap:7px;font-family:var(--sans);font-size:12px;font-weight:700;color:var(--orange-dark);background:var(--orange-subtle);border:1px solid #f0c79a;border-radius:var(--r-sm);padding:9px 12px;cursor:pointer;transition:background .12s;}
+  .tutor-btn:hover{background:#f7dfc4;}
+
+  /* Sugestões */
+  .sugestoes-title{margin:0 0 16px;font-size:18px;font-weight:700;color:var(--navy);}
+  .sugestoes-group{margin-bottom:20px;}
+  .sugestoes-label{font-size:12px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--navy);}
+
+  /* Fóruns */
+  .forum-compose{background:#fff;border:1px solid var(--n300);border-radius:12px;box-shadow:var(--shadow-sm);padding:16px 18px;}
+  .forum-compose-top{display:flex;align-items:center;gap:12px;}
+  .forum-avatar{width:40px;height:40px;flex:none;border-radius:50%;background:var(--orange);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:13px;}
+  .forum-input{flex:1;min-width:0;border:1px solid var(--n300);border-radius:999px;padding:10px 16px;font-family:var(--sans);font-size:13px;color:var(--ink);background:var(--n50);}
+  .forum-input::placeholder{color:var(--sub);}
+  .forum-input:focus{outline:none;border-color:var(--orange);background:#fff;}
+  .forum-compose-bottom{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:14px;padding-top:14px;border-top:1px solid var(--n200);}
+  .forum-actions{display:flex;align-items:center;gap:18px;flex-wrap:wrap;}
+  .forum-action{display:inline-flex;align-items:center;gap:6px;background:none;border:0;font-family:var(--sans);font-size:12px;font-weight:600;color:var(--muted);cursor:pointer;padding:0;}
+  .forum-action:hover{color:var(--ink);}
+  .forum-action .ui-icon{font-size:15px;color:var(--sub);}
+  .forum-publish{border:0;border-radius:999px;padding:10px 26px;font-family:var(--sans);font-size:13px;font-weight:700;color:#fff;background:var(--orange);cursor:pointer;transition:.15s;}
+  .forum-publish:hover:not(:disabled){background:var(--orange-dark);}
+  .forum-publish:disabled{opacity:.45;cursor:default;}
+  .forum-image-preview{display:none;position:relative;margin-top:12px;border-radius:10px;overflow:hidden;border:1px solid var(--n300);max-width:220px;}
+  .forum-image-preview.show{display:block;}
+  .forum-image-preview img{display:block;width:100%;max-height:160px;object-fit:cover;}
+  .forum-image-remove{position:absolute;top:6px;right:6px;width:24px;height:24px;border:0;border-radius:50%;background:rgba(26,26,26,.55);color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0;}
+  .forum-image-remove:hover{background:rgba(26,26,26,.75);}
+  .forum-image-remove .ui-icon{font-size:13px;}
+
+  /* Fórum: feed de publicações */
+  .forum-feed{display:flex;flex-direction:column;gap:14px;margin-top:16px;}
+  .forum-post{background:#fff;border:1px solid var(--n300);border-radius:12px;box-shadow:var(--shadow-sm);padding:16px 18px;}
+  .forum-post-head{display:flex;align-items:center;gap:10px;margin-bottom:10px;}
+  .forum-post-avatar{width:38px;height:38px;flex:none;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:12px;}
+  .forum-post-name{font-size:13px;font-weight:700;color:var(--ink);}
+  .forum-post-date{font-size:11px;color:var(--sub);margin-top:1px;}
+  .forum-post-text{font-size:13px;line-height:1.55;color:var(--n700);white-space:pre-wrap;}
+  .forum-post-image{margin-top:12px;border-radius:8px;overflow:hidden;border:1px solid var(--n200);}
+  .forum-post-image img{display:block;width:100%;max-height:220px;object-fit:cover;}
+  .forum-feed-empty{font-size:13px;color:var(--sub);text-align:center;padding:20px 0;}
+  .forum-pubs-head{display:flex;align-items:center;gap:10px;margin:22px 0 14px;font-size:15px;font-weight:700;color:var(--ink);}
+  .forum-pubs-bar{width:4px;height:18px;border-radius:2px;background:var(--orange);flex:none;}
+  .forum-filters{display:flex;gap:10px;flex-wrap:wrap;}
+  .forum-search{flex:1;min-width:160px;display:flex;align-items:center;gap:8px;border:1px solid var(--n300);border-radius:999px;padding:9px 16px;background:#fff;}
+  .forum-search .ui-icon{font-size:14px;color:var(--sub);}
+  .forum-search input{flex:1;min-width:0;border:0;outline:0;font-family:var(--sans);font-size:13px;color:var(--ink);background:transparent;}
+  .forum-search input::placeholder{color:var(--sub);}
+  .forum-datefilter-wrap{position:relative;}
+  .forum-datefilter{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--n300);border-radius:999px;padding:9px 16px;background:#fff;font-size:13px;font-weight:600;color:var(--n700);cursor:pointer;white-space:nowrap;}
+  .forum-datefilter .chev{font-size:11px;color:var(--n400);margin-left:2px;}
+  .forum-datefilter.open{border-color:var(--orange);color:var(--orange-dark);}
+  .forum-datefilter.open .ui-icon{color:var(--orange-dark);}
+  .forum-datefilter.filled{border-color:var(--orange);color:var(--orange-dark);}
+  .forum-datefilter.filled .ui-icon{color:var(--orange-dark);}
+
+  /* Filtro por data — popover + calendário */
+  .forum-date-popover{display:none;position:absolute;top:calc(100% + 8px);right:0;width:264px;max-width:calc(100vw - 40px);background:#fff;border:1px solid var(--n300);border-radius:12px;box-shadow:var(--shadow-md);padding:16px;z-index:40;}
+  .forum-date-popover.open{display:block;}
+  .fdp-title{font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--navy);margin-bottom:14px;}
+  .fdp-field{margin-bottom:14px;position:relative;}
+  .fdp-field label{display:block;font-size:12px;font-weight:700;color:var(--ink);margin-bottom:6px;}
+  .fdp-input{border:1px solid var(--n300);border-radius:8px;padding:10px 12px;font-size:13px;color:var(--sub);cursor:pointer;background:#fff;transition:.12s;}
+  .fdp-input.filled{color:var(--ink);}
+  .fdp-input.open{border-color:var(--orange);}
+  .fdp-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:2px;}
+  .fdp-cancel{border:1px solid var(--n300);border-radius:8px;background:#fff;color:var(--n700);font-family:var(--sans);font-size:13px;font-weight:700;padding:9px 16px;cursor:pointer;}
+  .fdp-cancel:hover{border-color:var(--n400);}
+  .fdp-confirm{border:0;border-radius:8px;background:var(--orange);color:#fff;font-family:var(--sans);font-size:13px;font-weight:700;padding:9px 18px;cursor:pointer;}
+  .fdp-confirm:hover{background:var(--orange-dark);}
+  .fdp-calendar{display:none;position:absolute;top:calc(100% + 6px);left:0;width:100%;background:#fff;border:1px solid var(--n300);border-radius:10px;box-shadow:var(--shadow-md);padding:12px;z-index:50;}
+  .fdp-calendar.open{display:block;}
+  .fdp-cal-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;font-size:12px;font-weight:700;color:var(--ink);}
+  .fdp-cal-nav{width:22px;height:22px;border:0;background:none;color:var(--sub);cursor:pointer;display:flex;align-items:center;justify-content:center;border-radius:50%;padding:0;}
+  .fdp-cal-nav:hover{background:var(--n100);color:var(--ink);}
+  .fdp-cal-nav .ui-icon{font-size:11px;}
+  .fdp-cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:2px;}
+  .fdp-cal-dow{font-size:10px;font-weight:700;color:var(--sub);text-align:center;padding:4px 0;}
+  .fdp-cal-day{font-size:12px;text-align:center;padding:6px 0;border-radius:50%;cursor:pointer;color:var(--n700);}
+  .fdp-cal-day:hover{background:var(--n100);}
+  .fdp-cal-day.today{background:var(--orange-subtle);color:var(--orange-dark);font-weight:700;}
+  .fdp-cal-day.selected{background:var(--orange);color:#fff;font-weight:700;}
+  .fdp-cal-day.empty{cursor:default;}
+  .fdp-cal-day.empty:hover{background:none;}
+  .forum-carousel-wrap{margin-bottom:10px;}
+  .forum-carousel{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;scrollbar-width:thin;}
+  .forum-carousel::-webkit-scrollbar{height:6px;}
+  .forum-carousel::-webkit-scrollbar-thumb{background:var(--n300);border-radius:99px;}
+  .forum-chip{flex:none;display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border:1px solid var(--n300);border-radius:999px;background:#fff;font-size:13px;font-weight:600;color:var(--n700);cursor:pointer;white-space:nowrap;transition:.12s;}
+  .forum-chip:hover{border-color:var(--n400);}
+  .forum-chip .ui-icon{font-size:14px;color:var(--sub);}
+  .forum-chip.active{background:var(--orange-subtle);border-color:#f0c79a;color:var(--orange-dark);}
+  .forum-chip.active .ui-icon{color:var(--orange);}
+  .forum-active-label{font-size:12px;color:var(--muted);margin-bottom:12px;}
+  .forum-active-label b{color:var(--ink);font-weight:700;}
+
+  /* Leitor de PDF */
+  body.reader-open{overflow:hidden;background:#252525;}
+  body.reader-open .app{display:none;}
+  .reader-screen{display:none;height:100vh;background:#252525;flex-direction:column;}
+  body.reader-open .reader-screen{display:flex;}
+  .reader-top{height:50px;flex:none;background:#fff;display:flex;align-items:center;padding:0 0 0 14px;}
+  .reader-back{height:34px;border:0;border-radius:18px;background:#ff8033;color:#fff;font-family:var(--sans);font-size:13px;font-weight:700;padding:0 17px 0 13px;display:inline-flex;align-items:center;gap:8px;cursor:pointer;box-shadow:0 2px 5px rgba(232,119,34,.24);}
+  .reader-back:hover{background:var(--orange-dark);}
+  .reader-back svg{width:17px;height:17px;flex:none;}
+  .reader-back .ui-icon{font-size:17px;}
+  .reader-brand{display:none;margin-left:auto;margin-right:36px;color:#777;font-size:20px;font-weight:700;line-height:1;}
+  .reader-brand em{font-size:14px;font-weight:400;font-style:italic;margin-left:2px;}
+  body.certificate-reader .reader-brand{display:block;}
+  .reader-frame{flex:1;width:100%;border:0;background:#252525;}
+  .reader-video-wrap{display:none;flex:1;min-height:0;background:#202020;padding:28px;align-items:center;justify-content:center;}
+  .reader-video{width:min(100%,1180px);max-height:calc(100vh - 106px);background:#000;box-shadow:0 18px 42px rgba(0,0,0,.34);}
+  body.video-reader .reader-frame{display:none;}
+  body.video-reader .reader-video-wrap{display:flex;}
+  body.pdf-reader .reader-video-wrap{display:none;}
+  body.pdf-reader .reader-frame{display:block;}
+
+  /* Chat com tutor */
+  .tutor-chat-screen{display:none;position:fixed;inset:0;z-index:100;background:#F2F2F7;flex-direction:column;}
+  body.tutor-chat-open .tutor-chat-screen{display:flex;}
+  body.tutor-chat-open .app{display:none;}
+  .tutor-chat-top{flex:none;height:56px;background:#fff;border-bottom:1px solid var(--n300);display:flex;align-items:center;gap:10px;padding:0 8px 0 4px;}
+  .tutor-chat-back{width:38px;height:38px;border:0;border-radius:50%;background:transparent;color:var(--orange);display:flex;align-items:center;justify-content:center;cursor:pointer;flex:none;transition:.12s;}
+  .tutor-chat-back:hover{background:var(--n100);}
+  .tutor-chat-back .ui-icon{font-size:18px;}
+  .tutor-chat-avatar{width:36px;height:36px;border-radius:50%;flex:none;position:relative;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:12px;color:#fff;background:var(--orange);}
+  .tutor-chat-avatar::after{content:'';position:absolute;right:-1px;bottom:-1px;width:10px;height:10px;border-radius:50%;border:2px solid #fff;background:var(--n400);}
+  .tutor-chat-avatar.online::after{background:var(--green);}
+  .tutor-chat-who{flex:1;min-width:0;}
+  .tutor-chat-actions{display:flex;align-items:center;gap:2px;flex:none;}
+  .tutor-chat-iconbtn{width:34px;height:34px;border:0;border-radius:50%;background:transparent;color:var(--sub);display:flex;align-items:center;justify-content:center;cursor:pointer;flex:none;transition:.12s;}
+  .tutor-chat-iconbtn:hover{background:var(--n100);color:var(--muted);}
+  .tutor-chat-iconbtn .ui-icon{font-size:17px;}
+  .tutor-chat-name{font-size:14px;font-weight:700;color:var(--ink);line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+  .tutor-chat-status{font-size:11px;color:var(--sub);line-height:1.2;}
+  .tutor-chat-status.online{color:var(--green);}
+  .tutor-chat-messages{flex:1;overflow-y:auto;padding:14px 14px 6px;}
+  .tutor-chat-day{display:flex;justify-content:center;margin:2px 0 14px;}
+  .tutor-chat-day span{font-size:11px;color:var(--sub);background:#E4E4E9;padding:3px 10px;border-radius:99px;}
+  .tutor-chat-row{display:flex;margin-top:8px;}
+  .tutor-chat-row.own{justify-content:flex-end;}
+  .tutor-chat-bubble{max-width:78%;padding:9px 13px;border-radius:16px;}
+  .tutor-chat-row:not(.own) .tutor-chat-bubble{background:#fff;border-bottom-left-radius:5px;box-shadow:var(--shadow-sm);}
+  .tutor-chat-row.own .tutor-chat-bubble{background:var(--orange);border-bottom-right-radius:5px;}
+  .tutor-chat-text{font-size:14px;line-height:1.4;color:var(--ink);}
+  .tutor-chat-row.own .tutor-chat-text{color:#fff;}
+  .tutor-chat-time{font-size:10px;margin-top:3px;text-align:right;color:var(--sub);}
+  .tutor-chat-row.own .tutor-chat-time{color:rgba(255,255,255,.75);}
+  .tutor-chat-inputbar{flex:none;background:#fff;border-top:1px solid var(--n300);padding:10px 12px;display:flex;align-items:center;gap:8px;}
+  .tutor-chat-attach{width:36px;height:36px;border:0;border-radius:50%;background:transparent;color:var(--sub);display:flex;align-items:center;justify-content:center;cursor:pointer;flex:none;transition:.12s;}
+  .tutor-chat-attach:hover{background:var(--n100);color:var(--muted);}
+  .tutor-chat-input{flex:1;min-width:0;border:0;background:var(--n100);border-radius:999px;padding:9px 16px;font-family:var(--sans);font-size:14px;color:var(--ink);}
+  .tutor-chat-input:focus{outline:none;background:var(--n50);box-shadow:inset 0 0 0 1px var(--n300);}
+  .tutor-chat-send{width:36px;height:36px;border:0;border-radius:50%;background:var(--orange);color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;flex:none;transition:.12s;}
+  .tutor-chat-send:hover{background:var(--orange-dark);}
+  .tutor-chat-send:disabled{opacity:.4;cursor:default;}
+  .tutor-chat-send .ui-icon{font-size:15px;}
+
+  .envio-analise{position:fixed;right:20px;bottom:20px;z-index:170;width:min(320px,calc(100vw - 32px));background:#fff;border:1px solid #e5e7eb;border-radius:12px;box-shadow:0 12px 32px rgba(0,0,0,.14);padding:14px 16px;font-family:var(--sans);font-size:13px;color:#001b3f;}
+  .envio-analise[hidden]{display:none;}
+  .envio-analise-texto{margin:0;font-weight:600;line-height:1.4;}
+  .envio-analise[data-estado="enviado"] .envio-analise-texto{color:#067647;}
+  .envio-analise[data-estado="erro"] .envio-analise-texto{color:#b42318;}
+  .envio-analise-barra{height:6px;margin-top:10px;border-radius:999px;background:#f2f4f7;overflow:hidden;}
+  .envio-analise-barra i{display:block;height:100%;width:0;background:var(--orange);transition:width .2s;}
+  .envio-analise:not([data-estado="enviando"]):not([data-estado="processando"]) .envio-analise-barra{display:none;}
+  /* Câmera no canto durante a prova (só no curso de certificação). Não recebe cliques. */
+  .camera-pip{position:fixed;right:20px;bottom:20px;z-index:160;width:240px;aspect-ratio:4/3;object-fit:cover;transform:scaleX(-1);background:#0b1220;border-radius:10px;box-shadow:0 10px 28px rgba(0,0,0,.28);pointer-events:none;}
+  .camera-pip[hidden]{display:none;}
+  @media (max-width:640px){.camera-pip{width:112px;right:12px;bottom:12px;border-radius:8px;}}
+  .envio-analise-acoes{display:flex;gap:14px;align-items:center;justify-content:flex-end;margin-top:10px;}
+  .envio-analise-acoes a,.envio-analise-acoes button{background:none;border:0;padding:0;font:inherit;font-size:12px;font-weight:700;color:var(--orange-dark);cursor:pointer;text-decoration:underline;}
+  .envio-analise-acoes [hidden]{display:none;}
+  .certificate-overlay{position:fixed;inset:0;z-index:160;background:rgba(0,0,0,.5);display:none;align-items:flex-start;justify-content:center;padding-top:37px;}
+  body.certificate-loading .certificate-overlay{display:flex;}
+  .certificate-modal{width:min(346px,calc(100vw - 32px));min-height:120px;background:#fff;border-radius:16px;box-shadow:0 18px 42px rgba(0,0,0,.18);padding:22px 20px 22px;}
+  .certificate-modal-head{display:flex;align-items:flex-start;justify-content:space-between;gap:18px;margin-bottom:16px;}
+  .certificate-modal h3{margin:0;color:#003b79;font-size:20px;font-weight:700;line-height:1.1;}
+  .certificate-close{width:28px;height:28px;border:0;background:transparent;color:#667085;display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0;}
+  .certificate-close:hover{color:#1f2937;}
+  .certificate-close .ui-icon{font-size:22px;}
+  .certificate-modal p{margin:0;color:#001b3f;font-size:13px;line-height:1.45;}
+
+  /* ───── Cadastro facial do curso de certificação (?id=cert1-0) — SIMULADO ───── */
+  .facial-overlay{position:fixed;inset:0;z-index:180;background:rgba(0,0,0,.5);display:flex;align-items:center;justify-content:center;padding:16px;}
+  .facial-overlay[hidden],.facial-modal[hidden],.facial-btn[hidden]{display:none;}
+  .facial-modal{width:min(440px,100%);max-height:calc(100vh - 32px);overflow-y:auto;background:#fff;border-radius:16px;box-shadow:0 18px 42px rgba(0,0,0,.18);padding:22px 20px 20px;display:flex;flex-direction:column;gap:14px;}
+  .facial-head{display:flex;align-items:flex-start;justify-content:space-between;gap:18px;}
+  .facial-head h3{margin:0;color:#003b79;font-size:20px;font-weight:700;line-height:1.15;}
+  .facial-head h3:focus{outline:none;}
+  .facial-close{width:32px;height:32px;margin:-4px -6px 0 0;border:0;border-radius:50%;background:transparent;color:#667085;display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0;flex:none;}
+  .facial-close:hover{background:var(--n100);color:#1f2937;}
+  .facial-close .ui-icon{font-size:20px;}
+  .facial-desc{margin:0;color:#001b3f;font-size:14px;line-height:1.5;}
+  .facial-consent{border:1px solid #f0c79a;background:var(--orange-subtle);border-radius:10px;padding:10px 12px;}
+  .facial-consent p{margin:0 0 8px;font-size:12px;line-height:1.45;color:var(--n700);}
+  .facial-check{display:flex;align-items:flex-start;gap:8px;font-size:13px;font-weight:600;line-height:1.35;color:var(--ink);cursor:pointer;}
+  .facial-check input{width:18px;height:18px;margin:0;flex:none;accent-color:var(--orange-dark);cursor:pointer;}
+  .facial-camera{position:relative;width:100%;aspect-ratio:4/3;border-radius:12px;overflow:hidden;background:#0f2340;flex:none;}
+  .facial-camera video,.facial-camera img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:none;}
+  .facial-camera video{transform:scaleX(-1);} /* espelhado, como num espelho */
+  .facial-camera[data-estado="ao-vivo"] video,
+  .facial-camera[data-estado="capturado"] img,
+  .facial-camera[data-estado="demo"] img{display:block;}
+  .facial-guia{position:absolute;left:50%;top:46%;width:46%;height:74%;transform:translate(-50%,-50%);border:3px dashed rgba(255,255,255,.9);border-radius:50%;box-shadow:0 0 0 9999px rgba(15,35,64,.45);pointer-events:none;}
+  .facial-camera[data-estado="capturado"] .facial-guia,.facial-camera[data-estado="demo"] .facial-guia{border-style:solid;border-color:#fff;}
+  .facial-camera[data-estado="erro"] .facial-guia{display:none;}
+  .facial-msg{position:absolute;left:12px;right:12px;bottom:12px;display:flex;align-items:center;justify-content:center;gap:8px;padding:8px 12px;border-radius:999px;background:rgba(0,0,0,.62);color:#fff;font-size:12px;font-weight:600;line-height:1.35;text-align:center;}
+  .facial-msg:empty{display:none;}
+  .facial-camera[data-estado="erro"] .facial-msg{top:50%;bottom:auto;transform:translateY(-50%);border-radius:10px;padding:14px 16px;font-size:13px;background:rgba(0,0,0,.72);}
+  .facial-dicas{margin:0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12px;color:var(--n600);}
+  .facial-dicas li{display:inline-flex;align-items:center;gap:5px;}
+  .facial-dicas .ui-icon{font-size:12px;color:var(--green);}
+  .facial-actions{display:flex;flex-wrap:wrap;justify-content:flex-end;align-items:center;gap:8px;}
+  .facial-btn{min-height:42px;padding:0 20px;border-radius:21px;font-family:var(--sans);font-size:14px;font-weight:700;cursor:pointer;transition:.12s;border:0;}
+  .facial-btn.primario{background:var(--orange);color:#fff;box-shadow:0 2px 6px rgba(232,119,34,.32);}
+  .facial-btn.primario:hover:not(:disabled){background:var(--orange-dark);}
+  .facial-btn.secundario{background:#fff;color:var(--n700);border:1px solid var(--n300);}
+  .facial-btn.secundario:hover:not(:disabled){border-color:var(--n400);background:var(--n50);}
+  .facial-btn.link{order:9;flex-basis:100%;min-height:36px;background:transparent;color:var(--orange-dark);padding:0 6px;text-decoration:underline;text-underline-offset:2px;}
+  .facial-btn:disabled{opacity:.45;cursor:not-allowed;box-shadow:none;}
+  .facial-btn:focus-visible,.facial-close:focus-visible,.facial-check input:focus-visible{outline:2px solid var(--navy);outline-offset:2px;}
+  .facial-spinner{width:16px;height:16px;border:2px solid rgba(255,255,255,.35);border-top-color:#fff;border-radius:50%;animation:facialGira .8s linear infinite;flex:none;}
+  .facial-spinner.escuro{border-color:var(--n200);border-top-color:var(--orange);}
+  @keyframes facialGira{to{transform:rotate(360deg);}}
+  .facial-resultado{display:flex;flex-direction:column;align-items:center;gap:14px;padding:6px 0 4px;}
+  .facial-foto-wrap{position:relative;width:150px;height:190px;}
+  .facial-foto-wrap img{width:100%;height:100%;object-fit:cover;border-radius:50%;border:3px solid var(--n200);display:block;}
+  .facial-ok{position:absolute;right:4px;bottom:12px;width:38px;height:38px;border-radius:50%;background:var(--green);color:#fff;display:none;align-items:center;justify-content:center;border:3px solid #fff;}
+  .facial-ok svg{width:18px;height:18px;}
+  .facial-validacao.ok .facial-ok{display:flex;}
+  .facial-validacao.ok .facial-foto-wrap img{border-color:var(--green);}
+  .facial-status{display:flex;align-items:center;gap:8px;font-size:15px;font-weight:700;color:var(--n700);text-align:center;}
+  .facial-validacao.ok .facial-status{color:var(--success);}
+  .facial-validacao .facial-actions{justify-content:center;}
+  @media (prefers-reduced-motion:reduce){.facial-spinner{animation-duration:2.4s;}}
+
+  /* Modal 3 — Checagem de dispositivos (minimalista: blocos separados por linhas finas) */
+  .facial-overlay.fundo-checagem{background:rgba(71,85,105,.55);}
+  .facial-modal.checagem-modal{width:min(465px,100%);height:min(880px,calc(100vh - 32px));max-height:none;padding:0;gap:0;border-radius:12px;overflow:hidden;}
+  .checagem-titulo{margin:0;padding:16px 20px;border-bottom:1px solid #e5e7eb;text-align:center;font-size:16px;font-weight:700;color:#374151;}
+  .checagem-titulo:focus{outline:none;}
+  .checagem-corpo{flex:1;min-height:0;overflow-y:auto;padding:0 22px;}
+  .checagem-bloco{padding:16px 0 18px;}
+  .checagem-bloco + .checagem-bloco{border-top:1px solid #e5e7eb;}
+  .checagem-rotulo{display:block;margin:0 0 6px;font-size:13px;font-weight:700;color:#374151;}
+  .checagem-select{width:100%;height:36px;padding:0 10px;border:1px solid #d1d5db;border-radius:6px;background:#fff;color:#374151;font-family:var(--sans);font-size:13px;}
+  .checagem-select:focus-visible{outline:2px solid var(--navy);outline-offset:1px;}
+  .checagem-select:disabled{color:#9ca3af;background:#f9fafb;}
+  .checagem-camera-linha{display:flex;gap:14px;align-items:flex-start;margin-top:12px;}
+  .checagem-video{position:relative;flex:0 0 56%;aspect-ratio:4/3;border-radius:8px;overflow:hidden;background:#1f2937;}
+  .checagem-video video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scaleX(-1);}
+  .checagem-oval{position:absolute;left:50%;top:50%;width:52%;height:80%;transform:translate(-50%,-50%);border:2px solid rgba(229,231,235,.75);border-radius:50%;pointer-events:none;}
+  .checagem-oval.detectado{border:3px solid #22c55e;}
+  .checagem-video-msg{position:absolute;inset:0;margin:0;display:flex;align-items:center;justify-content:center;padding:12px;text-align:center;font-size:12px;line-height:1.4;color:#e5e7eb;background:#1f2937;}
+  .checagem-video-msg:empty{display:none;}
+  .checagem-lista{flex:1;min-width:0;margin:0;padding:2px 0 0;list-style:none;display:flex;flex-direction:column;gap:12px;}
+  .checagem-item{display:flex;gap:8px;align-items:flex-start;}
+  .checagem-nome{display:block;font-size:13px;font-weight:600;line-height:1.3;color:#374151;}
+  .checagem-dica{display:block;margin-top:2px;font-size:11.5px;line-height:1.35;color:#6b7280;}
+  .checagem-dica:empty{display:none;}
+  .checagem-item[data-estado="falha"] .checagem-dica{color:#b45309;}
+  .checagem-icone{position:relative;flex:none;width:18px;height:18px;margin-top:1px;border-radius:50%;border:2px solid #d1d5db;background:#fff;display:inline-flex;align-items:center;justify-content:center;}
+  [data-estado="ok"] > .checagem-icone{background:#3D8A52;border-color:#3D8A52;}
+  [data-estado="ok"] > .checagem-icone::after{content:"";width:4px;height:8px;margin-top:-2px;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(45deg);}
+  [data-estado="falha"] > .checagem-icone{background:#d97706;border-color:#d97706;}
+  [data-estado="falha"] > .checagem-icone::after{content:"!";color:#fff;font-size:11px;font-weight:800;line-height:1;}
+  [data-estado="indisponivel"] > .checagem-icone::after{content:"";width:8px;height:2px;background:#9ca3af;}
+  .checagem-instrucao{margin:10px 0 10px;font-size:13px;color:#6b7280;}
+  .checagem-instrucao b{color:#374151;font-weight:600;}
+  .checagem-barras{display:flex;gap:3px;height:28px;}
+  .checagem-barras i{flex:1;border-radius:2px;background:#e5e7eb;}
+  .checagem-barras i.on{background:#5BAD72;}
+  .checagem-escala{display:flex;justify-content:space-between;margin-top:4px;font-size:11px;color:#9ca3af;}
+  .checagem-status{display:flex;align-items:center;gap:8px;margin:12px 0 0;font-size:13px;font-weight:600;color:#374151;}
+  .checagem-status[data-estado="ok"]{color:#3D8A52;}
+  .checagem-alerta{margin:14px 0 0;padding:12px 14px;border:1px solid #fcd34d;border-radius:8px;background:#fffbeb;font-size:13px;line-height:1.45;color:#92400e;}
+  .checagem-alerta p{margin:0 0 8px;}
+  .checagem-alerta-acoes{display:flex;flex-wrap:wrap;gap:6px 16px;}
+  .checagem-link{padding:4px 0;border:0;background:none;font-family:var(--sans);font-size:13px;font-weight:700;color:#92400e;text-decoration:underline;text-underline-offset:2px;cursor:pointer;}
+  .checagem-link:focus-visible{outline:2px solid var(--navy);outline-offset:2px;}
+  .checagem-rodape{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid #e5e7eb;flex:none;}
+  .checagem-aviso-tela{margin:0;padding:10px 20px;border-top:1px solid #e5e7eb;color:#b54708;font-size:12px;text-align:center;flex:none;}
+  .checagem-btn{height:52px;border:0;background:#fff;font-family:var(--sans);font-size:15px;font-weight:600;color:#374151;cursor:pointer;}
+  .checagem-btn + .checagem-btn{border-left:1px solid #e5e7eb;}
+  .checagem-btn:hover:not(:disabled){background:#f9fafb;}
+  .checagem-btn.continuar{color:var(--orange-dark);font-weight:700;}
+  .checagem-btn:disabled{color:#b6bcc6;cursor:not-allowed;}
+  .checagem-btn:focus-visible{outline:2px solid var(--navy);outline-offset:-3px;}
+  @media (max-width:520px){
+    .facial-overlay{padding:0;align-items:stretch;}
+    .facial-modal{width:100%;max-height:none;height:100%;border-radius:0;padding:18px 16px calc(16px + env(safe-area-inset-bottom));}
+    .facial-actions{margin-top:auto;}
+    .facial-actions .facial-btn:not(.link){flex:1 1 auto;}
+    .facial-resultado{flex:1;justify-content:center;}
+    .facial-modal.checagem-modal{height:100%;border-radius:0;padding:0 0 env(safe-area-inset-bottom);}
+    .checagem-camera-linha{flex-direction:column;}
+    .checagem-video{flex:none;width:100%;}
+  }
+
+  .sidebar-toggle{position:fixed;left:14px;top:9px;z-index:80;width:38px;height:38px;border:0;border-radius:50%;background:#ff8033;color:#fff;display:none;align-items:center;justify-content:center;box-shadow:0 2px 6px rgba(232,119,34,.32);cursor:pointer;}
+  .sidebar-toggle:hover{background:var(--orange-dark);}
+  .sidebar-toggle .ui-icon{font-size:24px;}
+  body.sidebar-collapsed .sidebar-toggle{display:flex;}
+  body.sidebar-collapsed .topbar{padding-left:64px;}
+  body.reader-open .sidebar-toggle{display:none;}
+
+  @media (min-width:1440px){
+    .pagehead{padding:22px 40px 0;}
+    .tabs{padding:0 40px;}
+    .panel{padding:28px 40px 64px;}
+    .trail-summary{min-height:150px;padding-left:30px;padding-right:28px;}
+    .kpis{gap:20px;}
+    .bars{gap:22px;}
+    .bar{max-width:64px;}
+  }
+
+  @media (max-width:1100px){
+    .side{width:288px;}
+    .kpis{grid-template-columns:repeat(2,1fr);}
+    .trail-summary{gap:14px;}
+    .trail-cover{width:174px;height:98px;}
+    .trail-copy h2{font-size:21px;}
+  }
+
+  @media (max-width:900px){
+    html,body{height:auto;min-height:100%;}
+    body{overflow:auto;overflow-x:hidden;background:var(--n50);}
+    .app{height:auto;min-height:100vh;overflow:visible;flex-direction:column;}
+    body.sidebar-collapsed .app{display:flex;}
+    .side{position:fixed;left:0;top:0;bottom:0;z-index:90;width:min(86vw,340px);max-width:340px;height:100vh;border-right:1px solid var(--n300);border-bottom:0;box-shadow:0 18px 42px rgba(0,0,0,.18);}
+    .side-head{padding:14px 16px 8px;}
+    .side-head h1{max-width:none;}
+    .progress-box{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 18px;padding:10px 16px 16px;}
+    .progress-box .pm{margin-top:0;}
+    .conteudos{flex:1;max-height:none;overflow-y:auto;padding:8px 6px 10px;}
+    .main{flex:none;min-height:0;background:#fff;}
+    .topbar{position:sticky;top:0;z-index:30;padding:0 14px;}
+    .topbar .btn-accent,.crumbs{display:none;}
+    .mobile-crumbs{display:flex;flex-wrap:wrap;align-items:center;gap:4px 6px;margin:12px 14px 0;font-size:12px;color:var(--muted);}
+    .mobile-crumbs a{color:var(--muted);text-decoration:none;}
+    .mobile-crumbs .sep{color:var(--n400);font-size:15px;line-height:1;}
+    .mobile-crumbs .cur{color:var(--orange);font-weight:600;}
+    .pagehead{display:none;}
+    body.inline-pdf-open .pagehead,body.inline-video-open .pagehead{display:block;padding:10px 10px 0;}
+    .inline-media-reader{height:calc(100vh - 72px);min-height:480px;}
+
+    /* No mobile a avaliação abre em tela cheia — o quadro do leitor inline é
+       pequeno demais para responder questões. A barra de anterior/próximo do
+       treinamento fica flutuando por cima e continua navegando pelas questões. */
+    body.inline-scorm-open .pagehead{display:block;padding:0;}
+    body.inline-scorm-open .resource-viewer-wrap{position:fixed;inset:0;z-index:120;display:block;}
+    body.inline-scorm-open .inline-media-reader{height:100%;min-height:0;border:0;border-radius:0;box-shadow:none;background:#fff;}
+    body.inline-scorm-open .inline-pdf-head{display:flex;flex:none;height:48px;}
+    body.inline-scorm-open .inline-media-caption{display:none;}
+    body.inline-scorm-open .inline-reader-back{display:inline-flex;}
+    body.inline-scorm-open .topbar,
+    body.inline-scorm-open .tabs-wrap,
+    body.inline-scorm-open .panel,
+    body.inline-scorm-open .sidebar-toggle,
+    body.inline-scorm-open .inline-content-nav{display:none;}
+    body.inline-avaliacao-open .pagehead{display:block;padding:0;}
+    body.inline-avaliacao-open .resource-viewer-wrap{position:fixed;inset:0;z-index:120;display:block;}
+    body.inline-avaliacao-open .inline-media-reader{height:100%;min-height:0;border:0;border-radius:0;box-shadow:none;background:#fff;}
+    body.inline-avaliacao-open .inline-pdf-head{display:flex;flex:none;height:48px;}
+    body.inline-avaliacao-open .inline-media-caption{display:none;}
+    body.inline-avaliacao-open .inline-reader-back{display:inline-flex;}
+    body.inline-avaliacao-open .topbar,
+    body.inline-avaliacao-open .tabs-wrap,
+    body.inline-avaliacao-open .panel,
+    body.inline-avaliacao-open .sidebar-toggle{display:none;}
+    body.inline-avaliacao-open .inline-content-nav{position:fixed;left:0;right:0;bottom:0;z-index:121;display:flex;margin:0;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:rgba(255,255,255,.94);backdrop-filter:blur(10px);border-top:1px solid var(--n300);}
+    .scroll{overflow:visible;}
+    .tabs{top:56px;overflow-x:auto;scrollbar-width:none;}
+    .tabs::-webkit-scrollbar{display:none;}
+    .tabs-nav-btn{display:flex;}
+    .panel{padding:20px 24px 44px;}
+    .chart-wrap{min-width:0;}
+  }
+
+  @media (max-width:760px){
+    .left-arrow-resource-area,.right-arrow-resource-area{display:none;}
+    body.inline-pdf-open .inline-content-nav,body.inline-video-open .inline-content-nav,body.inline-avaliacao-open .inline-content-nav{display:flex;}
+    .pagehead{padding:14px 14px 0;}
+    .trail-summary{display:grid;grid-template-columns:112px minmax(0,1fr);align-items:center;gap:12px 14px;min-height:0;padding:14px;}
+    .trail-cover{width:112px;height:66px;}
+    .trail-copy{min-width:0;}
+    .trail-copy h2{font-size:18px;}
+    .tabs{padding:0 14px;margin-top:14px;}
+    .tab{font-size:12px;margin-right:22px;padding:10px 0;}
+    .panel{padding:18px 14px 40px;}
+    .kpis{grid-template-columns:1fr;gap:12px;}
+    .kpi{padding:14px 15px;}
+    .kpi .kval{font-size:24px;}
+    .kpi.teal .kval{font-size:18px;}
+    .card-head{align-items:flex-start;padding:14px 15px 11px;}
+    .card-body{padding:14px;}
+    .bars{gap:10px;height:220px;}
+    .yaxis{height:220px;}
+    .toolbar{gap:8px;}
+    .tool{width:38px;height:38px;}
+    .reader-top{height:48px;padding-left:10px;}
+  }
+
+  @media (max-width:520px){
+    .side-head{gap:8px;}
+    .side-head .closebtn{width:36px;height:36px;}
+    .side-head .closebtn svg{width:24px;height:24px;}
+    .side-head .closebtn .ui-icon{font-size:22px;}
+    .side-head h1{font-size:17px;}
+    .progress-box{grid-template-columns:1fr;gap:12px;padding-bottom:42px;}
+    .conteudos{max-height:none;padding:6px;}
+    .conteudo{padding:10px 8px;}
+    .topbar{height:52px;gap:10px;padding:0 10px;}
+    .btn-accent{width:34px;height:34px;}
+    .crumbs{font-size:12px;}
+    .topbar-actions{gap:10px;}
+    .iconbtn{display:none;}
+    .avatar{width:30px;height:30px;}
+    .trail-summary{grid-template-columns:98px minmax(0,1fr);padding:12px;}
+    .trail-cover{width:98px;height:58px;}
+    .trail-copy h2{font-size:17px;}
+    .tabs{top:52px;}
+    .plot-scroll{padding-bottom:2px;}
+    .bar-col .blabel{font-size:12px;}
+    .reader-back{height:34px;font-size:12px;padding:0 14px 0 12px;}
+    .reader-video-wrap{padding:12px;background:#111;}
+    .reader-video{max-height:calc(100vh - 72px);}
+  }
+
+  @media (max-width:420px){
+    .conteudo{display:grid;grid-template-columns:28px minmax(0,1fr);gap:8px 9px;}
+    .conteudo .ctico{grid-column:1;grid-row:1;}
+    .conteudo .cc-mid{grid-column:2;grid-row:1;min-width:0;}
+    .pa{flex-wrap:wrap;gap:5px 7px;padding-right:0;}
+    .pa-item{gap:3px;}
+    .pa-pie{width:30px;height:30px;font-size:9px;}
+    .trail-summary{grid-template-columns:88px minmax(0,1fr);gap:10px 12px;}
+    .trail-cover{width:88px;height:54px;}
+    .trail-copy h2{font-size:16px;}
+  }
+</style>
+</head>
+<body>
+<div class="page-loader" id="pageLoader" role="status" aria-label="Carregando">
+  <div class="lector-spinner">
+    <span class="ls-blade ls-blade-a"></span>
+    <span class="ls-blade ls-blade-b"></span>
+  </div>
+</div>
+<div class="app">
+
+  <!-- ───────── LEFT PANEL ───────── -->
+  <aside class="side">
+    <div class="side-head">
+      <div>
+        <div class="lbl">Treinamento</div>
+        <h1>Fundamentos de Inteligência Artificial para Negócios</h1>
+      </div>
+      <button class="closebtn" title="Sair do treinamento" aria-label="Sair">
+        <i class="ui-icon icon-close" aria-hidden="true"></i>
+      </button>
+    </div>
+
+    <div class="progress-box">
+      <div class="pm">
+        <div class="pt"><span>Progresso</span><b>20%</b></div>
+        <div class="meter" style="--p:20;"><i></i></div>
+      </div>
+      <div class="pm">
+        <div class="pt"><span>Aproveitamento</span><b>20%</b></div>
+        <div class="meter" style="--p:20;"><i></i></div>
+      </div>
+    </div>
+
+    <div class="conteudos">
+      <div class="conteudos-lista">
+          <div class="conteudo active" data-open-pdf="uploads/fundamentos-ia.html" role="button" tabindex="0">
+            <div class="ctico" style="background:var(--teal-light)"><i class="ui-icon icon-pdf ui-teal" aria-hidden="true"></i></div>
+            <div class="cc-mid">
+              <div class="cc-try">Tentativa 1/2</div>
+              <div class="pa">
+                <span class="pa-item" style="--pct:100"><span class="lab" title="Progresso: 100%">P</span><span class="pa-pie">100%</span></span>
+                <span class="pa-item" style="--pct:100"><span class="lab" title="Aproveitamento: 100%">A</span><span class="pa-pie">100%</span></span>
+              </div>
+              <div class="cc-name" title="1. PDF — Fundamentos da Inteligência Artificial">1. PDF — Fundamentos da Inteligência Artificial</div>
+              <div class="cc-type">Documento</div>
+              <div class="cc-meta-row"><div class="cc-status approved">Aprovado</div></div>
+            </div>
+          </div>
+
+          <div class="conteudo" data-open-scorm="uploads/scorm-ia-pratica/index.html" role="button" tabindex="0">
+            <div class="ctico" style="background:var(--navy-light)"><i class="ui-icon icon-zip ui-navy" aria-hidden="true"></i></div>
+            <div class="cc-mid">
+              <div class="cc-try">Tentativa 1/1</div>
+              <div class="pa">
+                <span class="pa-item" id="scormProgressItem" style="--pct:100"><span class="lab" title="Progresso: 100%">P</span><span class="pa-pie">100%</span></span>
+                <span class="pa-item" id="scormScoreItem" style="--pct:100"><span class="lab" title="Aproveitamento: 100%">A</span><span class="pa-pie">100%</span></span>
+              </div>
+              <div class="cc-name" title="2. SCORM 1 — IA na Prática: Aplicações nos Negócios">2. SCORM 1 — IA na Prática: Aplicações nos Negócios</div>
+              <div class="cc-type">SCORM</div>
+              <div class="cc-meta-row"><div class="cc-status progress" id="scormStatus">Em andamento</div></div>
+            </div>
+          </div>
+
+          <div class="conteudo" data-open-scorm="uploads/scorm-como-trabalhar-ia/index.html" role="button" tabindex="0">
+            <div class="ctico" style="background:var(--navy-light)"><i class="ui-icon icon-zip ui-navy" aria-hidden="true"></i></div>
+            <div class="cc-mid">
+              <div class="cc-try">Tentativa 1/1</div>
+              <div class="pa">
+                <span class="pa-item" style="--pct:0"><span class="lab" title="Progresso: 0%">P</span><span class="pa-pie">0%</span></span>
+                <span class="pa-item" style="--pct:0"><span class="lab" title="Aproveitamento: 0%">A</span><span class="pa-pie">0%</span></span>
+              </div>
+              <div class="cc-name" title="3. SCORM 2 — Como Trabalhar com IA">3. SCORM 2 — Como Trabalhar com IA</div>
+              <div class="cc-type">SCORM</div>
+              <div class="cc-meta-row"><div class="cc-status muted">Não iniciado</div></div>
+            </div>
+          </div>
+
+          <div class="conteudo" data-open-video="uploads/linguagens-programacao.mp4" role="button" tabindex="0">
+            <div class="ctico" style="background:var(--orange-subtle)"><i class="ui-icon icon-play-media ui-orange" aria-hidden="true"></i></div>
+            <div class="cc-mid">
+              <div class="cc-try">Tentativa 1/1</div>
+              <div class="pa">
+                <span class="pa-item" style="--pct:0"><span class="lab" title="Progresso: 0%">P</span><span class="pa-pie">0%</span></span>
+                <span class="pa-item" style="--pct:0"><span class="lab" title="Aproveitamento: 0%">A</span><span class="pa-pie">0%</span></span>
+              </div>
+              <div class="cc-name" title="4. VÍDEO — O Futuro do Trabalho com Inteligência Artificial">4. VÍDEO — O Futuro do Trabalho com Inteligência Artificial</div>
+              <div class="cc-type">Vídeo</div>
+              <div class="cc-meta-row"><div class="cc-status muted">Não iniciado</div></div>
+            </div>
+          </div>
+
+          <div class="conteudo" data-open-avaliacao="avaliacao.html" role="button" tabindex="0">
+            <div class="ctico" style="background:var(--warn-light)"><i class="ui-icon icon-questions ui-warn" aria-hidden="true"></i></div>
+            <div class="cc-mid">
+              <div class="cc-try">Tentativa 1/2</div>
+              <div class="pa">
+                <span class="pa-item" style="--pct:0"><span class="lab" title="Progresso: 0%">P</span><span class="pa-pie">0%</span></span>
+                <span class="pa-item" style="--pct:0"><span class="lab" title="Aproveitamento: 0%">A</span><span class="pa-pie">0%</span></span>
+              </div>
+              <div class="cc-name" title="5. AVALIAÇÃO — Fundamentos de IA para Negócios">5. AVALIAÇÃO — Fundamentos de IA para Negócios</div>
+              <div class="cc-type">Avaliação</div>
+              <div class="cc-meta-row"><div class="cc-status muted">Não iniciado</div></div>
+            </div>
+          </div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ───────── MAIN ───────── -->
+  <div class="main">
+    <div class="topbar">
+      <button id="hideResource" class="btn-accent icon-undo center middle" title="Voltar para a vitrine" aria-label="Voltar para a vitrine"></button>
+      <span class="topbar-training-title" id="topbarTrainingTitle">Fundamentos de Inteligência Artificial para Negócios</span>
+    </div>
+
+    <div class="scroll">
+      <div class="pagehead">
+        <section class="trail-summary" aria-label="Resumo do treinamento">
+          <figure class="trail-cover">
+            <img src="uploads/trail-automation-cover.png" alt="Imagem do treinamento">
+          </figure>
+          <div class="trail-copy">
+            <h2>Fundamentos de Inteligência Artificial para Negócios</h2>
+          </div>
+        </section>
+        <div class="resource-viewer-wrap">
+          <div class="left-arrow-resource-area">
+            <button class="resource-arrow-btn" id="inlineNavPrev" type="button" aria-label="Conteúdo anterior" disabled>
+              <i class="btn-icon ui-icon icon-left-open" aria-hidden="true"></i>
+              <div class="resource-preview-panel">
+                <i class="resource-preview-icon ui-icon icon-left-open" aria-hidden="true"></i>
+                <div class="resource-preview-text-info">
+                  <div class="resource-preview-label">Conteúdo anterior</div>
+                  <div class="resource-preview-name" id="prevPreviewName">—</div>
+                </div>
+              </div>
+            </button>
+          </div>
+          <section class="inline-media-reader" aria-label="Conteúdo do treinamento">
+            <div class="inline-pdf-head">
+              <button class="inline-reader-back" type="button" id="inlineReaderBack" aria-label="Voltar para os conteúdos">
+                <i class="ui-icon icon-arrow-left" aria-hidden="true"></i>
+              </button>
+              <strong class="inline-pdf-title" id="inlineMediaTitle">Boas-vindas ao Suporte Lector</strong>
+            </div>
+            <iframe class="inline-pdf-frame" id="inlinePdfFrame" title="Boas-vindas ao Suporte Lector"></iframe>
+            <video class="inline-video-frame" id="inlineVideoFrame" controls playsinline></video>
+            <iframe class="inline-avaliacao-frame" id="inlineAvaliacaoFrame" title="Avaliação"></iframe>
+            <iframe class="inline-scorm-frame" id="inlineScormFrame" title="Conteúdo SCORM"></iframe>
+          </section>
+          <div class="right-arrow-resource-area">
+            <button class="resource-arrow-btn" id="inlineNavNext" type="button" aria-label="Próximo conteúdo">
+              <i class="btn-icon ui-icon icon-right-open" aria-hidden="true"></i>
+              <div class="resource-preview-panel">
+                <i class="resource-preview-icon ui-icon icon-right-open" aria-hidden="true"></i>
+                <div class="resource-preview-text-info">
+                  <div class="resource-preview-label">Próximo conteúdo</div>
+                  <div class="resource-preview-name" id="resourcePreviewName">—</div>
+                </div>
+              </div>
+            </button>
+          </div>
+        </div>
+        <p class="inline-media-caption" id="inlineMediaCaption">Boas-vindas ao Suporte Lector</p>
+        <!-- Mobile bottom nav -->
+        <div class="inline-content-nav">
+          <button class="inline-content-nav-btn" type="button" id="mobileNavPrev" aria-label="Conteúdo anterior">
+            <i class="ui-icon icon-arrow-left" aria-hidden="true"></i>
+          </button>
+          <button class="inline-content-nav-btn" type="button" id="mobileNavNext" aria-label="Próximo conteúdo">
+            <i class="ui-icon icon-arrow-right" aria-hidden="true"></i>
+          </button>
+        </div>
+      </div>
+      <div class="tabs-wrap">
+        <div class="tabs">
+          <div class="tab active" data-tab="descricao">Descrição</div>
+          <div class="tab" data-tab="resumo">Resumo</div>
+          <div class="tab" data-tab="desempenho">Desempenho</div>
+          <div class="tab" data-tab="material">Material Complementar</div>
+          <div class="tab" data-tab="autor">Sobre o Autor</div>
+          <div class="tab" data-tab="tutores">Tutores</div>
+          <div class="tab" data-tab="foruns">Fóruns</div>
+          <div class="tab" data-tab="sugestoes">Sugestões</div>
+        </div>
+        <button type="button" class="tabs-nav-btn prev" aria-label="Aba anterior"><span class="chip"><i class="ui-icon icon-arrow-left" aria-hidden="true"></i></span></button>
+        <button type="button" class="tabs-nav-btn next" aria-label="Próxima aba"><span class="chip"><i class="ui-icon icon-arrow-right" aria-hidden="true"></i></span></button>
+      </div>
+
+      <!-- ===== DESCRIÇÃO ===== -->
+      <section class="panel show" data-panel="descricao">
+        <div class="desc">
+          <p>O treinamento <strong>Fundamentos de Inteligência Artificial para Negócios</strong> capacita profissionais a compreenderem a revolução da IA, dominarem a engenharia de prompts empresariais e identificarem aplicações estratégicas de alto impacto em seus departamentos.</p>
+          <p>Composto por uma apostila conceitual em PDF, dois módulos interativos gamificados (SCORM), uma aula executiva em vídeo e uma avaliação final de certificação.</p>
+        </div>
+      </section>
+
+      <!-- ===== RESUMO ===== -->
+      <section class="panel" data-panel="resumo">
+        <div class="desc">
+          <p><strong>Trilha Pedagógica em 5 Etapas:</strong></p>
+          <ul style="margin: 8px 0; padding-left: 20px; line-height: 1.7;">
+            <li><strong>1. PDF:</strong> 5 capítulos com as bases conceituais, diferenças entre IA vs RPA e limites éticos.</li>
+            <li><strong>2. SCORM 1:</strong> Jornada corporativa com 4 cenários práticos e desbloqueio do Mapa de Oportunidades.</li>
+            <li><strong>3. SCORM 2:</strong> Anatomia de prompts corporativos (4 blocos) e matriz de decisão tecnológica.</li>
+            <li><strong>4. Vídeo:</strong> Aula estratégica sobre a transformação do trabalho e adaptabilidade humana.</li>
+            <li><strong>5. Avaliação:</strong> 10 questões para validação de competências e emissão de certificado.</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- ===== DESEMPENHO ===== -->
+      <section class="panel" data-panel="desempenho">
+        <div class="kpis">
+          <div class="kpi"><div class="klbl">Aproveitamento requerido</div><div class="kval">70%</div></div>
+          <div class="kpi"><div class="klbl">Aproveitamento atual</div><div class="kval">20%</div></div>
+          <div class="kpi teal"><div class="klbl">Status atual</div><div class="kval">EM ANDAMENTO</div></div>
+          <div class="kpi navy"><div class="klbl">Carga horária</div><div class="kval">03H20M</div></div>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <h3>Aproveitamento por conteúdo</h3>
+            <div class="selpill on static" role="status" aria-label="Filtro atual: Todos conteúdos">Todos conteúdos</div>
+          </div>
+          <div class="card-body">
+            <div class="chart-wrap">
+              <div class="yaxis"><span>100</span><span>75</span><span>50</span><span>25</span><span>0</span></div>
+              <div class="plot-scroll">
+                <div class="plot" id="plot">
+                  <div class="grid-lines"><i></i><i></i><i></i><i></i><i></i></div>
+                  <div class="bars" id="bars"></div>
+                </div>
+              </div>
+            </div>
+            <div class="chart-hint" id="chartHint"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== MATERIAL COMPLEMENTAR ===== -->
+      <section class="panel" data-panel="material">
+        <div class="material-wrap">
+          <div class="material-folders">
+            <div class="material-folders-head"><i class="ui-icon icon-folder ui-orange" aria-hidden="true"></i> Pastas disponíveis</div>
+            <div class="material-folder active" role="button" tabindex="0">
+              <i class="ui-icon icon-folder" aria-hidden="true"></i><span>Biblioteca teste</span><i class="ui-icon icon-right-open chev" aria-hidden="true"></i>
+            </div>
+            <div class="material-folder" role="button" tabindex="0">
+              <i class="ui-icon icon-folder" aria-hidden="true"></i><span>Material 2</span><i class="ui-icon icon-right-open chev" aria-hidden="true"></i>
+            </div>
+            <div class="material-folder" role="button" tabindex="0">
+              <i class="ui-icon icon-folder" aria-hidden="true"></i><span>Documentação Técnica</span><i class="ui-icon icon-right-open chev" aria-hidden="true"></i>
+            </div>
+          </div>
+          <div class="material-main">
+            <div class="material-main-head">
+              <span>Conteúdo publicado: <b>Biblioteca teste</b></span>
+              <span class="material-count">2 arquivos</span>
+            </div>
+            <div class="material-files">
+              <div class="material-file">
+                <div class="mf-top"><span class="mf-type">PDF</span><span class="mf-size">692.12 KB</span></div>
+                <div class="mf-name">Capítulo 1 - Concepção e Desenvolvimento.pdf</div>
+                <button class="mf-download" type="button"><i class="ui-icon icon-download" aria-hidden="true"></i> Baixar arquivo</button>
+              </div>
+              <div class="material-file">
+                <div class="mf-top"><span class="mf-type">PDF</span><span class="mf-size">1.2 MB</span></div>
+                <div class="mf-name">Guia de Estilo Adotado.pdf</div>
+                <button class="mf-download" type="button"><i class="ui-icon icon-download" aria-hidden="true"></i> Baixar arquivo</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== SOBRE O AUTOR ===== -->
+      <section class="panel" data-panel="autor">
+        <div class="author-row">
+          <div class="author-avatar"><i class="ui-icon icon-profile" aria-hidden="true"></i></div>
+          <div class="author-info">
+            <h3>Autor do Treinamento</h3>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== TUTORES ===== -->
+      <section class="panel" data-panel="tutores">
+        <div class="tutores-grid">
+          <div class="tutor-card">
+            <div class="tutor-avatar online"><i class="ui-icon icon-profile" aria-hidden="true"></i></div>
+            <div class="tutor-name">Dr. Roberto Silveira</div>
+            <div class="tutor-role">Instrutor Master — Gestão de Fluxos</div>
+            <button class="tutor-btn" type="button" data-tutor="roberto"><i class="ui-icon icon-chat" aria-hidden="true"></i> Falar com tutor</button>
+          </div>
+          <div class="tutor-card">
+            <div class="tutor-avatar offline"><i class="ui-icon icon-profile" aria-hidden="true"></i></div>
+            <div class="tutor-name">Ana Luiza Mello</div>
+            <div class="tutor-role">Especialista em Atendimento</div>
+            <button class="tutor-btn" type="button" data-tutor="ana"><i class="ui-icon icon-chat" aria-hidden="true"></i> Falar com tutor</button>
+          </div>
+          <div class="tutor-card">
+            <div class="tutor-avatar online"><i class="ui-icon icon-profile" aria-hidden="true"></i></div>
+            <div class="tutor-name">Marcos Oliveira</div>
+            <div class="tutor-role">Suporte Técnico e Integrações</div>
+            <button class="tutor-btn" type="button" data-tutor="marcos"><i class="ui-icon icon-chat" aria-hidden="true"></i> Falar com tutor</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== FÓRUNS ===== -->
+      <section class="panel" data-panel="foruns">
+        <div class="forum-carousel-wrap">
+          <div class="forum-carousel" id="forumCarousel">
+            <div class="forum-chip active" data-forum="geral">
+              <i class="ui-icon icon-messaging" aria-hidden="true"></i>
+              <span>Dúvidas gerais</span>
+            </div>
+            <div class="forum-chip" data-forum="praticas">
+              <i class="ui-icon icon-messaging" aria-hidden="true"></i>
+              <span>Boas práticas de atendimento</span>
+            </div>
+            <div class="forum-chip" data-forum="feedback">
+              <i class="ui-icon icon-messaging" aria-hidden="true"></i>
+              <span>Feedback do treinamento</span>
+            </div>
+          </div>
+        </div>
+        <div class="forum-active-label">Publicando em <b id="forumActiveName">Dúvidas gerais</b></div>
+
+        <div class="forum-compose">
+          <div class="forum-compose-top">
+            <div class="forum-avatar">CG</div>
+            <input type="text" class="forum-input" id="forumInput" placeholder="Compartilhe algo com a rede...">
+          </div>
+          <div class="forum-image-preview" id="forumImagePreview">
+            <img id="forumImagePreviewImg" src="" alt="">
+            <button type="button" class="forum-image-remove" id="forumImageRemove" aria-label="Remover imagem">
+              <i class="ui-icon icon-close" aria-hidden="true"></i>
+            </button>
+          </div>
+          <div class="forum-compose-bottom">
+            <div class="forum-actions">
+              <button type="button" class="forum-action" id="forumImageBtn"><i class="ui-icon icon-picture" aria-hidden="true"></i> Imagem</button>
+              <button type="button" class="forum-action"><i class="ui-icon icon-video" aria-hidden="true"></i> Vídeo</button>
+              <button type="button" class="forum-action"><i class="ui-icon icon-attachment" aria-hidden="true"></i> Documento</button>
+            </div>
+            <button type="button" class="forum-publish" id="forumPublish" disabled>Publicar</button>
+          </div>
+          <input type="file" id="forumImageInput" accept="image/*" hidden>
+        </div>
+
+        <div class="forum-pubs-head"><span class="forum-pubs-bar"></span>Publicações</div>
+        <div class="forum-filters">
+          <div class="forum-search">
+            <i class="ui-icon icon-spyglass" aria-hidden="true"></i>
+            <input type="text" placeholder="Pesquisar publicação...">
+          </div>
+          <div class="forum-datefilter-wrap">
+            <div class="forum-datefilter" id="forumDateFilterBtn" role="button" tabindex="0">
+              <i class="ui-icon icon-calendar ui-orange" aria-hidden="true"></i>
+              <span id="forumDateFilterLabel">Filtrar por data</span>
+              <i class="ui-icon icon-pointer-down chev" aria-hidden="true"></i>
+            </div>
+            <div class="forum-date-popover" id="forumDatePopover">
+              <div class="fdp-title">Período de publicação</div>
+              <div class="fdp-field" data-field="inicial">
+                <label>Data inicial</label>
+                <div class="fdp-input"><span class="fdp-value">Selecionar</span></div>
+                <div class="fdp-calendar"></div>
+              </div>
+              <div class="fdp-field" data-field="final">
+                <label>Data final</label>
+                <div class="fdp-input"><span class="fdp-value">Selecionar</span></div>
+                <div class="fdp-calendar"></div>
+              </div>
+              <div class="fdp-actions">
+                <button type="button" class="fdp-cancel" id="fdpCancel">Cancelar</button>
+                <button type="button" class="fdp-confirm" id="fdpConfirm">Confirmar</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="forum-feed" id="forumFeed"></div>
+      </section>
+
+      <!-- ===== SUGESTÕES ===== -->
+      <section class="panel" data-panel="sugestoes">
+        <h3 class="sugestoes-title">Conteúdos sugeridos</h3>
+        <div class="sugestoes-group">
+          <div class="sugestoes-label">Trilhas</div>
+        </div>
+        <div class="sugestoes-group">
+          <div class="sugestoes-label">Treinamentos</div>
+        </div>
+      </section>
+
+    </div>
+  </div>
+</div>
+
+<section class="reader-screen" aria-label="Leitor de PDF">
+  <div class="reader-top">
+    <button class="reader-back" type="button" id="readerBack" aria-label="Voltar para o treinamento">
+      <i class="ui-icon icon-arrow-left" aria-hidden="true"></i>
+      <span>Voltar para o treinamento</span>
+    </button>
+    <div class="reader-brand" aria-hidden="true">Lector<em>live</em></div>
+  </div>
+  <iframe class="reader-frame" id="pdfFrame" title="Manual Minha área"></iframe>
+  <div class="reader-video-wrap">
+    <video class="reader-video" id="videoFrame" controls playsinline></video>
+  </div>
+</section>
+
+<section class="tutor-chat-screen" id="tutorChatScreen" aria-label="Conversa com tutor">
+  <div class="tutor-chat-top">
+    <button class="tutor-chat-back" type="button" id="tutorChatBack" aria-label="Voltar">
+      <i class="ui-icon icon-arrow-left" aria-hidden="true"></i>
+    </button>
+    <div class="tutor-chat-avatar" id="tutorChatAvatar"></div>
+    <div class="tutor-chat-who">
+      <div class="tutor-chat-name" id="tutorChatName"></div>
+      <div class="tutor-chat-status" id="tutorChatStatus"></div>
+    </div>
+    <div class="tutor-chat-actions">
+      <button type="button" class="tutor-chat-iconbtn" aria-label="Informações da conversa">
+        <i class="ui-icon icon-info" aria-hidden="true"></i>
+      </button>
+      <button type="button" class="tutor-chat-iconbtn" aria-label="Adicionar participantes">
+        <i class="ui-icon icon-profile-plus" aria-hidden="true"></i>
+      </button>
+    </div>
+  </div>
+  <div class="tutor-chat-messages" id="tutorChatMessages"></div>
+  <div class="tutor-chat-inputbar">
+    <button class="tutor-chat-attach" type="button" aria-label="Anexar arquivo">
+      <i class="ui-icon icon-attachment" aria-hidden="true"></i>
+    </button>
+    <input type="text" class="tutor-chat-input" id="tutorChatInput" placeholder="Mensagem">
+    <button class="tutor-chat-send" type="button" id="tutorChatSend" aria-label="Enviar" disabled>
+      <i class="ui-icon icon-arrow-right" aria-hidden="true"></i>
+    </button>
+  </div>
+</section>
+
+<!-- Câmera do aluno no canto durante a prova (só no curso de certificação) -->
+<video class="camera-pip" id="cameraPip" autoplay playsinline muted aria-hidden="true" hidden></video>
+
+<!-- Envio das gravações da prova para a Análise multifaixa (só no curso de certificação) -->
+<div class="envio-analise" id="envioAnalise" role="status" aria-live="polite" hidden>
+  <p class="envio-analise-texto" id="envioAnaliseTexto"></p>
+  <div class="envio-analise-barra" aria-hidden="true"><i id="envioAnaliseBarra"></i></div>
+  <div class="envio-analise-acoes">
+    <a id="envioAnaliseLink" target="_blank" rel="noopener" hidden>Abrir análise (demonstração)</a>
+    <button type="button" id="envioAnaliseTentar" hidden>Tentar novamente</button>
+    <button type="button" id="envioAnaliseFechar" hidden>Fechar</button>
+  </div>
+</div>
+
+<div class="certificate-overlay" role="dialog" aria-modal="true" aria-labelledby="certificateTitle">
+  <div class="certificate-modal">
+    <div class="certificate-modal-head">
+      <h3 id="certificateTitle">Certificado</h3>
+      <button class="certificate-close" type="button" id="certificateClose" aria-label="Fechar">
+        <i class="ui-icon icon-close" aria-hidden="true"></i>
+      </button>
+    </div>
+    <p>Aguarde enquanto seu certificado está sendo gerado.</p>
+  </div>
+</div>
+
+<!-- ── Cadastro facial — só no curso de certificação (?id=cert1-0) ─────────
+     A foto do cadastro só existe na memória desta página e não é enviada.
+     A prova em si é gravada (câmera, áudio e tela) e enviada à Análise
+     multifaixa ao terminar — ver "Gravação da prova". Fica escondido nos
+     outros cursos. -->
+<div class="facial-overlay" id="facialOverlay" hidden>
+  <section class="facial-modal" id="facialCadastro" role="dialog" aria-modal="true" aria-labelledby="facialCadastroTitulo" aria-describedby="facialCadastroDesc">
+    <div class="facial-head">
+      <h3 id="facialCadastroTitulo" tabindex="-1">Cadastre seu rosto</h3>
+      <button class="facial-close" type="button" data-facial-cancelar aria-label="Cancelar cadastro do rosto">
+        <i class="ui-icon icon-close" aria-hidden="true"></i>
+      </button>
+    </div>
+    <p class="facial-desc" id="facialCadastroDesc">Para garantir que é você quem faz a prova de certificação, vamos cadastrar seu rosto antes de começar.</p>
+    <div class="facial-consent">
+      <p>Durante a prova, gravamos sua câmera, o áudio do microfone e todas as suas telas (cada monitor conectado), e enviamos as gravações à Lector para a análise de integridade desta certificação, conforme a Lei Geral de Proteção de Dados (LGPD). A foto deste cadastro serve só para identificar você e não é enviada.</p>
+      <label class="facial-check">
+        <input type="checkbox" id="facialConsentimento">
+        <span>Concordo com o cadastro do meu rosto e com a gravação da câmera, do áudio e de todas as minhas telas durante a prova para análise</span>
+      </label>
+    </div>
+    <div class="facial-camera" id="facialCamera" data-estado="aguardando">
+      <video id="facialVideo" autoplay playsinline muted aria-hidden="true"></video>
+      <img id="facialFoto" alt="Foto do seu rosto">
+      <div class="facial-guia" aria-hidden="true"></div>
+      <div class="facial-msg" id="facialMsg" role="status" aria-live="polite"></div>
+    </div>
+    <ul class="facial-dicas" aria-label="Dicas para a foto">
+      <li><i class="ui-icon icon-checked" aria-hidden="true"></i>Rosto centralizado na moldura</li>
+      <li><i class="ui-icon icon-checked" aria-hidden="true"></i>Boa iluminação</li>
+      <li><i class="ui-icon icon-checked" aria-hidden="true"></i>Sem óculos escuros ou boné</li>
+    </ul>
+    <div class="facial-actions">
+      <button class="facial-btn link" type="button" id="facialBtnSemCamera" hidden>Continuar sem câmera (demonstração)</button>
+      <button class="facial-btn secundario" type="button" id="facialBtnCancelar" data-facial-cancelar>Cancelar</button>
+      <button class="facial-btn secundario" type="button" id="facialBtnTentar" hidden>Tentar novamente</button>
+      <button class="facial-btn secundario" type="button" id="facialBtnOutra" hidden>Tirar outra</button>
+      <button class="facial-btn primario" type="button" id="facialBtnCapturar">Capturar</button>
+      <button class="facial-btn primario" type="button" id="facialBtnCadastrar" hidden>Cadastrar rosto</button>
+    </div>
+  </section>
+
+  <section class="facial-modal facial-validacao" id="facialValidacao" role="dialog" aria-modal="true" aria-labelledby="facialValidacaoTitulo" hidden>
+    <div class="facial-head">
+      <h3 id="facialValidacaoTitulo" tabindex="-1">Validando seu cadastro</h3>
+      <button class="facial-close" type="button" data-facial-cancelar aria-label="Cancelar e voltar para a avaliação">
+        <i class="ui-icon icon-close" aria-hidden="true"></i>
+      </button>
+    </div>
+    <div class="facial-resultado">
+      <div class="facial-foto-wrap">
+        <img id="facialFotoValidacao" alt="Foto do seu rosto">
+        <span class="facial-ok" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
+      </div>
+      <div class="facial-status" id="facialStatus" role="status" aria-live="polite"></div>
+    </div>
+    <div class="facial-actions">
+      <button class="facial-btn primario" type="button" id="facialBtnContinuar" hidden>Continuar</button>
+    </div>
+  </section>
+
+  <!-- Modal 3 — Checagem de dispositivos (câmera + microfone ao vivo; a checagem não grava — a gravação começa com a prova) -->
+  <section class="facial-modal checagem-modal" id="facialChecagem" role="dialog" aria-modal="true" aria-labelledby="checagemTitulo" hidden>
+    <h3 class="checagem-titulo" id="checagemTitulo" tabindex="-1">Checagem de dispositivos</h3>
+    <div class="checagem-corpo">
+      <div class="checagem-alerta" id="checagemAlerta" role="alert" hidden>
+        <p id="checagemAlertaTexto"></p>
+        <div class="checagem-alerta-acoes">
+          <button type="button" class="checagem-link" id="checagemTentar">Tentar novamente</button>
+          <button type="button" class="checagem-link" id="checagemDemo">Continuar sem verificação (demonstração)</button>
+        </div>
+      </div>
+
+      <div class="checagem-bloco">
+        <label class="checagem-rotulo" for="checagemCamera">Câmera</label>
+        <select class="checagem-select" id="checagemCamera"></select>
+        <div class="checagem-camera-linha">
+          <div class="checagem-video">
+            <video id="checagemVideo" autoplay playsinline muted aria-hidden="true"></video>
+            <div class="checagem-oval" id="checagemOval" aria-hidden="true"></div>
+            <p class="checagem-video-msg" id="checagemVideoMsg"></p>
+          </div>
+          <ul class="checagem-lista" aria-label="Verificações da câmera" aria-live="polite">
+            <li class="checagem-item" id="checagemResolucao" data-estado="verificando"><span class="checagem-icone" aria-hidden="true"></span><span><span class="checagem-nome">Resolução mínima</span><span class="checagem-dica"></span></span></li>
+            <li class="checagem-item" id="checagemFace" data-estado="verificando"><span class="checagem-icone" aria-hidden="true"></span><span><span class="checagem-nome">Posicionamento da face</span><span class="checagem-dica"></span></span></li>
+            <li class="checagem-item" id="checagemAmbiente" data-estado="verificando"><span class="checagem-icone" aria-hidden="true"></span><span><span class="checagem-nome">Verificação do ambiente</span><span class="checagem-dica"></span></span></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="checagem-bloco">
+        <label class="checagem-rotulo" for="checagemMicrofone">Microfone</label>
+        <select class="checagem-select" id="checagemMicrofone"></select>
+        <p class="checagem-instrucao">Pronuncie em voz alta: <b>"Testando..."</b></p>
+        <div class="checagem-medidor" id="checagemMedidor" role="meter" aria-label="Nível do microfone" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+          <div class="checagem-barras" id="checagemBarras" aria-hidden="true"></div>
+          <div class="checagem-escala" aria-hidden="true"><span>0</span><span>50</span><span>100</span></div>
+        </div>
+        <p class="checagem-status" id="checagemMicStatus" data-estado="verificando" aria-live="polite"><span class="checagem-icone" aria-hidden="true"></span><span id="checagemMicTexto">Teste de funcionamento</span></p>
+      </div>
+    </div>
+    <p class="checagem-aviso-tela" id="checagemAvisoTela" role="status" aria-live="polite" hidden>Compartilhe todas as suas telas para iniciar a prova.</p>
+    <div class="checagem-rodape">
+      <button type="button" class="checagem-btn" data-facial-cancelar>Cancelar</button>
+      <button type="button" class="checagem-btn continuar" id="checagemContinuar" disabled>Continuar</button>
+    </div>
+  </section>
+</div>
+
+<button class="sidebar-toggle" type="button" id="sidebarToggle" aria-label="Mostrar menu do treinamento">
+  <i class="ui-icon icon-menu-burger" aria-hidden="true"></i>
+</button>
+
+<!-- ── Curso de certificação: "Certificação Fundamentals" ───────────────────
+     Vem da vitrine "Certificações" com ?id=cert1-0 (a inscrição repassa o id).
+     Nesse modo os conteúdos viram só 2: a avaliação e o certificado, que fica
+     bloqueado até a aprovação. Sem esse id os templates abaixo nem são usados
+     e o player segue exatamente como antes. -->
+<template id="certConteudos">
+  <div class="conteudo active" data-cert data-open-avaliacao="avaliacao.html" role="button" tabindex="0">
+    <div class="ctico"></div>
+    <div class="cc-mid">
+      <div class="cc-try">Tentativa 1/2</div>
+      <div class="pa">
+        <span class="pa-item" id="certAvalProgresso" style="--pct:0"><span class="lab" title="Progresso: 0%">P</span><span class="pa-pie">0%</span></span>
+        <span class="pa-item" id="certAvalNota" style="--pct:0"><span class="lab" title="Aproveitamento: 0%">A</span><span class="pa-pie">0%</span></span>
+      </div>
+      <div class="cc-name" title="1. AVALIAÇÃO — Certificação Fundamentals">1. AVALIAÇÃO — Certificação Fundamentals</div>
+      <div class="cc-type">Avaliação</div>
+      <div class="cc-meta-row"><div class="cc-status muted" id="certAvalStatus">Não iniciado</div></div>
+    </div>
+  </div>
+  <div class="conteudo locked" data-cert data-open-certificado role="button" tabindex="0" aria-disabled="true">
+    <div class="ctico"></div>
+    <div class="cc-mid">
+      <div class="cc-name" title="2. CERTIFICADO — Certificação Fundamentals">2. CERTIFICADO — Certificação Fundamentals</div>
+      <div class="cc-type">Certificado</div>
+      <div class="cc-meta-row"><div class="cc-status blocked" id="certStatus">Conclua a avaliação para liberar</div></div>
+    </div>
+  </div>
+</template>
+<template id="certDescricao">
+  <p>A <strong>Certificação Fundamentals</strong> valida os conhecimentos essenciais sobre a plataforma Lector, do uso do dia a dia às boas práticas de atendimento.</p>
+  <p>É composta por uma avaliação de certificação e pelo certificado, que é liberado assim que você for aprovado na avaliação.</p>
+</template>
+<template id="certResumo">
+  <p><strong>Certificação em 2 etapas:</strong></p>
+  <ul style="margin: 8px 0; padding-left: 20px; line-height: 1.7;">
+    <li><strong>1. Avaliação:</strong> questões objetivas de vários formatos (escolha única, múltipla escolha, verdadeiro ou falso, associativa e lacuna). Aproveitamento mínimo de 60% para aprovação.</li>
+    <li><strong>2. Certificado:</strong> liberado após a aprovação na avaliação e emitido em PDF.</li>
+  </ul>
+</template>
+
+<script>
+  function dismissPageLoader(){
+    document.body.classList.add('page-loaded');
+    const pl = document.getElementById('pageLoader');
+    if(pl){ pl.style.opacity = '0'; pl.style.pointerEvents = 'none'; }
+  }
+  if(document.readyState === 'complete'){
+    setTimeout(dismissPageLoader, 150);
+  } else {
+    window.addEventListener('load', ()=>setTimeout(dismissPageLoader, 300));
+    setTimeout(dismissPageLoader, 1000);
+  }
+
+  // ── curso de certificação (?id=cert1-0): estrutura ──
+  // Precisa rodar antes de montar a navegação (navItems) e os cliques dos
+  // conteúdos, que leem a lista do DOM. Para qualquer outro curso não faz nada.
+  const MODO_CERTIFICACAO = (()=>{
+    try{ return new URLSearchParams(window.location.search).get('id') === 'cert1-0'; }
+    catch(e){ return false; }
+  })();
+  if(MODO_CERTIFICACAO){
+    const TITULO_CERT = 'Certificação Fundamentals';
+    const usarTemplate = (seletor, idTemplate)=>{
+      const alvo = document.querySelector(seletor);
+      const tpl = document.getElementById(idTemplate);
+      if(alvo && tpl) alvo.replaceChildren(tpl.content.cloneNode(true));
+    };
+    usarTemplate('.conteudos-lista', 'certConteudos');
+    usarTemplate('.panel[data-panel="descricao"] .desc', 'certDescricao');
+    usarTemplate('.panel[data-panel="resumo"] .desc', 'certResumo');
+    document.title = TITULO_CERT + ' — Lector Live';
+    document.querySelector('.side-head h1').textContent = TITULO_CERT;
+    document.getElementById('topbarTrainingTitle').textContent = TITULO_CERT;
+    document.querySelector('.trail-copy h2').textContent = TITULO_CERT;
+    const kpis = document.querySelectorAll('.kpis .kpi .kval');
+    kpis[0].textContent = '60%';      // mesmo mínimo da avaliação
+    kpis[3].textContent = '00H30M';   // carga horária mostrada na vitrine
+    // A avaliação lê este atributo do iframe que a hospeda (mesmo padrão do
+    // id do iframe) e, ao "Iniciar avaliação", pede o cadastro facial ao player.
+    document.getElementById('inlineAvaliacaoFrame').setAttribute('data-cadastro-facial', '');
+  }
+
+  // ── tab switching ──
+  const tabs = document.querySelectorAll('.tab');
+  const panels = document.querySelectorAll('.panel');
+  function activate(name){
+    tabs.forEach(t=>t.classList.toggle('active', t.dataset.tab===name));
+    panels.forEach(p=>p.classList.toggle('show', p.dataset.panel===name));
+    try{ localStorage.setItem('lector-treinamento-tab', name); }catch(e){}
+    if(name==='desempenho') renderChart();
+  }
+  tabs.forEach(t=>t.addEventListener('click',()=>activate(t.dataset.tab)));
+
+  // ── navegação das abas (setas < >) ──
+  const tabsEl = document.querySelector('.tabs');
+  const tabsWrap = document.querySelector('.tabs-wrap');
+  const tabsPrevBtn = document.querySelector('.tabs-nav-btn.prev');
+  const tabsNextBtn = document.querySelector('.tabs-nav-btn.next');
+  function syncTabsFade(){
+    if(!tabsEl || !tabsWrap) return;
+    const atStart = tabsEl.scrollLeft <= 2;
+    const atEnd = tabsEl.scrollLeft + tabsEl.clientWidth >= tabsEl.scrollWidth - 2;
+    tabsWrap.classList.toggle('tabs-at-start', atStart);
+    tabsWrap.classList.toggle('tabs-at-end', atEnd);
+  }
+  function scrollTabsBy(dir){
+    if(!tabsEl) return;
+    tabsEl.scrollBy({left: dir * tabsEl.clientWidth * 0.7, behavior:'smooth'});
+  }
+  if(tabsEl){
+    tabsEl.addEventListener('scroll', syncTabsFade);
+    window.addEventListener('resize', syncTabsFade);
+    syncTabsFade();
+  }
+  if(tabsPrevBtn) tabsPrevBtn.addEventListener('click', ()=>scrollTabsBy(-1));
+  if(tabsNextBtn) tabsNextBtn.addEventListener('click', ()=>scrollTabsBy(1));
+
+  // ── recolher/mostrar sidebar ──
+  const sidebarClose = document.querySelector('.side-head .closebtn');
+  const sidebarToggle = document.getElementById('sidebarToggle');
+  const mobileSidebarQuery = window.matchMedia('(max-width: 900px)');
+  function syncSidebarMode(){
+    if(mobileSidebarQuery.matches) document.body.classList.add('sidebar-collapsed');
+    else document.body.classList.remove('sidebar-collapsed');
+  }
+  syncSidebarMode();
+  if(mobileSidebarQuery.addEventListener) mobileSidebarQuery.addEventListener('change', syncSidebarMode);
+  else mobileSidebarQuery.addListener(syncSidebarMode);
+  sidebarClose.addEventListener('click',()=>document.body.classList.add('sidebar-collapsed'));
+  sidebarToggle.addEventListener('click',()=>document.body.classList.remove('sidebar-collapsed'));
+
+  // ── leitor de mídias ──
+  const pdfFrame = document.getElementById('pdfFrame');
+  const inlinePdfFrame = document.getElementById('inlinePdfFrame');
+  const inlineVideoFrame = document.getElementById('inlineVideoFrame');
+  const inlineMediaTitle = document.getElementById('inlineMediaTitle');
+  const inlineMediaCaption = document.getElementById('inlineMediaCaption');
+  // O título aparece abaixo do visualizador; o cabeçalho do leitor só reaparece
+  // no mobile, quando a avaliação ocupa a tela inteira.
+  function setInlineMediaTitle(t){
+    inlineMediaTitle.textContent = t;
+    if(inlineMediaCaption) inlineMediaCaption.textContent = t;
+  }
+  const videoFrame = document.getElementById('videoFrame');
+  const readerBack = document.getElementById('readerBack');
+  const certificateClose = document.getElementById('certificateClose');
+  let certificateTimer;
+  function resetReader(){
+    pdfFrame.src = 'about:blank';
+    videoFrame.pause();
+    videoFrame.removeAttribute('src');
+    videoFrame.load();
+    document.body.classList.remove('pdf-reader','video-reader','certificate-reader');
+  }
+  function openPdfReader(src){
+    closeInlineMedia();
+    resetReader();
+    pdfFrame.src = src + '#toolbar=1&navpanes=1&view=FitH';
+    document.body.classList.add('reader-open','pdf-reader');
+  }
+  function openInlinePdf(src,title){
+    closeInlineMedia();
+    setInlineMediaTitle(title || 'Fundamentos da Inteligência Artificial');
+    inlinePdfFrame.src = src.endsWith('.pdf') ? (src + '#toolbar=1&navpanes=1&view=FitH') : src;
+    document.body.classList.add('inline-pdf-open');
+    document.querySelector('.scroll').scrollTop = 0;
+    if(window.matchMedia('(max-width:900px)').matches){
+      document.body.classList.add('sidebar-collapsed');
+    }
+  }
+  function openInlineVideo(src,title){
+    closeInlineMedia();
+    setInlineMediaTitle(title || 'Visão geral da plataforma Lector');
+    inlineVideoFrame.src = src;
+    document.body.classList.add('inline-video-open');
+    document.querySelector('.scroll').scrollTop = 0;
+    if(window.matchMedia('(max-width:900px)').matches){
+      document.body.classList.add('sidebar-collapsed');
+    }
+    inlineVideoFrame.play().catch(()=>{});
+  }
+  const inlineAvaliacaoFrame = document.getElementById('inlineAvaliacaoFrame');
+  function openInlineAvaliacao(src, title){
+    closeInlineMedia();
+    setInlineMediaTitle(title || 'Avaliação');
+    inlineAvaliacaoFrame.src = src;
+    document.body.classList.add('inline-avaliacao-open');
+    document.querySelector('.scroll').scrollTop = 0;
+    if(window.matchMedia('(max-width:900px)').matches){
+      document.body.classList.add('sidebar-collapsed');
+    }
+  }
+  const inlineScormFrame = document.getElementById('inlineScormFrame');
+  function openInlineScorm(src, title){
+    closeInlineMedia();
+    setInlineMediaTitle(title || 'Conteúdo SCORM');
+    inlineScormFrame.src = src;
+    document.body.classList.add('inline-scorm-open');
+    document.querySelector('.scroll').scrollTop = 0;
+    if(window.matchMedia('(max-width:900px)').matches){
+      document.body.classList.add('sidebar-collapsed');
+    }
+  }
+  window.closeInlineMedia = closeInlineMedia;
+  function closeInlineMedia(){
+    document.body.classList.remove('inline-pdf-open','inline-video-open','inline-avaliacao-open','inline-scorm-open');
+    inlinePdfFrame.src = 'about:blank';
+    inlineVideoFrame.pause();
+    inlineVideoFrame.removeAttribute('src');
+    inlineVideoFrame.load();
+    if(inlineAvaliacaoFrame) inlineAvaliacaoFrame.src = 'about:blank';
+    if(inlineScormFrame) inlineScormFrame.src = 'about:blank';
+  }
+  function openVideoReader(src){
+    closeInlineMedia();
+    resetReader();
+    videoFrame.src = src;
+    document.body.classList.add('reader-open','video-reader');
+  }
+  function closePdfReader(){
+    document.body.classList.remove('reader-open');
+    resetReader();
+  }
+  function closeCertificateModal(){
+    window.clearTimeout(certificateTimer);
+    document.body.classList.remove('certificate-loading');
+  }
+  function openCertificateFlow(){
+    closeCertificateModal();
+    document.body.classList.add('certificate-loading');
+    certificateTimer = window.setTimeout(()=>{
+      document.body.classList.remove('certificate-loading');
+      openPdfReader('uploads/Certificado.pdf');
+      document.body.classList.add('certificate-reader');
+    }, 1400);
+  }
+  // ── navegação anterior/próximo conteúdo ──
+  // (data-open-certificado só existe no curso de certificação)
+  const navItems = Array.from(document.querySelectorAll('.conteudo[data-open-pdf], .conteudo[data-open-video], .conteudo[data-open-avaliacao], .conteudo[data-open-scorm], .conteudo[data-open-certificado]'));
+  let currentContentIndex = -1;
+  const inlineNavPrev = document.getElementById('inlineNavPrev');
+  const inlineNavNext = document.getElementById('inlineNavNext');
+  const mobileNavPrev = document.getElementById('mobileNavPrev');
+  const mobileNavNext = document.getElementById('mobileNavNext');
+  const resourcePreviewName = document.getElementById('resourcePreviewName');
+  const prevPreviewName = document.getElementById('prevPreviewName');
+  // Com uma avaliação aberta, as mesmas setas de anterior/próximo passam a
+  // navegar pelas questões dela em vez de trocar de conteúdo.
+  function quizApi(){
+    if(!document.body.classList.contains('inline-avaliacao-open')) return null;
+    try{
+      const api = inlineAvaliacaoFrame.contentWindow.quizNav;
+      return (api && api.isActive()) ? api : null;
+    }catch(e){ return null; }
+  }
+  function updateNavButtons(){
+    const quiz = quizApi();
+    const contentAtStart = currentContentIndex <= 0;
+    // Conteúdo bloqueado (ex.: certificado antes da aprovação) não é destino do "próximo".
+    const nextLocked = !!navItems[currentContentIndex + 1]?.classList.contains('locked');
+    const contentAtEnd = currentContentIndex < 0 || currentContentIndex >= navItems.length - 1 || nextLocked;
+    // No quiz: "anterior" volta uma questão (ou sai para o conteúdo anterior na 1ª)
+    // e "próximo" só libera depois de responder.
+    const atStart = quiz ? (!quiz.canPrev() && contentAtStart) : contentAtStart;
+    const atEnd = quiz ? !quiz.canNext() : contentAtEnd;
+    inlineNavPrev.disabled = atStart;
+    inlineNavNext.disabled = atEnd;
+    if(mobileNavPrev) mobileNavPrev.disabled = atStart;
+    if(mobileNavNext) mobileNavNext.disabled = atEnd;
+    if(resourcePreviewName){
+      const nextItem = navItems[currentContentIndex + 1];
+      resourcePreviewName.textContent = quiz
+        ? quiz.nextLabel()
+        : (nextItem?.querySelector('.cc-name')?.textContent.trim() || '—');
+    }
+    if(prevPreviewName){
+      const prevItem = navItems[currentContentIndex - 1];
+      prevPreviewName.textContent = (quiz && quiz.canPrev())
+        ? quiz.prevLabel()
+        : (prevItem?.querySelector('.cc-name')?.textContent.trim() || '—');
+    }
+  }
+  // Chamado pela avaliação embutida sempre que o estado dela muda.
+  window.syncQuizNav = updateNavButtons;
+  function goPrevContent(){
+    const quiz = quizApi();
+    if(quiz && quiz.canPrev()){ quiz.prev(); return; }
+    openContentByIndex(currentContentIndex - 1);
+  }
+  function goNextContent(){
+    const quiz = quizApi();
+    if(quiz){ if(quiz.canNext()) quiz.next(); return; }
+    openContentByIndex(currentContentIndex + 1);
+  }
+  function openContentByIndex(i){
+    const item = navItems[i];
+    if(!item || item.classList.contains('locked')) return;
+    currentContentIndex = i;
+    const title = item.querySelector('.cc-name')?.textContent.trim();
+    if(item.dataset.openPdf) openInlinePdf(item.dataset.openPdf, title);
+    else if(item.dataset.openVideo) openInlineVideo(item.dataset.openVideo, title);
+    else if(item.dataset.openAvaliacao) openInlineAvaliacao(item.dataset.openAvaliacao, title);
+    else if(item.dataset.openScorm) openInlineScorm(item.dataset.openScorm, title);
+    else if(item.hasAttribute('data-open-certificado')) openCertificateFlow();
+    updateNavButtons();
+  }
+  const inlineReaderBack = document.getElementById('inlineReaderBack');
+  if(inlineReaderBack) inlineReaderBack.addEventListener('click', closeInlineMedia);
+  inlineNavPrev.addEventListener('click', goPrevContent);
+  inlineNavNext.addEventListener('click', goNextContent);
+  if(mobileNavPrev) mobileNavPrev.addEventListener('click', goPrevContent);
+  if(mobileNavNext) mobileNavNext.addEventListener('click', goNextContent);
+
+  document.querySelectorAll('[data-open-pdf], [data-open-video], [data-open-avaliacao], [data-open-scorm], [data-open-certificado]').forEach(item=>{
+    item.addEventListener('click',()=>openContentByIndex(navItems.indexOf(item)));
+    item.addEventListener('keydown',e=>{
+      if(e.key === 'Enter' || e.key === ' '){
+        e.preventDefault();
+        openContentByIndex(navItems.indexOf(item));
+      }
+    });
+  });
+  // O pacote SCORM devolve progresso/nota por postMessage — é o que um pacote
+  // real reportaria ao LMS. Só aceitamos mensagens do nosso próprio iframe.
+  const scormProgressItem = document.getElementById('scormProgressItem');
+  const scormScoreItem = document.getElementById('scormScoreItem');
+  const scormStatus = document.getElementById('scormStatus');
+  function setPie(item, label, pct){
+    if(!item) return;
+    item.style.setProperty('--pct', pct);
+    const pie = item.querySelector('.pa-pie');
+    const lab = item.querySelector('.lab');
+    if(pie) pie.textContent = pct + '%';
+    if(lab) lab.title = label + ': ' + pct + '%';
+  }
+  window.addEventListener('message', e=>{
+    const d = e.data;
+    if(!d || d.source !== 'scorm-module') return;
+    if(!inlineScormFrame || e.source !== inlineScormFrame.contentWindow) return;
+    const progresso = Math.max(0, Math.min(100, Number(d.progress) || 0));
+    setPie(scormProgressItem, 'Progresso', progresso);
+    if(d.status === 'completed'){
+      const nota = Math.max(0, Math.min(100, Number(d.score) || 0));
+      setPie(scormScoreItem, 'Aproveitamento', nota);
+      // reflete também no gráfico da aba Desempenho
+      const idx = navItems.findIndex(el=>el.dataset.openScorm);
+      if(idx > -1) CONTENT_VALUES[idx] = nota;
+      if(scormStatus){
+        scormStatus.textContent = nota >= 60 ? 'Aprovado' : 'Reprovado';
+        scormStatus.className = 'cc-status ' + (nota >= 60 ? 'approved' : 'failed');
+      }
+    }else if(scormStatus){
+      scormStatus.textContent = 'Em andamento';
+      scormStatus.className = 'cc-status progress';
+    }
+  });
+  readerBack.addEventListener('click', closePdfReader);
+  certificateClose.addEventListener('click', closeCertificateModal);
+
+  // ── chart data ──
+  // No curso de certificação só a avaliação tem nota (o certificado não é avaliado).
+  const CONTENT_VALUES = MODO_CERTIFICACAO ? [0] : [100, 100, 0, 0, 0];
+  const SCROLL_AFTER = 10;   // > 10 conteúdos => scroll horizontal
+  const COL_WIDTH = 84;      // px por coluna quando há scroll
+  const LABEL_MAX_CHARS = 14;
+
+  function truncateLabel(text){
+    if(!text) return '';
+    return text.length > LABEL_MAX_CHARS ? text.slice(0, LABEL_MAX_CHARS).trimEnd()+'...' : text;
+  }
+
+  function getItems(){
+    const nomes = Array.from(document.querySelectorAll('.conteudos-lista .cc-name')).map(el=>el.textContent.trim());
+    return CONTENT_VALUES.map((v,i)=>({ label: nomes[i] || ('Conteúdo '+(i+1)), v }));
+  }
+
+  function renderChart(){
+    const items = getItems();
+    const bars = document.getElementById('bars');
+    const plot = document.getElementById('plot');
+    bars.innerHTML = items.map(it=>{
+      const target = it.v===0 ? '1.5%' : it.v+'%';
+      return '<div class="bar-col"><span class="bval">'+it.v+'%</span>'
+           + '<div class="bar" data-target="'+target+'" style="height:0%"></div>'
+           + '<span class="blabel" title="'+it.label+'">'+truncateLabel(it.label)+'</span></div>';
+    }).join('');
+
+    // scroll when many contents
+    if(items.length > SCROLL_AFTER){ plot.style.width = (items.length*COL_WIDTH)+'px'; }
+    else { plot.style.width = ''; }
+
+    // hint
+    const hint = document.getElementById('chartHint');
+    hint.textContent = 'Mostrando ' + items.length + ' conteúdo' + (items.length>1?'s':'')
+      + (items.length > SCROLL_AFTER ? '  —  role para o lado →' : '');
+
+    // animate grow
+    requestAnimationFrame(()=>requestAnimationFrame(()=>{
+      bars.querySelectorAll('.bar').forEach(b=>{ b.style.height = b.dataset.target; });
+    }));
+  }
+
+  // ── fórum: dados iniciais das publicações ──
+  const FORUM_AVATAR_STYLES = {
+    teal:{bg:'var(--teal-light)', color:'var(--teal)'},
+    navy:{bg:'var(--navy-light)', color:'var(--navy)'},
+    green:{bg:'var(--green-light)', color:'var(--green)'},
+    warn:{bg:'var(--warn-light)', color:'var(--warn)'},
+    orange:{bg:'var(--orange-subtle)', color:'var(--orange-dark)'}
+  };
+  const forumPosts = {
+    geral: [
+      { avatar:'LR', style:'teal', name:'Lia do RH', date:'terça-feira, 11/08', text:'Não esqueça de compartilhar sua experiência! Sua opinião é fundamental para tornarmos esse treinamento cada vez melhor.', image:'uploads/trail-automation-cover.png' },
+      { avatar:'MO', style:'navy', name:'Marcos Oliveira', date:'segunda-feira, 10/08', text:'Pessoal, alguém mais teve dúvida na etapa de classificação de chamados? Fiquei em dúvida sobre qual prioridade usar em cada caso.' }
+    ],
+    praticas: [
+      { avatar:'AL', style:'green', name:'Ana Luiza Mello', date:'quinta-feira, 06/08', text:'Uma dica que uso bastante: sempre confirmar o problema com o cliente antes de encerrar o chamado. Evita reabertura e retrabalho.' }
+    ],
+    feedback: [
+      { avatar:'RS', style:'warn', name:'Dr. Roberto Silveira', date:'sexta-feira, 14/08', text:'Treinamento muito completo! A parte de diagnóstico de problemas foi a que mais me ajudou no dia a dia de suporte.' }
+    ]
+  };
+
+  // ── fórum: feed de publicações ──
+  const forumFeed = document.getElementById('forumFeed');
+  function renderForumFeed(key){
+    if(!forumFeed) return;
+    const posts = forumPosts[key] || [];
+    if(!posts.length){
+      forumFeed.innerHTML = '<div class="forum-feed-empty">Nenhuma publicação ainda. Seja o primeiro a compartilhar algo por aqui.</div>';
+      return;
+    }
+    const st = k=>FORUM_AVATAR_STYLES[k] || FORUM_AVATAR_STYLES.orange;
+    forumFeed.innerHTML = posts.map(p=>{
+      const s = st(p.style);
+      return '<article class="forum-post">'
+        + '<div class="forum-post-head">'
+        + '<div class="forum-post-avatar" style="background:'+s.bg+';color:'+s.color+'">'+p.avatar+'</div>'
+        + '<div><div class="forum-post-name">'+p.name+'</div><div class="forum-post-date">'+p.date+'</div></div>'
+        + '</div>'
+        + (p.text ? '<div class="forum-post-text">'+p.text+'</div>' : '')
+        + (p.image ? '<div class="forum-post-image"><img src="'+p.image+'" alt=""></div>' : '')
+        + '</article>';
+    }).join('');
+  }
+
+  // ── fórum: composer (texto + imagem) ──
+  const forumInput = document.getElementById('forumInput');
+  const forumPublish = document.getElementById('forumPublish');
+  const forumImageBtn = document.getElementById('forumImageBtn');
+  const forumImageInput = document.getElementById('forumImageInput');
+  const forumImagePreview = document.getElementById('forumImagePreview');
+  const forumImagePreviewImg = document.getElementById('forumImagePreviewImg');
+  const forumImageRemove = document.getElementById('forumImageRemove');
+  let forumPendingImage = null;
+  let currentForumKey = 'geral';
+  function updatePublishState(){
+    if(forumPublish) forumPublish.disabled = forumInput.value.trim()==='' && !forumPendingImage;
+  }
+  function clearForumImage(){
+    forumPendingImage = null;
+    if(forumImageInput) forumImageInput.value = '';
+    if(forumImagePreview) forumImagePreview.classList.remove('show');
+    if(forumImagePreviewImg) forumImagePreviewImg.src = '';
+  }
+  if(forumInput && forumPublish){
+    forumInput.addEventListener('input', updatePublishState);
+  }
+  if(forumImageBtn && forumImageInput){
+    forumImageBtn.addEventListener('click', ()=> forumImageInput.click());
+    forumImageInput.addEventListener('change', ()=>{
+      const file = forumImageInput.files && forumImageInput.files[0];
+      if(!file) return;
+      const reader = new FileReader();
+      reader.onload = ()=>{
+        forumPendingImage = reader.result;
+        forumImagePreviewImg.src = forumPendingImage;
+        forumImagePreview.classList.add('show');
+        updatePublishState();
+      };
+      reader.readAsDataURL(file);
+    });
+  }
+  if(forumImageRemove){
+    forumImageRemove.addEventListener('click', ()=>{ clearForumImage(); updatePublishState(); });
+  }
+  if(forumPublish){
+    forumPublish.addEventListener('click', ()=>{
+      if(forumPublish.disabled) return;
+      const text = forumInput.value.trim();
+      if(!text && !forumPendingImage) return;
+      if(!forumPosts[currentForumKey]) forumPosts[currentForumKey] = [];
+      const now = new Date();
+      const weekday = now.toLocaleDateString('pt-BR', { weekday:'long' });
+      const dd = String(now.getDate()).padStart(2,'0');
+      const mm = String(now.getMonth()+1).padStart(2,'0');
+      forumPosts[currentForumKey].unshift({
+        avatar:'CG', style:'orange', name:'Você', date: weekday+', '+dd+'/'+mm+' · agora',
+        text: text, image: forumPendingImage
+      });
+      renderForumFeed(currentForumKey);
+      forumInput.value = '';
+      clearForumImage();
+      updatePublishState();
+    });
+  }
+
+  // ── fórum: carrossel de fóruns do treinamento ──
+  const forumCarousel = document.getElementById('forumCarousel');
+  const forumActiveName = document.getElementById('forumActiveName');
+  function setActiveForumChip(chip){
+    forumCarousel.querySelectorAll('.forum-chip[data-forum]').forEach(c=>c.classList.remove('active'));
+    chip.classList.add('active');
+    currentForumKey = chip.dataset.forum;
+    if(forumActiveName) forumActiveName.textContent = chip.querySelector('span').textContent;
+    if(forumInput) forumInput.value='';
+    clearForumImage();
+    updatePublishState();
+    renderForumFeed(currentForumKey);
+  }
+  if(forumCarousel){
+    forumCarousel.addEventListener('click', e=>{
+      const chip = e.target.closest('.forum-chip[data-forum]');
+      if(chip) setActiveForumChip(chip);
+    });
+  }
+  renderForumFeed(currentForumKey);
+
+  // ── chat com tutor ──
+  const TUTORES = {
+    roberto: { nome:'Dr. Roberto Silveira', status:'online', style:'warn', iniciais:'RS',
+      mensagens:[
+        { texto:'Bom dia! Ficou alguma dúvida na etapa de Gestão de Fluxos?', hora:'09:12' },
+        { texto:'Bom dia! Fiquei com uma dúvida sobre a priorização dos chamados.', hora:'09:15', propria:true },
+        { texto:'Consegue me mandar o print da tela que você está vendo?', hora:'09:16' },
+        { texto:'Consegui entender, muito obrigado!', hora:'09:20', propria:true }
+      ] },
+    ana: { nome:'Ana Luiza Mello', status:'offline', style:'green', iniciais:'AL',
+      mensagens:[
+        { texto:'Oi! Vi que você concluiu a avaliação de Comunicação com o cliente, parabéns!', hora:'ontem' },
+        { texto:'Obrigado! Foi bem tranquila.', hora:'ontem', propria:true },
+        { texto:'Qualquer dúvida nas próximas etapas me chama por aqui.', hora:'ontem' }
+      ] },
+    marcos: { nome:'Marcos Oliveira', status:'online', style:'navy', iniciais:'MO',
+      mensagens:[
+        { texto:'Fala! Ficou tudo certo com o acesso à Minha Área?', hora:'14:02' },
+        { texto:'Ficou sim, valeu pela ajuda de mais cedo!', hora:'14:05', propria:true },
+        { texto:'Show, qualquer coisa é só chamar.', hora:'14:06' }
+      ] }
+  };
+  let tutorChatAtivo = null;
+  const tutorChatAvatar = document.getElementById('tutorChatAvatar');
+  const tutorChatName = document.getElementById('tutorChatName');
+  const tutorChatStatus = document.getElementById('tutorChatStatus');
+  const tutorChatMessages = document.getElementById('tutorChatMessages');
+  const tutorChatInput = document.getElementById('tutorChatInput');
+  const tutorChatSend = document.getElementById('tutorChatSend');
+  const tutorChatBack = document.getElementById('tutorChatBack');
+  function renderTutorChatMessages(){
+    const t = TUTORES[tutorChatAtivo];
+    if(!t || !tutorChatMessages) return;
+    tutorChatMessages.innerHTML = '<div class="tutor-chat-day"><span>Hoje</span></div>'
+      + t.mensagens.map(m=>
+          '<div class="tutor-chat-row'+(m.propria ? ' own' : '')+'">'
+          + '<div class="tutor-chat-bubble"><div class="tutor-chat-text">'+m.texto+'</div><div class="tutor-chat-time">'+m.hora+'</div></div>'
+          + '</div>'
+        ).join('');
+    tutorChatMessages.scrollTop = tutorChatMessages.scrollHeight;
+  }
+  function openTutorChat(id){
+    const t = TUTORES[id];
+    if(!t) return;
+    tutorChatAtivo = id;
+    const s = FORUM_AVATAR_STYLES[t.style] || FORUM_AVATAR_STYLES.orange;
+    tutorChatAvatar.style.background = s.color;
+    tutorChatAvatar.style.color = '#fff';
+    tutorChatAvatar.textContent = t.iniciais;
+    tutorChatAvatar.classList.toggle('online', t.status==='online');
+    tutorChatName.textContent = t.nome;
+    tutorChatStatus.textContent = t.status==='online' ? 'Online agora' : 'Offline';
+    tutorChatStatus.classList.toggle('online', t.status==='online');
+    renderTutorChatMessages();
+    document.body.classList.add('tutor-chat-open');
+    tutorChatInput.value = '';
+    tutorChatSend.disabled = true;
+  }
+  function closeTutorChat(){
+    document.body.classList.remove('tutor-chat-open');
+    tutorChatAtivo = null;
+  }
+  document.querySelectorAll('.tutor-btn[data-tutor]').forEach(btn=>{
+    btn.addEventListener('click', ()=> openTutorChat(btn.dataset.tutor));
+  });
+  tutorChatBack?.addEventListener('click', closeTutorChat);
+  tutorChatInput?.addEventListener('input', ()=>{ tutorChatSend.disabled = tutorChatInput.value.trim()===''; });
+  function enviarMensagemTutor(){
+    const texto = tutorChatInput.value.trim();
+    if(!texto || !tutorChatAtivo) return;
+    const hora = new Date().toLocaleTimeString('pt-BR', { hour:'2-digit', minute:'2-digit' });
+    TUTORES[tutorChatAtivo].mensagens.push({ texto, hora, propria:true });
+    renderTutorChatMessages();
+    tutorChatInput.value = '';
+    tutorChatSend.disabled = true;
+  }
+  tutorChatSend?.addEventListener('click', enviarMensagemTutor);
+  tutorChatInput?.addEventListener('keydown', e=>{ if(e.key==='Enter') enviarMensagemTutor(); });
+
+  // ── fórum: filtro por período (popover + calendário) ──
+  const forumDateFilterBtn = document.getElementById('forumDateFilterBtn');
+  const forumDatePopover = document.getElementById('forumDatePopover');
+  const MONTH_NAMES = ['Janeiro','Fevereiro','Março','Abril','Maio','Junho','Julho','Agosto','Setembro','Outubro','Novembro','Dezembro'];
+  function buildCalendar(container, month, selected, onSelect){
+    const year = month.getFullYear(), mon = month.getMonth();
+    const startDow = new Date(year, mon, 1).getDay();
+    const daysInMonth = new Date(year, mon+1, 0).getDate();
+    const today = new Date(); today.setHours(0,0,0,0);
+    let html = '<div class="fdp-cal-head">'
+      + '<button type="button" class="fdp-cal-nav" data-nav="-1"><i class="ui-icon icon-left-open" aria-hidden="true"></i></button>'
+      + '<span>'+MONTH_NAMES[mon]+' '+year+'</span>'
+      + '<button type="button" class="fdp-cal-nav" data-nav="1"><i class="ui-icon icon-right-open" aria-hidden="true"></i></button>'
+      + '</div><div class="fdp-cal-grid">';
+    ['D','S','T','Q','Q','S','S'].forEach(d=>{ html += '<div class="fdp-cal-dow">'+d+'</div>'; });
+    for(let i=0;i<startDow;i++){ html += '<div class="fdp-cal-day empty"></div>'; }
+    for(let d=1; d<=daysInMonth; d++){
+      const dateObj = new Date(year, mon, d);
+      let cls = 'fdp-cal-day';
+      if(dateObj.getTime()===today.getTime()) cls += ' today';
+      if(selected && dateObj.getTime()===selected.getTime()) cls += ' selected';
+      html += '<div class="'+cls+'" data-day="'+d+'">'+d+'</div>';
+    }
+    html += '</div>';
+    container.innerHTML = html;
+    container.querySelector('[data-nav="-1"]').addEventListener('click', e=>{
+      e.stopPropagation(); month.setMonth(month.getMonth()-1); buildCalendar(container, month, selected, onSelect);
+    });
+    container.querySelector('[data-nav="1"]').addEventListener('click', e=>{
+      e.stopPropagation(); month.setMonth(month.getMonth()+1); buildCalendar(container, month, selected, onSelect);
+    });
+    container.querySelectorAll('.fdp-cal-day[data-day]').forEach(el=>{
+      el.addEventListener('click', e=>{ e.stopPropagation(); onSelect(new Date(year, mon, parseInt(el.dataset.day,10))); });
+    });
+  }
+  function closeAllForumCalendars(){
+    forumDatePopover?.querySelectorAll('.fdp-calendar.open').forEach(c=>c.classList.remove('open'));
+    forumDatePopover?.querySelectorAll('.fdp-input.open').forEach(i=>i.classList.remove('open'));
+  }
+  const forumDateFilterLabel = document.getElementById('forumDateFilterLabel');
+  const forumDateFilterDefaultLabel = forumDateFilterLabel ? forumDateFilterLabel.textContent : 'Filtrar por data';
+  const forumDateFieldStates = {};
+  function fmtDate(date){
+    const dd = String(date.getDate()).padStart(2,'0');
+    const mm = String(date.getMonth()+1).padStart(2,'0');
+    return dd+'/'+mm+'/'+date.getFullYear();
+  }
+  if(forumDateFilterBtn && forumDatePopover){
+    forumDatePopover.querySelectorAll('.fdp-field').forEach(field=>{
+      const input = field.querySelector('.fdp-input');
+      const valueEl = field.querySelector('.fdp-value');
+      const calEl = field.querySelector('.fdp-calendar');
+      const state = { month: new Date(), selected: null };
+      forumDateFieldStates[field.dataset.field] = state;
+      const render = ()=> buildCalendar(calEl, state.month, state.selected, date=>{
+        state.selected = date;
+        valueEl.textContent = fmtDate(date);
+        input.classList.add('filled');
+        calEl.classList.remove('open');
+        input.classList.remove('open');
+      });
+      input.addEventListener('click', e=>{
+        e.stopPropagation();
+        const willOpen = !calEl.classList.contains('open');
+        closeAllForumCalendars();
+        if(willOpen){ render(); calEl.classList.add('open'); input.classList.add('open'); }
+      });
+    });
+    forumDateFilterBtn.addEventListener('click', e=>{
+      e.stopPropagation();
+      forumDatePopover.classList.toggle('open');
+      forumDateFilterBtn.classList.toggle('open', forumDatePopover.classList.contains('open'));
+      if(!forumDatePopover.classList.contains('open')) closeAllForumCalendars();
+    });
+    document.getElementById('fdpCancel')?.addEventListener('click', e=>{
+      e.stopPropagation();
+      forumDatePopover.classList.remove('open');
+      forumDateFilterBtn.classList.remove('open');
+      closeAllForumCalendars();
+    });
+    document.getElementById('fdpConfirm')?.addEventListener('click', e=>{
+      e.stopPropagation();
+      forumDatePopover.classList.remove('open');
+      forumDateFilterBtn.classList.remove('open');
+      closeAllForumCalendars();
+      const inicio = forumDateFieldStates.inicial?.selected;
+      const fim = forumDateFieldStates.final?.selected;
+      if(forumDateFilterLabel){
+        if(inicio && fim) forumDateFilterLabel.textContent = fmtDate(inicio)+' – '+fmtDate(fim);
+        else if(inicio) forumDateFilterLabel.textContent = fmtDate(inicio);
+        else forumDateFilterLabel.textContent = forumDateFilterDefaultLabel;
+      }
+      forumDateFilterBtn.classList.toggle('filled', !!(inicio || fim));
+    });
+    document.addEventListener('click', ()=>{
+      forumDatePopover.classList.remove('open');
+      forumDateFilterBtn.classList.remove('open');
+      closeAllForumCalendars();
+    });
+    forumDatePopover.addEventListener('click', e=>e.stopPropagation());
+  }
+
+  // ── curso de certificação (?id=cert1-0): avaliação → certificado ──
+  // Regra: o certificado é liberado quando a avaliação termina APROVADA (o
+  // veredito da própria avaliação: >= 60%). A avaliação não manda o resultado
+  // por postMessage; ela só chama window.syncQuizNav quando muda de estado.
+  // Então, a cada chamada, lemos o estado na tela dela (mesma origem):
+  //   #quiz visível        → respondendo
+  //   #resultStage visível → terminou; nota em #resultPct, aprovação em #resultIco.ok
+  // Depois de aprovado o certificado fica liberado mesmo que a avaliação seja
+  // respondida de novo, e vale a melhor nota. O estado vive só nesta página.
+  const certEstado = { iniciou:false, respondendo:false, concluiu:false, aprovado:false, nota:0, emitido:false };
+  function lerEstadoAvaliacao(){
+    try{
+      const doc = inlineAvaliacaoFrame.contentDocument;
+      if(!doc) return null;
+      const resultado = doc.getElementById('resultStage');
+      if(resultado && !resultado.hidden){
+        return {
+          fase: 'resultado',
+          nota: parseInt(doc.getElementById('resultPct')?.textContent, 10) || 0,
+          aprovado: !!doc.getElementById('resultIco')?.classList.contains('ok')
+        };
+      }
+      const quiz = doc.getElementById('quiz');
+      if(quiz && !quiz.hidden) return { fase: 'respondendo' };
+    }catch(e){}
+    return null;
+  }
+  function setCertStatus(el, texto, tipo, icone){
+    if(!el) return;
+    el.className = 'cc-status ' + tipo + (icone ? ' com-icone' : '');
+    el.textContent = texto;
+    if(icone) el.insertAdjacentHTML('afterbegin', '<i class="ui-icon ' + icone + '" aria-hidden="true"></i>');
+  }
+  function setMeter(pm, pct){
+    if(!pm) return;
+    pm.querySelector('.pt b').textContent = pct + '%';
+    pm.querySelector('.meter').style.setProperty('--p', pct);
+  }
+  function renderCertificacao(){
+    const avalCard = navItems[0];
+    const certCard = navItems[1];
+    if(!avalCard || !certCard) return;
+
+    const avalProgresso = certEstado.concluiu ? 100 : 0;
+    setPie(document.getElementById('certAvalProgresso'), 'Progresso', avalProgresso);
+    setPie(document.getElementById('certAvalNota'), 'Aproveitamento', certEstado.nota);
+    const avalStatus = document.getElementById('certAvalStatus');
+    if(certEstado.aprovado) setCertStatus(avalStatus, 'Aprovado', 'approved');
+    else if(certEstado.respondendo) setCertStatus(avalStatus, 'Em andamento', 'progress');
+    else if(certEstado.concluiu) setCertStatus(avalStatus, 'Reprovado', 'failed');
+    else setCertStatus(avalStatus, 'Não iniciado', 'muted');
+    avalCard.classList.toggle('checked', certEstado.aprovado);
+
+    const liberado = certEstado.aprovado;
+    certCard.classList.toggle('locked', !liberado);
+    certCard.classList.toggle('checked', certEstado.emitido);
+    if(liberado) certCard.removeAttribute('aria-disabled');
+    else certCard.setAttribute('aria-disabled', 'true');
+    const certStatus = document.getElementById('certStatus');
+    if(certEstado.emitido) setCertStatus(certStatus, 'Emitido', 'approved');
+    else if(liberado) setCertStatus(certStatus, 'Liberado — clique para emitir', 'progress', 'icon-lock-open');
+    else if(certEstado.concluiu) setCertStatus(certStatus, 'Seja aprovado na avaliação para liberar', 'blocked', 'icon-lock');
+    else setCertStatus(certStatus, 'Conclua a avaliação para liberar', 'blocked', 'icon-lock');
+
+    // Progresso do curso = média dos 2 itens; aproveitamento = nota da avaliação.
+    const progresso = Math.round((avalProgresso + (certEstado.emitido ? 100 : 0)) / 2);
+    const meters = document.querySelectorAll('.progress-box .pm');
+    setMeter(meters[0], progresso);
+    setMeter(meters[1], certEstado.nota);
+    const kpis = document.querySelectorAll('.kpis .kpi .kval');
+    kpis[1].textContent = certEstado.nota + '%';
+    kpis[2].textContent = certEstado.emitido ? 'CONCLUÍDO'
+      : (certEstado.iniciou ? 'EM ANDAMENTO' : 'NÃO INICIADO');
+    if(CONTENT_VALUES[0] !== certEstado.nota){
+      CONTENT_VALUES[0] = certEstado.nota;
+      renderChart();
+    }
+  }
+  if(MODO_CERTIFICACAO){
+    window.syncQuizNav = function(){
+      const av = lerEstadoAvaliacao();
+      if(av){
+        certEstado.iniciou = true;
+        certEstado.respondendo = av.fase === 'respondendo';
+      }
+      if(av && av.fase === 'resultado'){
+        certEstado.concluiu = true;
+        certEstado.nota = Math.max(certEstado.nota, av.nota);
+        if(av.aprovado) certEstado.aprovado = true;
+        finalizarTentativaGravada(); // "Finalizar": para a gravação e envia para a análise
+      }
+      renderCertificacao();
+      updateNavButtons();
+    };
+    // Só conta como emitido quando o leitor do certificado abre de fato
+    // (dá para fechar o "Aguarde…" antes de ele aparecer).
+    new MutationObserver(()=>{
+      if(!certEstado.emitido && document.body.classList.contains('certificate-reader')){
+        certEstado.emitido = true;
+        renderCertificacao();
+      }
+    }).observe(document.body, { attributes:true, attributeFilter:['class'] });
+    renderCertificacao();
+  }
+
+  // ── curso de certificação: cadastro facial antes da avaliação (SIMULADO) ──
+  // A avaliação (no iframe marcado com data-cadastro-facial) pede o cadastro por
+  // postMessage quando a pessoa clica em "Iniciar avaliação". O fluxo abre aqui,
+  // cobrindo a página inteira:
+  //   Modal 1 "Cadastre seu rosto": concordância (LGPD) → câmera → Capturar
+  //   Modal 2 "Validando seu cadastro" → "Rosto cadastrado com sucesso" → Continuar
+  //   Modal 3 "Checagem de dispositivos" (câmera + microfone) → Continuar
+  // e respondemos "cadastro-facial-ok" para a prova começar. Cancelar (botão, X
+  // ou Esc) em qualquer ponto responde "cadastro-facial-cancelado".
+  // SIMULAÇÃO: a foto existe só na memória desta página (fotoRosto e os <img>
+  // dos modais) e é descartada quando os modais fecham; a foto não é enviada
+  // nem gravada (nem localStorage). A câmera só liga depois da
+  // concordância e é desligada ao capturar, cancelar, avançar ou sair da página.
+  const facial = {
+    overlay: document.getElementById('facialOverlay'),
+    cadastro: document.getElementById('facialCadastro'),
+    validacao: document.getElementById('facialValidacao'),
+    tituloValidacao: document.getElementById('facialValidacaoTitulo'),
+    consentimento: document.getElementById('facialConsentimento'),
+    camera: document.getElementById('facialCamera'),
+    video: document.getElementById('facialVideo'),
+    foto: document.getElementById('facialFoto'),
+    msg: document.getElementById('facialMsg'),
+    fotoValidacao: document.getElementById('facialFotoValidacao'),
+    status: document.getElementById('facialStatus'),
+    btnSemCamera: document.getElementById('facialBtnSemCamera'),
+    btnCancelar: document.getElementById('facialBtnCancelar'),
+    btnTentar: document.getElementById('facialBtnTentar'),
+    btnOutra: document.getElementById('facialBtnOutra'),
+    btnCapturar: document.getElementById('facialBtnCapturar'),
+    btnCadastrar: document.getElementById('facialBtnCadastrar'),
+    btnContinuar: document.getElementById('facialBtnContinuar'),
+    checagem: document.getElementById('facialChecagem'),
+  };
+  const MSG_AGUARDANDO = 'Marque a concordância acima para ativar a câmera';
+  // Silhueta usada no lugar da foto quando não há câmera (demonstração).
+  const SILHUETA_ROSTO = 'data:image/svg+xml,' + encodeURIComponent(
+    '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 240"><rect width="320" height="240" fill="#E4EBF5"/>'
+    + '<circle cx="160" cy="100" r="46" fill="#9DB0C9"/><path d="M72 240c6-56 44-88 88-88s82 32 88 88z" fill="#9DB0C9"/></svg>');
+  let rostoCadastrado = false; // vale enquanto esta página estiver aberta (memória)
+  let dispositivosOk = false;  // checagem de dispositivos aprovada nesta página (memória)
+  let fotoRosto = null;        // dataURL da foto, só em memória
+  let streamCamera = null;
+  let pedidoCamera = 0;        // descarta respostas de getUserMedia de tentativas antigas
+  let timerValidacao = null;
+
+  function responderAvaliacao(tipo){
+    try{ inlineAvaliacaoFrame.contentWindow.postMessage({ source:'player-treinamento', tipo }, '/'); }catch(e){}
+  }
+  function pararCamera(){
+    pedidoCamera++;
+    if(streamCamera){ streamCamera.getTracks().forEach(t=>t.stop()); streamCamera = null; }
+    facial.video.srcObject = null;
+  }
+  // Estados da área da câmera: aguardando | iniciando | ao-vivo | capturado | demo | erro
+  function estadoCamera(estado, mensagemHtml){
+    facial.camera.dataset.estado = estado;
+    facial.msg.innerHTML = mensagemHtml || ''; // só textos fixos deste arquivo
+    const concordou = facial.consentimento.checked;
+    facial.btnCancelar.hidden = !['aguardando','iniciando','ao-vivo','erro'].includes(estado);
+    facial.btnCapturar.hidden = !['aguardando','iniciando','ao-vivo'].includes(estado);
+    facial.btnCapturar.disabled = estado !== 'ao-vivo' || !concordou;
+    facial.btnOutra.hidden = estado !== 'capturado';
+    facial.btnTentar.hidden = !(estado === 'erro' || estado === 'demo');
+    // no erro, tentar de novo é a ação principal; no modo demonstração, é a secundária
+    facial.btnTentar.classList.toggle('primario', estado === 'erro');
+    facial.btnTentar.classList.toggle('secundario', estado !== 'erro');
+    facial.btnSemCamera.hidden = estado !== 'erro';
+    facial.btnCadastrar.hidden = !(estado === 'capturado' || estado === 'demo');
+    facial.btnCadastrar.disabled = !concordou;
+  }
+  async function ligarCamera(){
+    pararCamera();
+    fotoRosto = null;
+    facial.foto.removeAttribute('src');
+    const tentativa = pedidoCamera;
+    if(!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia){
+      estadoCamera('erro', 'Este navegador não permite usar a câmera nesta página.');
+      return;
+    }
+    estadoCamera('iniciando', '<span class="facial-spinner" aria-hidden="true"></span>Abrindo a câmera…');
+    try{
+      const stream = await navigator.mediaDevices.getUserMedia({
+        video: { facingMode:'user', width:{ ideal:640 }, height:{ ideal:480 } }, audio:false
+      });
+      // Fecharam o modal (ou tentaram de novo) enquanto a permissão era pedida.
+      if(tentativa !== pedidoCamera){ stream.getTracks().forEach(t=>t.stop()); return; }
+      streamCamera = stream;
+      facial.video.srcObject = stream;
+      try{ await facial.video.play(); }catch(e){}
+      estadoCamera('ao-vivo', 'Posicione o rosto dentro da moldura');
+    }catch(err){
+      if(tentativa !== pedidoCamera) return;
+      const nome = err && err.name;
+      const texto = (nome === 'NotAllowedError' || nome === 'SecurityError')
+        ? 'A permissão da câmera foi negada. Libere o acesso nas configurações do navegador e tente novamente.'
+        : (nome === 'NotFoundError' || nome === 'OverconstrainedError')
+          ? 'Nenhuma câmera foi encontrada neste dispositivo.'
+          : (nome === 'NotReadableError')
+            ? 'A câmera está sendo usada por outro aplicativo. Feche-o e tente novamente.'
+            : (nome === 'NotSupportedError')
+              ? 'Este navegador não permite usar a câmera nesta página.'
+              : 'Não foi possível acessar a câmera.';
+      estadoCamera('erro', texto);
+    }
+  }
+  function capturarRosto(){
+    const v = facial.video;
+    const w = v.videoWidth || 640, h = v.videoHeight || 480;
+    const canvas = document.createElement('canvas');
+    canvas.width = w; canvas.height = h;
+    const ctx = canvas.getContext('2d');
+    ctx.translate(w, 0); ctx.scale(-1, 1); // mesma imagem espelhada da prévia
+    ctx.drawImage(v, 0, 0, w, h);
+    fotoRosto = canvas.toDataURL('image/jpeg', 0.85); // só em memória
+    pararCamera();
+    facial.foto.src = fotoRosto;
+    facial.foto.alt = 'Foto capturada do seu rosto';
+    estadoCamera('capturado', '');
+    facial.btnCadastrar.focus();
+  }
+  function usarSilhueta(){
+    pararCamera();
+    fotoRosto = SILHUETA_ROSTO;
+    facial.foto.src = SILHUETA_ROSTO;
+    facial.foto.alt = 'Silhueta usada no lugar da foto (demonstração)';
+    estadoCamera('demo', 'Demonstração sem câmera: uma silhueta substitui a foto');
+    facial.btnCadastrar.focus();
+  }
+  function definirFundoInerte(inerte){
+    document.querySelector('.app').inert = inerte;
+    sidebarToggle.inert = inerte;
+  }
+  function abrirCadastroFacial(){
+    clearTimeout(timerValidacao);
+    facial.consentimento.checked = false;
+    fotoRosto = null;
+    facial.foto.removeAttribute('src');
+    facial.cadastro.hidden = false;
+    facial.validacao.hidden = true;
+    facial.checagem.hidden = true;
+    facial.overlay.classList.remove('fundo-checagem');
+    facial.validacao.classList.remove('ok');
+    estadoCamera('aguardando', MSG_AGUARDANDO);
+    facial.overlay.hidden = false;
+    definirFundoInerte(true);
+    facial.consentimento.focus();
+  }
+  function fecharCadastroFacial(){
+    clearTimeout(timerValidacao);
+    pararCamera();
+    pararChecagem();
+    // descarta a foto: ela não é guardada em lugar nenhum
+    fotoRosto = null;
+    facial.foto.removeAttribute('src');
+    facial.fotoValidacao.removeAttribute('src');
+    facial.overlay.hidden = true;
+    facial.checagem.hidden = true;
+    facial.overlay.classList.remove('fundo-checagem');
+    definirFundoInerte(false);
+    inlineAvaliacaoFrame.focus();
+  }
+  function cancelarCadastroFacial(){
+    if(facial.overlay.hidden) return;
+    pararTelas(); // a prova não começa: as telas já compartilhadas deixam de ser
+    fecharCadastroFacial();
+    responderAvaliacao('cadastro-facial-cancelado');
+  }
+  function cadastrarRosto(){
+    if(!fotoRosto || !facial.consentimento.checked) return;
+    pararCamera();
+    facial.fotoValidacao.src = fotoRosto;
+    facial.validacao.classList.remove('ok');
+    facial.status.innerHTML = '<span class="facial-spinner escuro" aria-hidden="true"></span>Validando…';
+    facial.btnContinuar.hidden = true;
+    facial.cadastro.hidden = true;
+    facial.validacao.hidden = false;
+    facial.tituloValidacao.focus();
+    // Validação simulada: nenhuma imagem sai desta página.
+    timerValidacao = setTimeout(()=>{
+      rostoCadastrado = true;
+      facial.validacao.classList.add('ok');
+      facial.status.textContent = 'Rosto cadastrado com sucesso';
+      facial.btnContinuar.hidden = false;
+      facial.btnContinuar.focus();
+    }, 1800);
+  }
+  // Rosto cadastrado → Modal 3. Também é a entrada direta quando o rosto já foi
+  // cadastrado nesta página mas a checagem ainda não foi concluída.
+  function abrirChecagemDispositivos(avisoTela){
+    clearTimeout(timerValidacao);
+    pararCamera();
+    fotoRosto = null; // a foto não é mais necessária: descartada
+    facial.foto.removeAttribute('src');
+    facial.fotoValidacao.removeAttribute('src');
+    facial.cadastro.hidden = true;
+    facial.validacao.hidden = true;
+    facial.checagem.hidden = false;
+    facial.overlay.classList.add('fundo-checagem');
+    if(facial.overlay.hidden){ facial.overlay.hidden = false; definirFundoInerte(true); }
+    document.getElementById('checagemTitulo').focus();
+    iniciarChecagem();
+    if(avisoTela) mostrarAvisoTela(avisoTela);
+  }
+  // ── Compartilhamento de todas as telas (depois da checagem) ──
+  // Só o diálogo padrão do navegador (getDisplayMedia), sem modal próprio: ele abre
+  // uma vez para cada tela do computador (2 monitores = 2 diálogos seguidos) e a
+  // prova só começa com todas compartilhadas. Cada tela é gravada numa faixa
+  // própria (ver "Gravação da prova") e o compartilhamento termina ao fim da
+  // tentativa ou ao sair da página.
+  // Quantas telas: screen.isExtended diz, sem pedir nada, se há mais de uma; havendo,
+  // getScreenDetails() dá o número exato (o navegador pede uma vez a permissão de
+  // "Gerenciamento de janelas"; recusada, a prova não começa). Navegador sem essas
+  // APIs (Firefox, Safari): 1 tela. Sem getDisplayMedia (ex.: celular): segue sem esta etapa.
+  // Precisa de um gesto do usuário: o clique em "Continuar" ou o clique em "Iniciar
+  // avaliação" no iframe (a ativação chega à página pai). Se um diálogo for fechado
+  // ou recusado, o próximo "Continuar" pede só as telas que faltam.
+  let telasCompartilhadas = []; // { stream, id }
+  let totalTelas = 1;
+  let pedidoTelas = null;       // pedido em andamento (clique duplo não abre dois diálogos)
+  function telasAoVivo(){
+    telasCompartilhadas = telasCompartilhadas.filter(t => t.stream.getVideoTracks().some(tr => tr.readyState === 'live'));
+    return telasCompartilhadas;
+  }
+  function pararTelas(){
+    telasCompartilhadas.forEach(t => t.stream.getTracks().forEach(tr => tr.stop()));
+    telasCompartilhadas = [];
+  }
+  async function contarTelas(){
+    const s = window.screen;
+    if(!s || s.isExtended !== true) return 1;
+    if(typeof window.getScreenDetails !== 'function') return 2;
+    const detalhes = await window.getScreenDetails();
+    return Math.max(1, detalhes.screens.length);
+  }
+  function erroTela(mensagem){
+    const e = new Error(mensagem);
+    e.name = 'TelaInvalida';
+    return e;
+  }
+  async function pedirUmaTela(){
+    const stream = await navigator.mediaDevices.getDisplayMedia({
+      // 10 quadros/s bastam para tela (o analisador lê bem menos que isso) e deixam o arquivo menor.
+      video: { displaySurface: 'monitor', frameRate: { ideal: 10, max: 10 } },
+      audio: false,
+      monitorTypeSurfaces: 'include',
+    });
+    const parar = () => stream.getTracks().forEach(t => t.stop());
+    const track = stream.getVideoTracks()[0];
+    if(!track){ parar(); throw erroTela('Nenhuma tela foi recebida.'); }
+    const cfg = track.getSettings ? track.getSettings() : {};
+    // Tela inteira: uma janela ou aba deixaria o resto do monitor fora da gravação.
+    if(cfg.displaySurface && cfg.displaySurface !== 'monitor'){ parar(); throw erroTela('Escolha a tela inteira, não uma janela ou aba.'); }
+    const id = cfg.deviceId || track.label || '';
+    if(id && telasAoVivo().some(t => t.id === id)){ parar(); throw erroTela('Essa tela já foi compartilhada. Escolha a outra tela.'); }
+    telasCompartilhadas.push({ stream, id });
+  }
+  function avisoTelas(motivo){
+    const n = telasAoVivo().length;
+    const falta = totalTelas <= 1
+      ? 'Compartilhe a tela inteira para iniciar a prova.'
+      : `Detectamos ${totalTelas} telas: compartilhe todas para iniciar a prova (${n} de ${totalTelas}).` + (n ? ' Clique em Continuar para escolher a próxima.' : '');
+    return motivo ? `${motivo} ${falta}` : falta;
+  }
+  // Resolve { ok: true } com todas as telas compartilhadas, ou { ok: false, aviso }.
+  async function pedirTodasAsTelas(){
+    const md = navigator.mediaDevices;
+    if(!md || typeof md.getDisplayMedia !== 'function') return { ok: true };
+    try{ totalTelas = await contarTelas(); }
+    catch(e){
+      return { ok: false, aviso: 'Para iniciar a prova, o navegador precisa informar quantas telas você usa: libere "Gerenciamento de janelas" no ícone ao lado do endereço do site e clique em Continuar.' };
+    }
+    while(telasAoVivo().length < totalTelas){
+      try{ await pedirUmaTela(); }
+      catch(e){ return { ok: false, aviso: avisoTelas(e && e.name === 'TelaInvalida' ? e.message : '') }; }
+    }
+    return { ok: true };
+  }
+  function pedirCompartilhamentoTela(){
+    return pedidoTelas || (pedidoTelas = pedirTodasAsTelas().finally(() => { pedidoTelas = null; }));
+  }
+  window.addEventListener('pagehide', pararTelas);
+  // ── Gravação da prova → Análise multifaixa ──
+  // Só no curso de certificação. Do início da prova até a tela de resultado,
+  // grava as faixas abaixo e, ao terminar, envia todas para o analisador:
+  //   • camera — câmera + microfone escolhidos na checagem (papel "camera");
+  //   • tela   — uma faixa por tela compartilhada (papel "tela"; arquivos
+  //              tela.mp4 com uma tela, tela-1.mp4, tela-2.mp4… com mais).
+  // A pessoa concorda com isso no Modal 1 (LGPD); a foto do cadastro facial não
+  // é enviada. Sem aviso de "gravando" durante a prova (pedido do produto).
+  // API: POST {base}/analises, multipart "faixas" + "papeis" na mesma ordem;
+  // o analisador converte, mede e inicia a análise sozinho (responde 201 + id).
+  const ANALISE_API_BASE = 'https://119.8.150.97.sslip.io/proof-analyzer/api';
+  const ANALISE_APP_URL = 'https://119.8.150.97.sslip.io/proof-analyzer/#/analise/';
+  // Testes podem apontar para um servidor de mentira sem tocar no real.
+  const analiseApi = () => window.__ANALISE_API_BASE_TESTE || ANALISE_API_BASE;
+  let dispositivosEscolhidos = { video: '', audio: '' };
+  let gravacao = null;      // tentativa sendo gravada
+  let envioPendente = null; // gravação pronta, guardada para "Tentar novamente"
+  let enviandoAnalise = false;
+
+  // MP4 (H.264 + AAC) primeiro: o analisador só copia esse formato (segundos), enquanto
+  // WebM/VP8 ele converte quadro a quadro antes de responder (minutos numa prova longa).
+  // Chrome e Safari gravam MP4; sem suporte (ex.: Firefox), cai no WebM como antes.
+  function tipoGravacao(comAudio){
+    if(typeof MediaRecorder === 'undefined') return null;
+    const opcoes = comAudio
+      ? ['video/mp4;codecs=avc1.42E01E,mp4a.40.2', 'video/mp4;codecs=avc1,mp4a.40.2', 'video/webm;codecs=vp8,opus', 'video/webm;codecs=vp9,opus', 'video/webm', 'video/mp4']
+      : ['video/mp4;codecs=avc1.42E01E', 'video/mp4;codecs=avc1', 'video/webm;codecs=vp8', 'video/webm;codecs=vp9', 'video/webm', 'video/mp4'];
+    return opcoes.find(t => { try{ return MediaRecorder.isTypeSupported(t); }catch(e){ return false; } }) || '';
+  }
+  function criarGravador(stream, papel, bps, proprio){
+    const mime = tipoGravacao(stream.getAudioTracks().length > 0);
+    if(mime === null) return null;
+    let rec;
+    const temAudio = stream.getAudioTracks().length > 0;
+    try{ rec = new MediaRecorder(stream, Object.assign({ videoBitsPerSecond: bps }, temAudio ? { audioBitsPerSecond: 64000 } : {}, mime ? { mimeType: mime } : {})); }
+    catch(e){ return null; }
+    const g = { papel, rec, stream, proprio, pedacos: [], mime: rec.mimeType || mime || 'video/webm' };
+    // Resolve também quando a gravação para sozinha (ex.: a pessoa parou de compartilhar a tela).
+    g.parado = new Promise(res => rec.addEventListener('stop', res, { once: true }));
+    rec.addEventListener('dataavailable', e => { if(e.data && e.data.size) g.pedacos.push(e.data); });
+    try{ rec.start(1000); }catch(e){ return null; }
+    return g;
+  }
+  function lembrarDispositivosDaChecagem(){
+    const s = chkSessao || {};
+    const id = (st, tipo) => {
+      const t = st && (tipo === 'video' ? st.getVideoTracks()[0] : st.getAudioTracks()[0]);
+      return (t && t.getSettings && t.getSettings().deviceId) || '';
+    };
+    dispositivosEscolhidos = { video: id(s.video, 'video'), audio: id(s.audio, 'audio') };
+  }
+  // A câmera e o microfone que acabaram de passar na checagem vão direto para a
+  // gravação, sem desligar e religar. Religados logo em seguida, com as telas
+  // começando a gravar, a câmera ficou sem imagem num notebook (camera.mp4 só com áudio).
+  // Sem os dois ao vivo (ex.: caminho de demonstração), a gravação abre os seus.
+  function tomarDispositivosDaChecagem(){
+    const s = chkSessao || {};
+    const viva = (st, tipo) => st && st.getTracks().find(t => t.kind === tipo && t.readyState === 'live');
+    const v = viva(s.video, 'video'), a = viva(s.audio, 'audio');
+    if(!v || !a) return null;
+    s.video = null; s.audio = null; // pararChecagem não desliga mais estas
+    return new MediaStream([v, a]);
+  }
+  async function abrirCameraParaGravar(semIdExato){
+    const md = navigator.mediaDevices;
+    if(!md || !md.getUserMedia) return null;
+    const v = dispositivosEscolhidos.video, a = dispositivosEscolhidos.audio;
+    const tamanho = { width: { ideal: 640 }, height: { ideal: 480 }, frameRate: { ideal: 15, max: 15 } };
+    const tentativas = [
+      { video: Object.assign({}, tamanho, v ? { deviceId: { exact: v } } : { facingMode: 'user' }), audio: a ? { deviceId: { exact: a } } : true },
+      { video: tamanho, audio: true },
+    ].slice(semIdExato ? 1 : 0);
+    for(const c of tentativas){
+      try{ return await md.getUserMedia(c); }catch(e){}
+    }
+    return null; // sem câmera/microfone (ex.: caminho de demonstração): segue só com a tela
+  }
+  // Resolve true quando o vídeo já tem imagem (primeiro quadro), false no tempo-limite.
+  function esperarImagem(video, ms){
+    return new Promise(res => {
+      if(video.readyState >= 2 && video.videoWidth) return res(true);
+      const pronto = () => fim(true);
+      const limite = setTimeout(() => fim(false), ms);
+      function fim(ok){ clearTimeout(limite); video.removeEventListener('loadeddata', pronto); res(ok); }
+      video.addEventListener('loadeddata', pronto);
+    });
+  }
+  // A câmera só começa a ser gravada quando já mostra imagem. Sem imagem em 4 s, é
+  // religada (até 2 vezes, a última sem exigir o mesmo aparelho); se ainda assim não
+  // vier imagem, grava o que houver (ao menos o áudio).
+  async function gravarCamera(atual, stream, tentativa = 0){
+    const parar = () => stream.getTracks().forEach(t => t.stop());
+    mostrarCameraNoCanto(stream);
+    const pip = document.getElementById('cameraPip');
+    const temImagem = pip ? await esperarImagem(pip, 4000) : true;
+    if(gravacao !== atual){ parar(); return; } // a prova já acabou
+    if(!temImagem && tentativa < 2){
+      console.warn('[gravação] a câmera não mostrou imagem; religando (tentativa ' + (tentativa + 1) + ')');
+      parar();
+      esconderCameraDoCanto();
+      await new Promise(r => setTimeout(r, 600)); // dá tempo de o aparelho ser liberado
+      const nova = await abrirCameraParaGravar(tentativa > 0);
+      if(!nova) return;
+      if(gravacao !== atual){ nova.getTracks().forEach(t => t.stop()); return; }
+      return gravarCamera(atual, nova, tentativa + 1);
+    }
+    const g = criarGravador(stream, 'camera', 450000, true);
+    if(g){ atual.faixas.unshift(g); vigiarCamera(atual, g); }
+    else { parar(); esconderCameraDoCanto(); }
+  }
+  // Câmera desligada durante a prova é fraude (decisão da Lector, 19/11/2026).
+  // Anota quando a câmera para durante a gravação:
+  //  - "ended": a permissão foi retirada, a câmera foi desconectada ou o navegador a encerrou;
+  //  - "mute"/"unmute": o aparelho parou e voltou a mandar imagem (ex.: chave de privacidade).
+  // Os instantes são em segundos desde o início da gravação da câmera e vão para o
+  // analisador no campo "ocorrencias". Um track.stop() desta página (fim normal da
+  // prova) não dispara "ended", então terminar a prova não vira ocorrência.
+  function vigiarCamera(atual, g){
+    const track = g.stream.getVideoTracks()[0];
+    if(!track) return;
+    const inicio = performance.now();
+    const agora = () => Math.round((performance.now() - inicio) / 100) / 10;
+    let semImagem = null;
+    track.addEventListener('mute', () => {
+      if(gravacao !== atual || semImagem) return;
+      semImagem = { tipo: 'camera_sem_imagem', faixa: 'camera', inicioSegundos: agora(), fimSegundos: null };
+      atual.ocorrencias.push(semImagem);
+    });
+    track.addEventListener('unmute', () => {
+      if(gravacao !== atual || !semImagem) return;
+      semImagem.fimSegundos = agora();
+      semImagem = null;
+    });
+    track.addEventListener('ended', () => {
+      if(gravacao !== atual) return;
+      console.warn('[gravação] a câmera foi desligada durante a prova');
+      atual.ocorrencias.push({ tipo: 'camera_desligada', faixa: 'camera', inicioSegundos: agora(), fimSegundos: null });
+    });
+  }
+  async function iniciarGravacao(cameraDaChecagem){
+    if(gravacao || typeof MediaRecorder === 'undefined'){
+      if(cameraDaChecagem) cameraDaChecagem.getTracks().forEach(t => t.stop());
+      return;
+    }
+    const atual = gravacao = { inicio: new Date(), faixas: [], ocorrencias: [] };
+    telasAoVivo().forEach((t, i, telas) => {
+      const g = criarGravador(new MediaStream(t.stream.getVideoTracks()), 'tela', 800000, false);
+      if(g){ g.nome = telas.length > 1 ? `tela-${i + 1}` : 'tela'; atual.faixas.push(g); }
+    });
+    const stream = cameraDaChecagem || await abrirCameraParaGravar();
+    if(!stream) return;
+    if(gravacao !== atual){ stream.getTracks().forEach(t => t.stop()); return; } // a prova já acabou
+    await gravarCamera(atual, stream);
+  }
+  // A própria câmera, espelhada, no canto da tela enquanto a prova é gravada.
+  function mostrarCameraNoCanto(stream){
+    const v = document.getElementById('cameraPip');
+    if(!v) return;
+    v.srcObject = stream;
+    v.hidden = false;
+    v.play().catch(() => {});
+  }
+  function esconderCameraDoCanto(){
+    const v = document.getElementById('cameraPip');
+    if(!v) return;
+    v.hidden = true;
+    v.srcObject = null;
+  }
+  async function encerrarGravacao(){
+    const atual = gravacao;
+    gravacao = null;
+    esconderCameraDoCanto();
+    if(!atual) return null;
+    await Promise.all(atual.faixas.map(g => {
+      if(g.rec.state === 'inactive') return Promise.resolve();
+      try{ g.rec.stop(); }catch(e){ return Promise.resolve(); }
+      return g.parado;
+    }));
+    atual.faixas.forEach(g => { if(g.proprio) g.stream.getTracks().forEach(t => t.stop()); });
+    // Fim da tentativa: o compartilhamento das telas também termina (a próxima pede de novo).
+    pararTelas();
+    const faixas = atual.faixas.filter(g => g.pedacos.length).map(g => {
+      const tipo = g.mime.split(';')[0] || 'video/webm';
+      return { papel: g.papel, blob: new Blob(g.pedacos, { type: tipo }), nome: (g.nome || g.papel) + (/mp4/.test(tipo) ? '.mp4' : '.webm') };
+    });
+    return faixas.length ? { faixas, inicio: atual.inicio, ocorrencias: atual.ocorrencias } : null;
+  }
+  function nomeAluno(){
+    try{
+      const n = localStorage.getItem('lector_user_name') || localStorage.getItem('usuario_nome') || localStorage.getItem('userName') || '';
+      return n.trim() || 'Aluno';
+    }catch(e){ return 'Aluno'; }
+  }
+  function painelEnvio(estado, pct, id, erro){
+    const painel = document.getElementById('envioAnalise');
+    if(!painel) return;
+    painel.hidden = false;
+    painel.dataset.estado = estado;
+    document.getElementById('envioAnaliseTexto').textContent =
+      estado === 'enviando' ? `Enviando gravações para análise… ${pct}%`
+      : estado === 'processando' ? 'Gravações enviadas. Aguardando o analisador confirmar o recebimento…'
+      : estado === 'verificando' ? 'Conferindo se as gravações chegaram ao servidor…'
+      : estado === 'enviado' ? 'Gravações enviadas para análise.'
+      : `Não foi possível enviar as gravações. ${erro || ''}`.trim();
+    document.getElementById('envioAnaliseBarra').style.width = (pct || 0) + '%';
+    const link = document.getElementById('envioAnaliseLink');
+    link.hidden = !(estado === 'enviado' && id);
+    if(!link.hidden) link.href = ANALISE_APP_URL + encodeURIComponent(id);
+    document.getElementById('envioAnaliseTentar').hidden = estado !== 'erro';
+    document.getElementById('envioAnaliseFechar').hidden = estado === 'enviando' || estado === 'processando' || estado === 'verificando';
+  }
+  // Identificador estável da tentativa: o mesmo no envio e em qualquer reenvio.
+  function identificadorDe(pacote){
+    return pacote.identificador || (pacote.identificador = `cert1-0-${pacote.inicio.getTime()}`);
+  }
+  // Anti-duplicata: o analisador só responde depois de converter os vídeos, então
+  // a resposta pode se perder (tempo-limite do proxy, queda de rede) com a análise
+  // já criada. Antes de reenviar — e logo depois de uma falha — procuramos a
+  // análise pelo identificador desta tentativa. O analisador novo responde só sobre
+  // as tentativas do próprio aluno (GET /analises/tentativa/<id>); a lista de todas
+  // as análises passou a ser só da equipe. Um 404 é servidor antigo, sem essa rota:
+  // aí vale o jeito antigo (GET /analises traz o campo).
+  async function analiseJaRecebida(pacote){
+    // Servidor que aceita a conexão mas não responde não pode prender o painel em "Conferindo…".
+    const ac = typeof AbortController === 'function' ? new AbortController() : null;
+    const limite = ac ? setTimeout(() => ac.abort(), 15000) : null;
+    // Sem credentials: 'include' de propósito. Em produção o analisador fica no mesmo
+    // domínio da plataforma e o cookie da sessão já vai; na demonstração (outro
+    // domínio, CORS "*"), pedir credenciais faria o navegador bloquear a resposta.
+    const opcoes = Object.assign({ cache: 'no-store' }, ac ? { signal: ac.signal } : {});
+    try{
+      const t = await fetch(analiseApi() + '/analises/tentativa/' + encodeURIComponent(identificadorDe(pacote)), opcoes);
+      if(t.ok){
+        const r = await t.json();
+        return r && r.encontrada && r.id ? r.id : null;
+      }
+      if(t.status !== 404) return null;
+      const r = await fetch(analiseApi() + '/analises', opcoes);
+      if(!r.ok) return null;
+      const lista = await r.json();
+      const achada = Array.isArray(lista) && lista.find(a => a && a.identificador === identificadorDe(pacote));
+      return achada ? achada.id : null;
+    }catch(e){ return null; }
+    finally{ if(limite) clearTimeout(limite); }
+  }
+  // Reenvio automático: servidor fora do ar ou instável não pode depender do aluno
+  // clicar. Espera 15 s, 30 s e depois 60 s entre as tentativas, enquanto a página
+  // estiver aberta. Cada tentativa confere antes se a prova já chegou (sem duplicar).
+  const ESPERAS_REENVIO = [15, 30, 60];
+  let reenvioTimer = null, reenvioTentativas = 0;
+  function cancelarReenvioAutomatico(){
+    if(reenvioTimer){ clearInterval(reenvioTimer); reenvioTimer = null; }
+  }
+  function agendarReenvioAutomatico(mensagem){
+    cancelarReenvioAutomatico();
+    let s = ESPERAS_REENVIO[Math.min(reenvioTentativas, ESPERAS_REENVIO.length - 1)];
+    reenvioTentativas++;
+    const avisar = (abrir) => {
+      const painel = document.getElementById('envioAnalise');
+      if(!abrir && painel && painel.hidden) return; // a pessoa fechou o aviso: segue tentando sem reabrir
+      painelEnvio('erro', 0, null, `${mensagem} Tentando de novo em ${s} s. Não feche esta página.`);
+    };
+    avisar(true);
+    reenvioTimer = setInterval(() => {
+      s--;
+      if(s > 0){ avisar(false); return; }
+      cancelarReenvioAutomatico();
+      reenviarParaAnalise();
+    }, 1000);
+  }
+  function marcarEnviado(id){
+    cancelarReenvioAutomatico();
+    reenvioTentativas = 0;
+    envioPendente = null; // enviado: as gravações saem da memória
+    enviandoAnalise = false;
+    painelEnvio('enviado', 100, id);
+  }
+  async function falhaNoEnvio(pacote, mensagem, automatico = true){
+    painelEnvio('verificando', 0);
+    const id = await analiseJaRecebida(pacote);
+    if(id){ marcarEnviado(id); return; }
+    enviandoAnalise = false;
+    if(automatico) agendarReenvioAutomatico(mensagem);
+    else painelEnvio('erro', 0, null, mensagem);
+  }
+  async function reenviarParaAnalise(){
+    cancelarReenvioAutomatico();
+    if(!envioPendente || enviandoAnalise) return;
+    const pacote = envioPendente;
+    enviandoAnalise = true;
+    painelEnvio('verificando', 0);
+    const id = await analiseJaRecebida(pacote);
+    if(id){ marcarEnviado(id); return; }
+    enviarParaAnalise(pacote);
+  }
+  function enviarParaAnalise(pacote){
+    envioPendente = pacote;
+    enviandoAnalise = true;
+    painelEnvio('enviando', 0);
+    const nome = nomeAluno();
+    const fd = new FormData();
+    fd.append('titulo', `Certificação Fundamentals — ${nome} — ${pacote.inicio.toLocaleString('pt-BR')}`);
+    fd.append('candidato', nome);
+    fd.append('identificador', identificadorDe(pacote));
+    pacote.faixas.forEach(f => { fd.append('faixas', f.blob, f.nome); fd.append('papeis', f.papel); });
+    // Sempre vai, mesmo vazio: é assim que o analisador sabe que a prova veio do
+    // treinamento e confere se a câmera gravou até o fim.
+    fd.append('ocorrencias', JSON.stringify(pacote.ocorrencias || []));
+    const xhr = new XMLHttpRequest();
+    xhr.open('POST', analiseApi() + '/analises');
+    xhr.upload.addEventListener('progress', e => {
+      if(e.lengthComputable) painelEnvio('enviando', Math.min(99, Math.round(e.loaded / e.total * 100)));
+    });
+    // Upload terminou; falta o analisador gravar os arquivos e responder.
+    xhr.upload.addEventListener('load', () => painelEnvio('processando', 100));
+    xhr.addEventListener('load', () => {
+      let r = null;
+      try{ r = JSON.parse(xhr.responseText); }catch(e){}
+      if(xhr.status >= 200 && xhr.status < 300 && r && r.id) marcarEnviado(r.id);
+      // Erro do servidor (5xx), tempo-limite (408) ou excesso de pedidos (429) tenta de novo sozinho;
+      // um 4xx de validação não melhora repetindo.
+      else falhaNoEnvio(pacote, (r && r.erro) || `O servidor respondeu ${xhr.status}.`, xhr.status >= 500 || xhr.status === 408 || xhr.status === 429);
+    });
+    xhr.addEventListener('error', () => falhaNoEnvio(pacote, 'Sem conexão com o servidor de análise.'));
+    xhr.addEventListener('timeout', () => falhaNoEnvio(pacote, 'O servidor de análise demorou demais para responder.'));
+    xhr.addEventListener('abort', () => falhaNoEnvio(pacote, 'O envio foi interrompido.'));
+    xhr.send(fd);
+  }
+  function finalizarTentativaGravada(){
+    if(!gravacao) return;
+    encerrarGravacao().then(pacote => { if(pacote) enviarParaAnalise(pacote); });
+  }
+  if(MODO_CERTIFICACAO){
+    document.getElementById('envioAnaliseTentar').addEventListener('click', reenviarParaAnalise);
+    document.getElementById('envioAnaliseFechar').addEventListener('click', ()=>{
+      document.getElementById('envioAnalise').hidden = true;
+    });
+    // Também avisa com envio pendente (falhou e ainda não chegou): fechar a página perde as gravações.
+    window.addEventListener('beforeunload', e => {
+      if(enviandoAnalise || gravacao || envioPendente){ e.preventDefault(); e.returnValue = ''; }
+    });
+    window.addEventListener('pagehide', ()=>{
+      if(gravacao) gravacao.faixas.forEach(g => { if(g.proprio) g.stream.getTracks().forEach(t => t.stop()); });
+    });
+  }
+  function mostrarAvisoTela(texto){
+    const aviso = document.getElementById('checagemAvisoTela');
+    if(!aviso) return;
+    aviso.textContent = texto || '';
+    aviso.hidden = !texto;
+  }
+  async function iniciarAvaliacaoAposChecagem(){
+    const r = await pedirCompartilhamentoTela();
+    if(!r.ok){
+      // A checagem continua aberta para completar as telas ou cancelar.
+      mostrarAvisoTela(r.aviso);
+      return;
+    }
+    mostrarAvisoTela('');
+    dispositivosOk = true;
+    lembrarDispositivosDaChecagem(); // antes de fechar: a checagem desliga os dispositivos
+    const cameraDaChecagem = tomarDispositivosDaChecagem(); // ...menos os que passam para a gravação
+    fecharCadastroFacial();
+    responderAvaliacao('cadastro-facial-ok');
+    iniciarGravacao(cameraDaChecagem);
+  }
+  // ── Modal 3: checagem de dispositivos (câmera + microfone) ──
+  // Lógica real, nada maquiado:
+  //  • Resolução mínima: track.getSettings() ≥ 640×480 (em qualquer orientação).
+  //  • Verificação do ambiente: luminância média de quadros amostrados ~3x/s num
+  //    canvas 64×48; reprova se escuro demais ou com luz estourada.
+  //  • Posicionamento da face: detecção de rosto de verdade. FaceDetector nativo
+  //    se existir e funcionar; senão @vladmandic/face-api (versão fixa, jsDelivr,
+  //    com SRI), carregado só quando este modal abre. Aprova com exatamente 1
+  //    rosto, centralizado e de tamanho adequado. Sem detector (offline/sem
+  //    suporte): "Não foi possível verificar", sem bloquear.
+  //  • Microfone: AnalyserNode (Web Audio); aprova quando o nível passa do limiar
+  //    por 0,5 s somados (fala, não um ruído pontual).
+  // Na checagem, áudio e vídeo só passam ao vivo pela página: nada é gravado (o
+  // áudio não é ligado à saída). Ao sair: tracks paradas, AudioContext fechado,
+  // timers e requestAnimationFrame cancelados.
+  const chk = {
+    alerta: document.getElementById('checagemAlerta'),
+    alertaTexto: document.getElementById('checagemAlertaTexto'),
+    btnTentar: document.getElementById('checagemTentar'),
+    btnDemo: document.getElementById('checagemDemo'),
+    selCamera: document.getElementById('checagemCamera'),
+    selMic: document.getElementById('checagemMicrofone'),
+    video: document.getElementById('checagemVideo'),
+    oval: document.getElementById('checagemOval'),
+    videoMsg: document.getElementById('checagemVideoMsg'),
+    itemResolucao: document.getElementById('checagemResolucao'),
+    itemFace: document.getElementById('checagemFace'),
+    itemAmbiente: document.getElementById('checagemAmbiente'),
+    medidor: document.getElementById('checagemMedidor'),
+    barras: document.getElementById('checagemBarras'),
+    micStatus: document.getElementById('checagemMicStatus'),
+    btnContinuar: document.getElementById('checagemContinuar'),
+  };
+  const FACE_API = {
+    script: 'https://cdn.jsdelivr.net/npm/@vladmandic/face-api@1.7.15/dist/face-api.js',
+    integridade: 'sha384-M5nePoB6/w/a9JhtegEibSLGiJy/+QMZZMfvcxjWVCQW/HPwrQ7i21V/Px/8AyVA',
+    modelos: 'https://cdn.jsdelivr.net/npm/@vladmandic/face-api@1.7.15/model',
+  };
+  const CHK = {
+    resW: 640, resH: 480,          // resolução mínima
+    lumaMin: 40, lumaMax: 215,     // luminância média aceitável (0–255)
+    estouradoMax: 0.35,            // fração máxima de pixels estourados
+    micLimiar: 40,                 // nível 0–100 (≈ −36 dBFS)
+    micTempoMs: 500,               // tempo somado acima do limiar
+    barras: 24,
+  };
+  let chkSessao = { id: 0 };     // estado da checagem aberta; trocado a cada abertura
+  let detectorPromessa = null;   // detector de rosto, carregado uma vez por página
+
+  const espera = ms => new Promise(r => setTimeout(r, ms));
+  function chkAtiva(s){ return s === chkSessao && !facial.checagem.hidden; }
+  function marcarItem(el, estado, dica){
+    const d = el.querySelector('.checagem-dica');
+    if(el.dataset.estado === estado && (!d || d.textContent === (dica || ''))) return; // só mexe no DOM (e no aria-live) se mudou
+    el.dataset.estado = estado;
+    if(d) d.textContent = dica || '';
+  }
+  function mensagemVideo(texto){ chk.videoMsg.textContent = texto || ''; }
+  function mostrarAlerta(texto){ chk.alertaTexto.textContent = texto || ''; chk.alerta.hidden = !texto; }
+  function motivoErro(err){
+    const n = err && err.name;
+    if(n === 'NotAllowedError' || n === 'SecurityError') return 'permissão negada';
+    if(n === 'NotFoundError' || n === 'OverconstrainedError') return 'nenhum dispositivo encontrado';
+    if(n === 'NotReadableError') return 'em uso por outro aplicativo';
+    if(n === 'NotSupportedError') return 'sem suporte neste navegador';
+    return 'não foi possível acessar';
+  }
+  function restricaoVideo(id){
+    const r = { width: { ideal: 1280 }, height: { ideal: 720 } };
+    if(id) r.deviceId = { exact: id }; else r.facingMode = 'user';
+    return r;
+  }
+  function restricaoAudio(id){ return id ? { deviceId: { exact: id } } : true; }
+  function atualizarContinuar(){
+    const s = chkSessao;
+    const faceOk = s.face === 'ok' || s.face === 'indisponivel';
+    chk.btnContinuar.disabled = !(s.cameraAoVivo && s.resolucaoOk && s.ambienteOk && faceOk && s.micOk);
+  }
+  function acenderBarras(s, nivel){
+    const n = Math.round(nivel / 100 * CHK.barras);
+    if(n === s.aceso) return;
+    s.aceso = n;
+    Array.from(chk.barras.children).forEach((b, i) => b.classList.toggle('on', i < n));
+    chk.medidor.setAttribute('aria-valuenow', String(Math.round(nivel)));
+  }
+
+  async function iniciarChecagem(){
+    pararChecagem();
+    document.getElementById('checagemAvisoTela').hidden = true;
+    const s = chkSessao = { id: chkSessao.id + 1, face: 'verificando', historicoFace: [], amostrasLuma: [], tempoFala: 0, nivelExibido: 0, ultimoT: 0, aceso: -1 };
+    if(!chk.barras.children.length){
+      for(let i = 0; i < CHK.barras; i++) chk.barras.appendChild(document.createElement('i'));
+    }
+    mostrarAlerta('');
+    [chk.itemResolucao, chk.itemFace, chk.itemAmbiente].forEach(el => marcarItem(el, 'verificando', ''));
+    marcarItem(chk.micStatus, 'verificando');
+    chk.oval.classList.remove('detectado');
+    acenderBarras(s, 0);
+    chk.btnContinuar.disabled = true;
+    [chk.selCamera, chk.selMic].forEach(sel => { sel.innerHTML = ''; sel.disabled = true; });
+    mensagemVideo('Abrindo a câmera e o microfone…');
+    // Criado já, ainda dentro do clique, para o navegador não deixá-lo suspenso.
+    try{ s.audioCtx = new (window.AudioContext || window.webkitAudioContext)(); }catch(e){ s.audioCtx = null; }
+
+    const semCamera = texto => {
+      mensagemVideo('Câmera indisponível');
+      [chk.itemResolucao, chk.itemFace, chk.itemAmbiente].forEach(el => marcarItem(el, 'falha', texto));
+    };
+    if(!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia){
+      semCamera('Sem acesso à câmera');
+      marcarItem(chk.micStatus, 'falha');
+      mostrarAlerta('Este navegador não permite usar câmera e microfone nesta página.');
+      return;
+    }
+    let video = null, audio = null, erroV = null, erroA = null;
+    try{
+      const ambos = await navigator.mediaDevices.getUserMedia({ video: restricaoVideo(), audio: restricaoAudio() });
+      video = new MediaStream(ambos.getVideoTracks());
+      audio = new MediaStream(ambos.getAudioTracks());
+    }catch(e){
+      // O pedido conjunto falhou: pede cada um para saber qual dispositivo falta.
+      try{ video = await navigator.mediaDevices.getUserMedia({ video: restricaoVideo() }); }catch(ev){ erroV = ev; }
+      try{ audio = await navigator.mediaDevices.getUserMedia({ audio: restricaoAudio() }); }catch(ea){ erroA = ea; }
+    }
+    if(!chkAtiva(s)){ [video, audio].forEach(st => st && st.getTracks().forEach(t => t.stop())); return; }
+    if(video) ligarVideo(s, video); else semCamera('Sem acesso à câmera');
+    if(audio) ligarAudio(s, audio); else marcarItem(chk.micStatus, 'falha');
+    await listarDispositivos(s);
+    const problemas = [];
+    if(erroV) problemas.push('Câmera: ' + motivoErro(erroV) + '.');
+    if(erroA) problemas.push('Microfone: ' + motivoErro(erroA) + '.');
+    if(problemas.length && chkAtiva(s)) mostrarAlerta(problemas.join(' ') + ' Libere o acesso no navegador e tente novamente.');
+  }
+
+  function ligarVideo(s, stream){
+    if(s.video && s.video !== stream) s.video.getTracks().forEach(t => t.stop());
+    s.video = stream;
+    s.cameraAoVivo = false; s.resolucaoOk = false; s.ambienteOk = false;
+    s.historicoFace = []; s.amostrasLuma = [];
+    marcarItem(chk.itemResolucao, 'verificando', '');
+    marcarItem(chk.itemAmbiente, 'verificando', '');
+    if(s.face !== 'indisponivel'){ s.face = 'verificando'; marcarItem(chk.itemFace, 'verificando', ''); }
+    chk.oval.classList.remove('detectado');
+    atualizarContinuar();
+    const track = stream.getVideoTracks()[0];
+    chk.video.onloadedmetadata = () => {
+      if(s.video !== stream || !chkAtiva(s)) return;
+      s.cameraAoVivo = track.readyState === 'live';
+      const st = track.getSettings ? track.getSettings() : {};
+      const w = st.width || chk.video.videoWidth, h = st.height || chk.video.videoHeight;
+      s.resolucaoOk = Math.max(w, h) >= CHK.resW && Math.min(w, h) >= CHK.resH;
+      marcarItem(chk.itemResolucao, s.resolucaoOk ? 'ok' : 'falha',
+        s.resolucaoOk ? `${w}×${h}` : `Abaixo de ${CHK.resW}×${CHK.resH} (${w}×${h})`);
+      atualizarContinuar();
+    };
+    track.addEventListener('ended', () => {
+      if(s.video !== stream || !chkAtiva(s)) return;
+      s.cameraAoVivo = false;
+      mensagemVideo('A câmera foi desconectada');
+      atualizarContinuar();
+    });
+    chk.video.srcObject = stream;
+    chk.video.play().catch(() => {});
+    mensagemVideo('');
+    if(!s.timerAmbiente) s.timerAmbiente = setInterval(() => amostrarAmbiente(s), 330);
+    if(!s.cicloFace){ s.cicloFace = true; cicloFace(s); }
+  }
+
+  function amostrarAmbiente(s){
+    if(!chkAtiva(s) || !s.cameraAoVivo || chk.video.readyState < 2) return;
+    if(!s.ctxLuma){
+      const c = document.createElement('canvas'); c.width = 64; c.height = 48;
+      s.ctxLuma = c.getContext('2d', { willReadFrequently: true });
+    }
+    s.ctxLuma.drawImage(chk.video, 0, 0, 64, 48);
+    const px = s.ctxLuma.getImageData(0, 0, 64, 48).data;
+    let soma = 0, estourados = 0;
+    for(let i = 0; i < px.length; i += 4){
+      const y = 0.2126 * px[i] + 0.7152 * px[i + 1] + 0.0722 * px[i + 2];
+      soma += y; if(y >= 250) estourados++;
+    }
+    const n = px.length / 4;
+    s.amostrasLuma.push({ media: soma / n, estourado: estourados / n });
+    if(s.amostrasLuma.length > 4) s.amostrasLuma.shift();
+    const media = s.amostrasLuma.reduce((a, x) => a + x.media, 0) / s.amostrasLuma.length;
+    const estourado = s.amostrasLuma.reduce((a, x) => a + x.estourado, 0) / s.amostrasLuma.length;
+    const dica = media < CHK.lumaMin ? 'Ambiente muito escuro'
+      : (media > CHK.lumaMax || estourado > CHK.estouradoMax) ? 'Luz forte demais' : '';
+    s.ambienteOk = !dica;
+    marcarItem(chk.itemAmbiente, s.ambienteOk ? 'ok' : 'falha', dica);
+    atualizarContinuar();
+  }
+
+  async function carregarFaceApi(){
+    if(!window.faceapi){
+      await new Promise((ok, falha) => {
+        const sc = document.createElement('script');
+        sc.src = FACE_API.script;
+        sc.integrity = FACE_API.integridade;
+        sc.crossOrigin = 'anonymous';
+        sc.async = true;
+        sc.onload = ok;
+        sc.onerror = () => { sc.remove(); falha(new Error('face-api indisponível')); };
+        document.head.appendChild(sc);
+      });
+    }
+    const fa = window.faceapi;
+    if(!fa) throw new Error('face-api ausente');
+    if(!fa.nets.tinyFaceDetector.isLoaded) await fa.nets.tinyFaceDetector.loadFromUri(FACE_API.modelos);
+    const opcoes = new fa.TinyFaceDetectorOptions({ inputSize: 224, scoreThreshold: 0.5 });
+    return { tipo: 'face-api', detectar: async v => (await fa.detectAllFaces(v, opcoes)).map(d => d.box) };
+  }
+  function obterDetector(video){
+    if(!detectorPromessa){
+      detectorPromessa = (async () => {
+        if('FaceDetector' in window){
+          try{
+            const fd = new window.FaceDetector({ fastMode: true, maxDetectedFaces: 3 });
+            await fd.detect(video); // pode existir e não funcionar nesta plataforma
+            return { tipo: 'nativo', detectar: async v => (await fd.detect(v)).map(f => f.boundingBox) };
+          }catch(e){}
+        }
+        try{ return await Promise.race([carregarFaceApi(), espera(20000).then(() => null)]); }
+        catch(e){ return null; }
+      })().then(d => { if(!d) detectorPromessa = null; return d; }); // sem detector: tenta de novo na próxima abertura
+    }
+    return detectorPromessa;
+  }
+  async function cicloFace(s){
+    while(chkAtiva(s) && !(s.cameraAoVivo && chk.video.readyState >= 2)) await espera(150);
+    if(!chkAtiva(s)) return;
+    marcarItem(chk.itemFace, 'verificando', 'Carregando detector de rosto…');
+    const detector = await obterDetector(chk.video);
+    if(!chkAtiva(s)) return;
+    const indisponivel = () => {
+      s.face = 'indisponivel';
+      chk.oval.classList.remove('detectado');
+      marcarItem(chk.itemFace, 'indisponivel', 'Não foi possível verificar');
+      atualizarContinuar();
+    };
+    if(!detector){ indisponivel(); return; }
+    marcarItem(chk.itemFace, 'verificando', '');
+    let falhasSeguidas = 0;
+    while(chkAtiva(s)){
+      if(s.cameraAoVivo && chk.video.readyState >= 2){
+        try{
+          const rostos = await detector.detectar(chk.video);
+          falhasSeguidas = 0;
+          avaliarRostos(s, rostos);
+        }catch(e){
+          if(++falhasSeguidas >= 5){ indisponivel(); return; }
+        }
+      }
+      await espera(250);
+    }
+  }
+  function avaliarRostos(s, rostos){
+    if(!chkAtiva(s)) return;
+    const vw = chk.video.videoWidth, vh = chk.video.videoHeight;
+    if(!vw || !vh) return;
+    // Parte do quadro que aparece na prévia 4:3 (object-fit: cover).
+    let visW = vw, visH = vh, offX = 0, offY = 0;
+    if(vw / vh > 4 / 3){ visW = vh * 4 / 3; offX = (vw - visW) / 2; }
+    else { visH = vw * 3 / 4; offY = (vh - visH) / 2; }
+    let ok = false, dica = '';
+    if(!rostos.length) dica = 'Nenhum rosto detectado';
+    else if(rostos.length > 1) dica = 'Mais de um rosto';
+    else {
+      const r = rostos[0];
+      const cx = (r.x + r.width / 2 - offX) / visW;
+      const cy = (r.y + r.height / 2 - offY) / visH;
+      const altura = r.height / visH;
+      if(altura < 0.22) dica = 'Aproxime-se da câmera';
+      else if(altura > 0.8) dica = 'Afaste-se um pouco';
+      else if(Math.abs(cx - 0.5) > 0.15 || Math.abs(cy - 0.5) > 0.18) dica = 'Centralize o rosto';
+      else ok = true;
+    }
+    chk.oval.classList.toggle('detectado', rostos.length === 1);
+    // 2 das últimas 3 leituras: evita piscar a cada quadro.
+    s.historicoFace.push(ok);
+    if(s.historicoFace.length > 3) s.historicoFace.shift();
+    const aprovado = s.historicoFace.filter(Boolean).length >= 2;
+    s.face = aprovado ? 'ok' : 'falha';
+    if(aprovado) marcarItem(chk.itemFace, 'ok', '');
+    else if(ok) marcarItem(chk.itemFace, 'verificando', '');
+    else marcarItem(chk.itemFace, 'falha', dica);
+    atualizarContinuar();
+  }
+
+  function ligarAudio(s, stream){
+    if(s.audio && s.audio !== stream) s.audio.getTracks().forEach(t => t.stop());
+    s.audio = stream;
+    s.micOk = false; s.tempoFala = 0;
+    marcarItem(chk.micStatus, 'verificando');
+    atualizarContinuar();
+    if(!s.audioCtx){ marcarItem(chk.micStatus, 'falha'); mostrarAlerta('Este navegador não permite medir o microfone.'); return; }
+    if(s.fonte){ try{ s.fonte.disconnect(); }catch(e){} }
+    if(!s.analisador){
+      s.analisador = s.audioCtx.createAnalyser();
+      s.analisador.fftSize = 1024;
+      s.amostrasAudio = new Float32Array(s.analisador.fftSize);
+    }
+    s.fonte = s.audioCtx.createMediaStreamSource(stream);
+    s.fonte.connect(s.analisador); // não vai para a saída: nada é reproduzido nem gravado
+    if(s.audioCtx.state === 'suspended') s.audioCtx.resume().catch(() => {});
+    if(!s.raf) s.raf = requestAnimationFrame(t => cicloMicrofone(s, t));
+  }
+  function cicloMicrofone(s, t){
+    if(!chkAtiva(s)) return;
+    s.analisador.getFloatTimeDomainData(s.amostrasAudio);
+    let soma = 0;
+    for(let i = 0; i < s.amostrasAudio.length; i++) soma += s.amostrasAudio[i] * s.amostrasAudio[i];
+    const db = 20 * Math.log10(Math.sqrt(soma / s.amostrasAudio.length) || 1e-8);
+    const nivel = Math.max(0, Math.min(100, (db + 60) / 60 * 100)); // −60 dBFS → 0; 0 dBFS → 100
+    const dt = s.ultimoT ? Math.min(100, t - s.ultimoT) : 0;
+    s.ultimoT = t;
+    if(!s.micOk && nivel >= CHK.micLimiar){
+      s.tempoFala += dt;
+      if(s.tempoFala >= CHK.micTempoMs){
+        s.micOk = true;
+        marcarItem(chk.micStatus, 'ok');
+        atualizarContinuar();
+      }
+    }
+    s.nivelExibido = Math.max(nivel, s.nivelExibido - dt * 0.15); // sobe na hora, desce ~150 pontos/s
+    acenderBarras(s, s.nivelExibido);
+    s.raf = requestAnimationFrame(t2 => cicloMicrofone(s, t2));
+  }
+
+  async function listarDispositivos(s){
+    let lista = [];
+    try{ lista = await navigator.mediaDevices.enumerateDevices(); }catch(e){}
+    if(!chkAtiva(s)) return;
+    preencherSelect(chk.selCamera, lista.filter(d => d.kind === 'videoinput'), s.video, 'Câmera', 'Nenhuma câmera encontrada');
+    preencherSelect(chk.selMic, lista.filter(d => d.kind === 'audioinput'), s.audio, 'Microfone', 'Nenhum microfone encontrado');
+  }
+  function preencherSelect(sel, dispositivos, stream, nomePadrao, vazio){
+    sel.innerHTML = '';
+    if(!dispositivos.length){ sel.add(new Option(vazio, '')); sel.disabled = true; return; }
+    const track = stream && stream.getTracks()[0];
+    const atual = track && track.getSettings ? track.getSettings().deviceId : '';
+    dispositivos.forEach((d, i) => {
+      const op = new Option(d.label || `${nomePadrao} ${i + 1}`, d.deviceId);
+      op.selected = !!atual && d.deviceId === atual;
+      sel.add(op);
+    });
+    sel.disabled = !stream; // sem acesso ao dispositivo não há o que trocar
+  }
+  async function trocarDispositivo(tipo){
+    const s = chkSessao;
+    if(!chkAtiva(s)) return;
+    const id = (tipo === 'video' ? chk.selCamera : chk.selMic).value;
+    if(!id) return;
+    try{
+      const st = await navigator.mediaDevices.getUserMedia(tipo === 'video' ? { video: restricaoVideo(id) } : { audio: restricaoAudio(id) });
+      if(!chkAtiva(s)){ st.getTracks().forEach(t => t.stop()); return; }
+      if(tipo === 'video') ligarVideo(s, st); else ligarAudio(s, st);
+      mostrarAlerta('');
+    }catch(e){
+      if(!chkAtiva(s)) return;
+      mostrarAlerta((tipo === 'video' ? 'Câmera' : 'Microfone') + ': ' + motivoErro(e) + '. Escolha outro dispositivo ou tente novamente.');
+    }
+  }
+  function pararChecagem(){
+    const s = chkSessao;
+    chkSessao = { id: s.id + 1 }; // invalida os ciclos da checagem anterior
+    if(s.raf) cancelAnimationFrame(s.raf);
+    if(s.timerAmbiente) clearInterval(s.timerAmbiente);
+    [s.video, s.audio].forEach(st => st && st.getTracks().forEach(t => t.stop()));
+    if(s.fonte){ try{ s.fonte.disconnect(); }catch(e){} }
+    if(s.audioCtx && s.audioCtx.state !== 'closed') s.audioCtx.close().catch(() => {});
+    chk.video.onloadedmetadata = null;
+    chk.video.srcObject = null;
+  }
+
+  // Foco preso no modal visível; Esc cancela.
+  function prenderFocoFacial(e){
+    if(e.key === 'Escape'){ e.preventDefault(); cancelarCadastroFacial(); return; }
+    if(e.key !== 'Tab') return;
+    const modal = [facial.cadastro, facial.validacao, facial.checagem].find(m=>!m.hidden);
+    if(!modal) return;
+    const focaveis = Array.from(modal.querySelectorAll('button, input, select'))
+      .filter(el=>!el.hidden && !el.disabled && el.offsetParent !== null);
+    if(!focaveis.length){ e.preventDefault(); return; }
+    const i = focaveis.indexOf(document.activeElement);
+    if(e.shiftKey && i <= 0){ e.preventDefault(); focaveis[focaveis.length - 1].focus(); }
+    else if(!e.shiftKey && i === focaveis.length - 1){ e.preventDefault(); focaveis[0].focus(); }
+  }
+  if(MODO_CERTIFICACAO){
+    window.addEventListener('message', e=>{
+      const d = e.data;
+      if(!d || d.source !== 'avaliacao' || d.tipo !== 'pedir-cadastro-facial') return;
+      if(e.source !== inlineAvaliacaoFrame.contentWindow) return;
+      if(rostoCadastrado && dispositivosOk){ // já liberado nesta página; só as telas podem faltar
+        pedirCompartilhamentoTela().then(r => {
+          if(r.ok){ responderAvaliacao('cadastro-facial-ok'); iniciarGravacao(); return; }
+          // Falta tela: volta à checagem, com o motivo, para completar pelo "Continuar" (ou cancelar).
+          abrirChecagemDispositivos(r.aviso);
+        });
+        return;
+      }
+      if(rostoCadastrado){ abrirChecagemDispositivos(); return; } // falta só a checagem
+      abrirCadastroFacial();
+    });
+    facial.overlay.addEventListener('keydown', prenderFocoFacial);
+    facial.overlay.querySelectorAll('[data-facial-cancelar]').forEach(b=>b.addEventListener('click', cancelarCadastroFacial));
+    facial.consentimento.addEventListener('change', ()=>{
+      if(facial.consentimento.checked){ ligarCamera(); return; }
+      // Sem concordância não há câmera nem foto.
+      pararCamera();
+      fotoRosto = null;
+      facial.foto.removeAttribute('src');
+      estadoCamera('aguardando', MSG_AGUARDANDO);
+    });
+    facial.btnCapturar.addEventListener('click', capturarRosto);
+    facial.btnOutra.addEventListener('click', ligarCamera);
+    facial.btnTentar.addEventListener('click', ligarCamera);
+    facial.btnSemCamera.addEventListener('click', usarSilhueta);
+    facial.btnCadastrar.addEventListener('click', cadastrarRosto);
+    facial.btnContinuar.addEventListener('click', () => abrirChecagemDispositivos());
+    chk.btnContinuar.addEventListener('click', iniciarAvaliacaoAposChecagem);
+    chk.btnDemo.addEventListener('click', iniciarAvaliacaoAposChecagem);
+    chk.btnTentar.addEventListener('click', iniciarChecagem);
+    chk.selCamera.addEventListener('change', ()=>trocarDispositivo('video'));
+    chk.selMic.addEventListener('change', ()=>trocarDispositivo('audio'));
+    // Se o navegador criou o AudioContext suspenso, qualquer toque no modal o retoma.
+    facial.checagem.addEventListener('pointerdown', ()=>{ if(chkSessao.audioCtx && chkSessao.audioCtx.state === 'suspended') chkSessao.audioCtx.resume(); });
+    window.addEventListener('pagehide', ()=>{ pararCamera(); pararChecagem(); });
+  }
+
+  // ── init ──
+  renderChart();
+  document.querySelectorAll('.ctico').forEach(el=>{el.removeAttribute('style');el.innerHTML='<i class="ui-icon icon-checkbox-2026" aria-hidden="true"></i>';});
+  // Os cards do curso de certificação ([data-cert]) não usam o "marcar como
+  // visto" manual: o check deles reflete aprovação/emissão de verdade.
+  document.querySelectorAll('.conteudo:not(.locked):not([data-cert])').forEach(el=>{
+    el.addEventListener('click',()=>{
+      const wasChecked=el.classList.contains('checked');
+      el.classList.toggle('checked');
+      const isChecked=el.classList.contains('checked');
+      const status=el.querySelector('.cc-status');
+      const ccMid=el.querySelector('.cc-mid');
+      const hasPa=!!el.querySelector('.pa');
+      // "Não iniciado" cards: toggle status + donuts
+      if(isChecked&&!wasChecked&&status?.classList.contains('muted')&&!hasPa){
+        status.textContent='Visualizado';
+        status.classList.replace('muted','approved');
+        const pa=document.createElement('div');
+        pa.className='pa pa-new';
+        pa.dataset.dynamic='1';
+        pa.innerHTML='<span class="pa-item" style="--pct:100"><span class="lab" title="Progresso: 100%">P</span><span class="pa-pie filling">100%</span></span><span class="pa-item" style="--pct:100"><span class="lab" title="Aproveitamento: 100%">A</span><span class="pa-pie filling">100%</span></span>';
+        ccMid.insertBefore(pa,ccMid.firstChild);
+      } else if(!isChecked&&wasChecked&&status?.textContent==='Visualizado'){
+        status.textContent='Não iniciado';
+        status.classList.replace('approved','muted');
+        el.querySelector('.pa[data-dynamic]')?.remove();
+      }
+    });
+  });
+  // A aba salva so vale se ainda existir nesta tela — caso contrario nenhuma aba
+  // ficaria ativa e o painel de conteudo abriria vazio.
+  let saved='descricao';
+  try{ saved = localStorage.getItem('lector-treinamento-tab') || 'descricao'; }catch(e){}
+  if(![...tabs].some(t=>t.dataset.tab===saved)) saved='descricao';
+  activate(saved);
+  openContentByIndex(0);
+
+  // Titulo dinâmico vindo da vitrine (?title=)
+  try {
+    const tituloParam = new URLSearchParams(window.location.search).get('title');
+    if (tituloParam) {
+      document.title = tituloParam + ' — Lector Live';
+      const h1 = document.querySelector('.side-head h1');
+      if (h1) h1.textContent = tituloParam;
+      const topTitle = document.getElementById('topbarTrainingTitle');
+      if (topTitle) topTitle.textContent = tituloParam;
+      const copyH2 = document.querySelector('.trail-copy h2');
+      if (copyH2) copyH2.textContent = tituloParam;
+    }
+  } catch(e) {}
+</script>
+
+<!-- ── navegacao entre telas do prototipo ────────────────────────── -->
+<script src="/nav-lector.js"></script>
+<script>
+  var voltarVitrine = document.getElementById('hideResource');
+  if (voltarVitrine) {
+    voltarVitrine.addEventListener('click', function () {
+      if (window.NavLector && typeof window.NavLector.paraVitrine === 'function') {
+        window.NavLector.paraVitrine();
+      } else {
+        window.location.href = '/';
+      }
+    });
+  }
+</script>
+</body>
+</html>

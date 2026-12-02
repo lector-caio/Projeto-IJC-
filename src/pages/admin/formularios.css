@@ -1,0 +1,1808 @@
+/* ═════════════════════════════════════════════════════════════════════
+   Formulários Admin — Padrão Visual Apple (iOS / macOS HIG)
+   Limpo, sem ruído, cartões agrupados inset, tipografia SF Pro e controles fluidos.
+   ═════════════════════════════════════════════════════════════════════ */
+
+.af-root {
+  --af-font: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "Inter", "Helvetica Neue", sans-serif;
+  --af-blue: #f66b0a;
+  --af-blue-hover: #e85f02;
+  --af-blue-tint: rgba(246, 107, 10, 0.08);
+  --af-green: #34c759;
+  --af-green-tint: rgba(52, 199, 89, 0.12);
+  --af-orange: #ff9500;
+  --af-orange-tint: rgba(255, 149, 0, 0.12);
+  --af-red: #ff3b30;
+  --af-red-tint: rgba(255, 59, 48, 0.1);
+  --af-label: #1d1d1f;
+  --af-label-secondary: #6e6e73;
+  --af-label-tertiary: #86868b;
+  --af-bg: #f5f5f7;
+  --af-card: #ffffff;
+  --af-fill: rgba(120, 120, 128, 0.08);
+  --af-fill-hover: rgba(120, 120, 128, 0.14);
+  --af-fill-active: rgba(120, 120, 128, 0.2);
+  --af-sep: rgba(60, 60, 67, 0.12);
+  --af-border: rgba(0, 0, 0, 0.06);
+  --af-shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.04), 0 0 0 0.5px rgba(0, 0, 0, 0.05);
+  --af-shadow-md: 0 4px 14px rgba(0, 0, 0, 0.06), 0 0 0 0.5px rgba(0, 0, 0, 0.05);
+  --af-shadow-pop: 0 12px 32px -8px rgba(0, 0, 0, 0.15), 0 0 0 0.5px rgba(0, 0, 0, 0.08);
+  --af-radius-lg: 16px;
+  --af-radius-md: 12px;
+  --af-radius-sm: 8px;
+  --af-radius-pill: 9999px;
+  --af-transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+
+  font-family: var(--af-font);
+  color: var(--af-label);
+  -webkit-font-smoothing: antialiased;
+  padding: 20px 28px 48px;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+@media (max-width: 768px) {
+  .af-root {
+    padding: 16px 16px 36px;
+  }
+}
+
+/* ── Breadcrumb (linha própria, acima da barra de ações) ─────────── */
+.af-breadcrumb-row {
+  display: flex;
+  align-items: center;
+  padding: 8px 0 6px;
+}
+
+/* ── Barra Superior Integrada (Padrão de Topo Apple) ─────────────── */
+.af-topbar-row {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 20px;
+  padding: 8px 0 16px;
+  border-bottom: 1px solid var(--af-sep);
+  flex-wrap: wrap;
+}
+
+.af-crumb-wrap {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+}
+
+.af-crumb-group {
+  color: var(--af-label-secondary);
+}
+
+.af-crumb-link:hover {
+  color: var(--af-blue);
+  text-decoration: underline;
+}
+
+.af-crumb-sep {
+  color: var(--af-label-tertiary);
+  font-weight: 400;
+}
+
+.af-crumb-current {
+  color: var(--af-blue);
+}
+
+.af-crumb-badge {
+  font-size: 11.5px;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: var(--af-radius-pill);
+  background: var(--af-fill);
+  color: var(--af-label-secondary);
+  margin-left: 4px;
+}
+
+.af-topbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+/* Busca integrada */
+.af-search-box-apple {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 240px;
+}
+
+.af-search-input-apple {
+  width: 100%;
+  height: 36px;
+  padding: 0 34px 0 14px;
+  border-radius: var(--af-radius-pill);
+  border: 1px solid var(--af-sep);
+  background: #ffffff;
+  font-family: var(--af-font);
+  font-size: 13px;
+  color: var(--af-label);
+  outline: none;
+  transition: var(--af-transition);
+  box-shadow: var(--af-shadow-sm);
+}
+
+.af-search-input-apple:focus {
+  border-color: var(--af-blue);
+  box-shadow: 0 0 0 3px rgba(246, 107, 10, 0.15);
+}
+
+.af-search-icon-btn {
+  position: absolute;
+  right: 10px;
+  background: transparent;
+  border: 0;
+  color: var(--af-label-tertiary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  padding: 0;
+}
+
+/* Botão Busca Avançada (Azul Navy) */
+.af-btn-advanced {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  height: 36px;
+  padding: 0 16px;
+  border-radius: var(--af-radius-pill);
+  border: 0;
+  background: #1e3a8a;
+  color: #ffffff;
+  font-family: var(--af-font);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  outline: none;
+  transition: var(--af-transition);
+  box-shadow: 0 1px 3px rgba(30, 58, 138, 0.25);
+}
+
+.af-btn-advanced:hover {
+  background: #2546a3;
+}
+
+.af-btn-advanced.is-active {
+  background: #172e6e;
+  box-shadow: 0 0 0 3px rgba(30, 58, 138, 0.28);
+}
+
+/* Botão Primário Apple (Azul Apple #f66b0a) */
+.af-btn-primary-apple {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 36px;
+  padding: 0 18px;
+  border-radius: var(--af-radius-pill);
+  border: 0;
+  background: var(--af-blue);
+  color: #ffffff;
+  font-family: var(--af-font);
+  font-size: 13.5px;
+  font-weight: 600;
+  cursor: pointer;
+  outline: none;
+  transition: var(--af-transition);
+  box-shadow: 0 1px 3px rgba(246, 107, 10, 0.3);
+}
+
+.af-btn-primary-apple:hover {
+  background: var(--af-blue-hover);
+}
+
+.af-btn-primary-apple:active {
+  transform: scale(0.97);
+}
+
+/* Botão Circular Add (+) e Tela Cheia */
+.af-circle-action-btn {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  outline: none;
+  transition: var(--af-transition);
+  background: #ffffff;
+  border: 1px solid var(--af-sep);
+  color: var(--af-label);
+  box-shadow: var(--af-shadow-sm);
+}
+
+.af-circle-action-btn:hover {
+  background: #f5f5f7;
+  color: var(--af-blue);
+  border-color: rgba(246, 107, 10, 0.3);
+  transform: scale(1.05);
+}
+
+.af-circle-action-btn:active {
+  transform: scale(0.95);
+}
+
+.af-circle-action-btn.is-add-orange {
+  border: 1.5px solid var(--af-blue);
+  color: var(--af-blue);
+  background: transparent;
+}
+
+.af-circle-action-btn.is-add-orange:hover {
+  background: var(--af-blue-tint);
+}
+
+/* ── Linha 2 de Ferramentas / Ações Rápidas Apple ────────────────── */
+.af-toolbar-subrow {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 16px;
+  padding: 14px 0 18px;
+  flex-wrap: wrap;
+}
+
+.af-round-buttons-group {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.af-round-icon-btn {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--af-sep);
+  background: #ffffff;
+  color: var(--af-label);
+  cursor: pointer;
+  outline: none;
+  transition: var(--af-transition);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+}
+
+.af-round-icon-btn:hover:not(:disabled) {
+  background: #fbfbfd;
+  color: var(--af-blue);
+  border-color: rgba(246, 107, 10, 0.35);
+  transform: translateY(-1px);
+}
+
+.af-round-icon-btn:active:not(:disabled) {
+  transform: scale(0.94);
+}
+
+.af-round-icon-btn.is-active {
+  background: var(--af-blue-tint);
+  color: var(--af-blue);
+  border-color: var(--af-blue);
+}
+
+.af-round-icon-btn.is-danger:hover:not(:disabled) {
+  background: var(--af-red-tint);
+  color: var(--af-red);
+  border-color: var(--af-red);
+}
+
+.af-round-icon-btn:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+  background: var(--af-fill);
+  border-color: transparent;
+}
+
+/* Painel Expansível de Busca Avançada */
+.af-advanced-panel {
+  display: flex;
+  align-items: flex-end;
+  gap: 16px;
+  background: #ffffff;
+  border: 0.5px solid var(--af-border);
+  border-radius: var(--af-radius-md);
+  padding: 16px 20px;
+  margin-bottom: 20px;
+  box-shadow: var(--af-shadow-sm);
+  flex-wrap: wrap;
+  animation: af-fade-slide 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes af-fade-slide {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.af-adv-col {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 180px;
+}
+
+.af-adv-label {
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--af-label-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+.af-adv-select {
+  height: 34px;
+  border-radius: 8px;
+  border: 1px solid var(--af-sep);
+  background: #fbfbfd;
+  font-family: var(--af-font);
+  font-size: 13px;
+  color: var(--af-label);
+  padding: 0 10px;
+  outline: none;
+  cursor: pointer;
+}
+
+.af-adv-select:focus {
+  border-color: var(--af-blue);
+}
+
+/* Checkbox de seleção na linha da lista */
+.af-item-select-checkbox {
+  width: 18px;
+  height: 18px;
+  border-radius: 5px;
+  accent-color: var(--af-blue);
+  cursor: pointer;
+  margin-right: 14px;
+  flex-shrink: 0;
+}
+
+.af-form-item.is-selected {
+  background: rgba(246, 107, 10, 0.035);
+}
+
+/* ── Botões Apple ────────────────────────────────────────────────── */
+.af-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  font-family: var(--af-font);
+  font-size: 13.5px;
+  font-weight: 500;
+  height: 36px;
+  padding: 0 16px;
+  border-radius: var(--af-radius-pill);
+  border: 0;
+  cursor: pointer;
+  outline: none;
+  transition: var(--af-transition);
+  white-space: nowrap;
+  user-select: none;
+}
+
+.af-btn:active {
+  transform: scale(0.97);
+}
+
+.af-btn-primary {
+  background: var(--af-blue);
+  color: #ffffff;
+  box-shadow: 0 1px 2px rgba(246, 107, 10, 0.25);
+}
+
+.af-btn-primary:hover {
+  background: var(--af-blue-hover);
+}
+
+.af-btn-secondary {
+  background: var(--af-fill);
+  color: var(--af-label);
+}
+
+.af-btn-secondary:hover {
+  background: var(--af-fill-hover);
+}
+
+.af-btn-ghost {
+  background: transparent;
+  color: var(--af-label-secondary);
+  padding: 0 10px;
+}
+
+.af-btn-ghost:hover {
+  background: var(--af-fill);
+  color: var(--af-label);
+}
+
+.af-btn-danger-ghost {
+  background: transparent;
+  color: var(--af-red);
+}
+
+.af-btn-danger-ghost:hover {
+  background: var(--af-red-tint);
+}
+
+.af-btn-sm {
+  height: 30px;
+  font-size: 12.5px;
+  padding: 0 12px;
+}
+
+.af-btn-icon {
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border-radius: var(--af-radius-pill);
+}
+
+/* ── Barra de Filtro e Busca ─────────────────────────────────────── */
+.af-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 20px;
+  flex-wrap: wrap;
+}
+
+/* Segmented Control iOS */
+.af-segmented {
+  display: inline-flex;
+  background: var(--af-fill);
+  padding: 3px;
+  border-radius: 9px;
+  gap: 2px;
+}
+
+.af-segmented-btn {
+  border: 0;
+  background: transparent;
+  font-family: var(--af-font);
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--af-label-secondary);
+  padding: 5px 14px;
+  border-radius: 7px;
+  cursor: pointer;
+  transition: var(--af-transition);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.af-segmented-btn:hover {
+  color: var(--af-label);
+}
+
+.af-segmented-btn.is-active {
+  background: #ffffff;
+  color: var(--af-label);
+  font-weight: 600;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08), 0 0.5px 0.5px rgba(0, 0, 0, 0.04);
+}
+
+.af-badge-count {
+  font-size: 11px;
+  padding: 1px 6px;
+  border-radius: 10px;
+  background: var(--af-fill);
+  color: var(--af-label-secondary);
+}
+
+.af-segmented-btn.is-active .af-badge-count {
+  background: rgba(246, 107, 10, 0.1);
+  color: var(--af-blue);
+}
+
+/* Search Bar iOS */
+.af-search-box {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 320px;
+  max-width: 100%;
+}
+
+.af-search-icon {
+  position: absolute;
+  left: 10px;
+  color: var(--af-label-tertiary);
+  pointer-events: none;
+}
+
+.af-search-input {
+  width: 100%;
+  height: 34px;
+  padding: 0 28px 0 32px;
+  border-radius: 10px;
+  border: 0;
+  background: var(--af-fill);
+  font-family: var(--af-font);
+  font-size: 13.5px;
+  color: var(--af-label);
+  outline: none;
+  transition: var(--af-transition);
+}
+
+.af-search-input::placeholder {
+  color: var(--af-label-tertiary);
+}
+
+.af-search-input:focus {
+  background: #ffffff;
+  box-shadow: 0 0 0 1.5px var(--af-blue), 0 2px 8px rgba(0, 0, 0, 0.04);
+}
+
+.af-search-clear {
+  position: absolute;
+  right: 8px;
+  width: 18px;
+  height: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: var(--af-label-tertiary);
+  color: #fff;
+  border: 0;
+  font-size: 10px;
+  cursor: pointer;
+}
+
+/* ── Cartão Agrupado Apple (Inset Group) ─────────────────────────── */
+.af-group-card {
+  background: var(--af-card);
+  border-radius: var(--af-radius-lg);
+  box-shadow: var(--af-shadow-sm);
+  overflow: hidden;
+  margin-bottom: 24px;
+  border: 0.5px solid var(--af-border);
+}
+
+/* ── Linhas de Formulários na Lista ──────────────────────────────── */
+.af-form-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 20px;
+  gap: 16px;
+  transition: background 0.15s ease;
+  position: relative;
+}
+
+.af-form-item + .af-form-item {
+  box-shadow: inset 0 0.5px 0 var(--af-sep);
+}
+
+.af-form-item:hover {
+  background: rgba(0, 0, 0, 0.015);
+}
+
+.af-form-main {
+  flex: 1;
+  min-width: 0;
+}
+
+.af-form-title-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 4px;
+}
+
+.af-form-name {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--af-label);
+  letter-spacing: -0.01em;
+  margin: 0;
+  cursor: pointer;
+}
+
+.af-form-name:hover {
+  color: var(--af-blue);
+}
+
+.af-pill-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 11px;
+  font-weight: 500;
+  padding: 2px 8px;
+  border-radius: var(--af-radius-pill);
+}
+
+.af-pill-status.is-active {
+  background: var(--af-green-tint);
+  color: #1f8a3e;
+}
+
+.af-pill-status.is-draft {
+  background: var(--af-orange-tint);
+  color: #c97000;
+}
+
+.af-pill-status.is-inactive {
+  background: var(--af-fill);
+  color: var(--af-label-secondary);
+}
+
+.af-pill-dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.af-form-desc {
+  font-size: 13px;
+  color: var(--af-label-secondary);
+  margin: 0 0 8px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.af-form-meta {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  font-size: 12px;
+  color: var(--af-label-tertiary);
+}
+
+.af-form-meta-item {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.af-form-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+/* ── Estado Vazio Apple ──────────────────────────────────────────── */
+.af-empty-state {
+  padding: 64px 24px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.af-empty-icon {
+  width: 56px;
+  height: 56px;
+  border-radius: 14px;
+  background: var(--af-fill);
+  color: var(--af-label-tertiary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 16px;
+}
+
+.af-empty-title {
+  font-size: 17px;
+  font-weight: 600;
+  color: var(--af-label);
+  margin: 0 0 6px;
+}
+
+.af-empty-text {
+  font-size: 13.5px;
+  color: var(--af-label-secondary);
+  max-width: 380px;
+  margin: 0 0 20px;
+  line-height: 1.45;
+}
+
+/* ── Editor de Formulário (Modo Criação / Edição) ─────────────────── */
+.af-editor-wrap {
+  width: 100%;
+}
+
+.af-editor-nav {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 16px;
+  margin-bottom: 24px;
+  flex-wrap: wrap;
+}
+
+.af-editor-nav-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.af-editor-nav-right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+/* Switch Apple (Toggle) */
+.af-switch {
+  position: relative;
+  display: inline-block;
+  width: 44px;
+  height: 26px;
+  flex-shrink: 0;
+}
+
+.af-switch input {
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.af-slider {
+  position: absolute;
+  cursor: pointer;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: var(--af-fill-active);
+  transition: 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  border-radius: 34px;
+}
+
+.af-slider:before {
+  position: absolute;
+  content: "";
+  height: 22px;
+  width: 22px;
+  left: 2px;
+  bottom: 2px;
+  background-color: white;
+  transition: 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  border-radius: 50%;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.15), 0 0 1px rgba(0, 0, 0, 0.1);
+}
+
+.af-switch input:checked + .af-slider {
+  background-color: var(--af-green);
+}
+
+.af-switch input:checked + .af-slider:before {
+  transform: translateX(18px);
+}
+
+.af-switch-label-wrap {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 18px;
+  cursor: pointer;
+}
+
+.af-switch-label-wrap + .af-switch-label-wrap {
+  box-shadow: inset 0 0.5px 0 var(--af-sep);
+}
+
+.af-switch-text-main {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--af-label);
+}
+
+.af-switch-text-sub {
+  font-size: 12px;
+  color: var(--af-label-secondary);
+  margin-top: 1px;
+}
+
+/* Grupo de Campos e Configurações */
+.af-section-label {
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--af-label-tertiary);
+  margin: 0 4px 8px;
+}
+
+.af-input-title {
+  width: 100%;
+  border: 0;
+  font-family: var(--af-font);
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--af-label);
+  padding: 18px 20px 10px;
+  outline: none;
+  background: transparent;
+}
+
+.af-input-title::placeholder {
+  color: var(--af-label-tertiary);
+}
+
+.af-input-desc {
+  width: 100%;
+  border: 0;
+  font-family: var(--af-font);
+  font-size: 14px;
+  color: var(--af-label-secondary);
+  padding: 0 20px 18px;
+  outline: none;
+  background: transparent;
+  resize: none;
+  min-height: 48px;
+  line-height: 1.45;
+}
+
+.af-input-desc::placeholder {
+  color: var(--af-label-tertiary);
+}
+
+/* ── Cartão de Cada Pergunta ─────────────────────────────────────── */
+.af-field-card {
+  background: var(--af-card);
+  border-radius: var(--af-radius-lg);
+  box-shadow: var(--af-shadow-sm);
+  border: 0.5px solid var(--af-border);
+  margin-bottom: 16px;
+  overflow: hidden;
+  transition: box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.af-field-card:focus-within {
+  box-shadow: var(--af-shadow-md);
+  border-color: rgba(246, 107, 10, 0.35);
+}
+
+.af-field-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 18px 10px;
+  gap: 12px;
+  background: rgba(0, 0, 0, 0.01);
+}
+
+.af-field-badge {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--af-label-tertiary);
+  background: var(--af-fill);
+  padding: 2px 7px;
+  border-radius: 6px;
+}
+
+.af-field-type-select {
+  font-family: var(--af-font);
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--af-label);
+  background: var(--af-fill);
+  border: 0;
+  border-radius: 8px;
+  padding: 5px 28px 5px 10px;
+  outline: none;
+  cursor: pointer;
+  appearance: none;
+  background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%236e6e73' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 8px center;
+}
+
+.af-field-type-select:hover {
+  background-color: var(--af-fill-hover);
+}
+
+.af-field-body {
+  padding: 12px 18px 16px;
+}
+
+.af-field-label-input {
+  width: 100%;
+  font-family: var(--af-font);
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--af-label);
+  border: 0;
+  outline: none;
+  padding: 6px 0 8px;
+  background: transparent;
+  border-bottom: 1px solid transparent;
+  transition: border-color 0.2s;
+}
+
+.af-field-label-input:focus {
+  border-bottom-color: var(--af-blue);
+}
+
+.af-field-helper-input {
+  width: 100%;
+  font-family: var(--af-font);
+  font-size: 12.5px;
+  color: var(--af-label-secondary);
+  border: 0;
+  outline: none;
+  padding: 4px 0 10px;
+  background: transparent;
+}
+
+/* Opções de Escolha / Múltipla escolha */
+.af-options-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 10px 0 14px;
+}
+
+.af-option-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.af-option-radio-visual {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  border: 1.5px solid var(--af-sep);
+  flex-shrink: 0;
+}
+
+.af-option-checkbox-visual {
+  width: 16px;
+  height: 16px;
+  border-radius: 4px;
+  border: 1.5px solid var(--af-sep);
+  flex-shrink: 0;
+}
+
+.af-option-input {
+  flex: 1;
+  font-family: var(--af-font);
+  font-size: 13.5px;
+  color: var(--af-label);
+  border: 1px solid var(--af-sep);
+  background: var(--af-fill);
+  border-radius: 8px;
+  padding: 6px 10px;
+  outline: none;
+  transition: var(--af-transition);
+}
+
+.af-option-input:focus {
+  background: #ffffff;
+  border-color: var(--af-blue);
+}
+
+.af-field-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 18px;
+  box-shadow: inset 0 0.5px 0 var(--af-sep);
+  background: rgba(0, 0, 0, 0.01);
+}
+
+.af-field-footer-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.af-field-footer-right {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+/* Botão Flutuante / Central de Adicionar Pergunta */
+.af-add-field-btn {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 14px;
+  border-radius: var(--af-radius-lg);
+  border: 1px dashed var(--af-sep);
+  background: transparent;
+  font-family: var(--af-font);
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--af-blue);
+  cursor: pointer;
+  transition: var(--af-transition);
+  margin-top: 8px;
+}
+
+.af-add-field-btn:hover {
+  background: var(--af-blue-tint);
+  border-color: var(--af-blue);
+}
+
+/* ── Pré-visualização Apple (Modo Aluno / Participante) ──────────── */
+.af-preview-container {
+  width: 100%;
+}
+
+.af-preview-banner {
+  background: rgba(246, 107, 10, 0.06);
+  border: 1px solid rgba(246, 107, 10, 0.15);
+  border-radius: var(--af-radius-md);
+  padding: 10px 16px;
+  font-size: 13px;
+  color: var(--af-blue);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 20px;
+}
+
+.af-preview-card {
+  background: #ffffff;
+  border-radius: var(--af-radius-lg);
+  box-shadow: var(--af-shadow-md);
+  border: 0.5px solid var(--af-border);
+  padding: 32px 36px;
+}
+
+.af-preview-header {
+  border-bottom: 1px solid var(--af-sep);
+  padding-bottom: 20px;
+  margin-bottom: 28px;
+}
+
+.af-preview-title {
+  font-size: 26px;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  color: var(--af-label);
+  margin: 0 0 8px;
+}
+
+.af-preview-desc {
+  font-size: 14.5px;
+  color: var(--af-label-secondary);
+  line-height: 1.5;
+  margin: 0;
+}
+
+.af-preview-field {
+  margin-bottom: 24px;
+}
+
+.af-preview-field-label {
+  display: block;
+  font-size: 14.5px;
+  font-weight: 600;
+  color: var(--af-label);
+  margin-bottom: 6px;
+}
+
+.af-preview-req {
+  color: var(--af-red);
+  margin-left: 3px;
+}
+
+.af-preview-field-helper {
+  font-size: 12.5px;
+  color: var(--af-label-tertiary);
+  margin: 0 0 10px;
+}
+
+.af-preview-input {
+  width: 100%;
+  padding: 10px 14px;
+  border-radius: 10px;
+  border: 1px solid var(--af-sep);
+  background: #fbfbfd;
+  font-family: var(--af-font);
+  font-size: 14px;
+  color: var(--af-label);
+  outline: none;
+  transition: var(--af-transition);
+}
+
+.af-preview-input:focus {
+  background: #ffffff;
+  border-color: var(--af-blue);
+  box-shadow: 0 0 0 3px rgba(246, 107, 10, 0.15);
+}
+
+/* Rating Apple 5 Estrelas */
+.af-rating-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.af-rating-btn {
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+  padding: 4px;
+  color: #d1d1d6;
+  transition: transform 0.15s ease, color 0.15s ease;
+}
+
+.af-rating-btn:hover {
+  transform: scale(1.15);
+}
+
+.af-rating-btn.is-active {
+  color: #ffcc00;
+}
+
+/* Radio e Checkbox no Preview */
+.af-preview-options {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.af-preview-option-label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 14px;
+  color: var(--af-label);
+  cursor: pointer;
+  padding: 8px 12px;
+  border-radius: 8px;
+  background: #fbfbfd;
+  border: 1px solid var(--af-sep);
+  transition: var(--af-transition);
+}
+
+.af-preview-option-label:hover {
+  background: #f5f5f7;
+}
+
+.af-preview-option-label.is-selected {
+  background: rgba(246, 107, 10, 0.05);
+  border-color: var(--af-blue);
+  color: var(--af-blue);
+  font-weight: 500;
+}
+
+/* Tela de Confirmação no Preview */
+.af-success-card {
+  text-align: center;
+  padding: 48px 24px;
+}
+
+.af-success-icon {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background: var(--af-green-tint);
+  color: var(--af-green);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 20px;
+  animation: af-scale-in 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes af-scale-in {
+  from {
+    transform: scale(0.6);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+.af-success-title {
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--af-label);
+  margin: 0 0 8px;
+}
+
+.af-success-desc {
+  font-size: 14.5px;
+  color: var(--af-label-secondary);
+  margin: 0 0 24px;
+}
+
+/* ── Respostas Recebidas ─────────────────────────────────────────── */
+.af-responses-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.af-response-card {
+  background: #ffffff;
+  border-radius: var(--af-radius-lg);
+  box-shadow: var(--af-shadow-sm);
+  border: 0.5px solid var(--af-border);
+  padding: 20px 24px;
+}
+
+.af-response-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--af-sep);
+  padding-bottom: 12px;
+  margin-bottom: 16px;
+}
+
+.af-response-date {
+  font-size: 12.5px;
+  color: var(--af-label-tertiary);
+}
+
+.af-response-qa {
+  margin-bottom: 12px;
+}
+
+.af-response-q {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--af-label-secondary);
+  margin-bottom: 2px;
+}
+
+.af-response-a {
+  font-size: 14.5px;
+  color: var(--af-label);
+  font-weight: 500;
+}
+
+/* ── Toast flutuante ──────────────────────────────────────────────── */
+.af-toast {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  z-index: 9999;
+  background: rgba(29, 29, 31, 0.94);
+  backdrop-filter: blur(16px);
+  color: #ffffff;
+  font-size: 13.5px;
+  font-weight: 500;
+  padding: 10px 18px;
+  border-radius: var(--af-radius-pill);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* ── Status Pill no Editor ────────────────────────────────────────── */
+.af-editor-status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--af-label-secondary);
+  background: var(--af-fill);
+  padding: 5px 12px;
+  border-radius: var(--af-radius-pill);
+}
+
+.af-pill-dot.is-green {
+  background: var(--af-green);
+}
+
+.af-pill-dot.is-orange {
+  background: var(--af-orange);
+}
+
+/* ── Layout do Builder (Sidebar + Seções) ─────────────────────────── */
+.af-builder-wrap {
+  display: grid;
+  grid-template-columns: 320px 1fr;
+  gap: 24px;
+  align-items: start;
+}
+
+@media (max-width: 960px) {
+  .af-builder-wrap {
+    grid-template-columns: 1fr;
+  }
+}
+
+.af-builder-sidebar {
+  position: sticky;
+  top: 20px;
+}
+
+.af-builder-main {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  min-width: 0;
+}
+
+/* Paleta de tipos de campo na sidebar */
+.af-field-palette {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.af-palette-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--af-label-secondary);
+  background: var(--af-card);
+  border: 0.5px solid var(--af-border);
+  box-shadow: var(--af-shadow-sm);
+  padding: 5px 10px;
+  border-radius: var(--af-radius-pill);
+}
+
+.af-palette-hint {
+  font-size: 12px;
+  color: var(--af-label-tertiary);
+  margin: 8px 0 0;
+  line-height: 1.4;
+}
+
+/* ── Bloco de Seção ───────────────────────────────────────────────── */
+.af-section-block {
+  background: var(--af-card);
+  border-radius: var(--af-radius-lg);
+  box-shadow: var(--af-shadow-sm);
+  border: 0.5px solid var(--af-border);
+  padding: 16px 18px;
+}
+
+.af-section-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding-bottom: 12px;
+  margin-bottom: 14px;
+  border-bottom: 1px solid var(--af-sep);
+}
+
+.af-section-grip {
+  color: var(--af-label-tertiary);
+  flex-shrink: 0;
+}
+
+.af-section-title-input {
+  flex: 1;
+  font-family: var(--af-font);
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  color: var(--af-label);
+  border: 0;
+  outline: none;
+  background: transparent;
+  padding: 4px 6px;
+  border-radius: 6px;
+  transition: background 0.15s;
+}
+
+.af-section-title-input:focus {
+  background: var(--af-fill);
+}
+
+.af-section-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+
+.af-campos-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* ── Ajustes no Card de Campo ─────────────────────────────────────── */
+.af-field-header-left {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.af-field-header-right {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.af-field-type-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--af-blue);
+  background: var(--af-blue-tint);
+  padding: 4px 10px;
+  border-radius: var(--af-radius-pill);
+}
+
+.af-field-footer-switches {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 18px;
+}
+
+.af-field-switch-inline {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--af-label-secondary);
+}
+
+.af-switch--sm {
+  transform: scale(0.8);
+  transform-origin: left center;
+}
+
+/* ── Menu "+ Campo" ───────────────────────────────────────────────── */
+.af-add-campo-wrap {
+  position: relative;
+  margin-top: 12px;
+}
+
+.af-add-campo-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 14px;
+  border-radius: var(--af-radius-pill);
+  border: 1px dashed var(--af-sep);
+  background: transparent;
+  font-family: var(--af-font);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--af-blue);
+  cursor: pointer;
+  transition: var(--af-transition);
+}
+
+.af-add-campo-btn:hover {
+  background: var(--af-blue-tint);
+  border-color: var(--af-blue);
+}
+
+.af-add-campo-menu {
+  position: absolute;
+  left: 0;
+  top: calc(100% + 6px);
+  z-index: 50;
+  width: 280px;
+  background: #ffffff;
+  border-radius: var(--af-radius-md);
+  box-shadow: var(--af-shadow-pop);
+  border: 0.5px solid var(--af-border);
+  padding: 8px;
+  max-height: 360px;
+  overflow-y: auto;
+}
+
+.af-menu-group-label {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--af-label-tertiary);
+  padding: 6px 10px 4px;
+}
+
+.af-menu-item {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 7px 10px;
+  border: 0;
+  background: transparent;
+  border-radius: var(--af-radius-sm);
+  cursor: pointer;
+  text-align: left;
+  color: var(--af-label);
+  font-family: var(--af-font);
+  transition: background 0.15s;
+}
+
+.af-menu-item:hover {
+  background: var(--af-fill);
+}
+
+.af-menu-item svg {
+  color: var(--af-blue);
+  flex-shrink: 0;
+}
+
+.af-menu-item-label {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--af-label);
+}
+
+.af-menu-item-desc {
+  font-size: 11.5px;
+  color: var(--af-label-tertiary);
+}
+
+/* Botão Adicionar Seção */
+.af-add-section-btn {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 14px;
+  border-radius: var(--af-radius-lg);
+  border: 1px dashed var(--af-sep);
+  background: transparent;
+  font-family: var(--af-font);
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--af-blue);
+  cursor: pointer;
+  transition: var(--af-transition);
+}
+
+.af-add-section-btn:hover {
+  background: var(--af-blue-tint);
+  border-color: var(--af-blue);
+}
+
+.af-editor-footer-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 24px;
+  padding-top: 20px;
+  border-top: 1px solid var(--af-sep);
+}
+
+/* ── Pré-visualização IJC (Seções, Avisos, Confirmação) ───────────── */
+.af-preview-section {
+  margin-bottom: 28px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid var(--af-sep);
+}
+
+.af-preview-section:last-of-type {
+  border-bottom: 0;
+  margin-bottom: 8px;
+}
+
+.af-preview-section-title {
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  color: var(--af-label);
+  margin: 0 0 18px;
+}
+
+.af-preview-subtitulo {
+  font-size: 14.5px;
+  font-weight: 700;
+  color: var(--af-label);
+  margin: 18px 0 10px;
+}
+
+.af-preview-aviso {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 14px 16px;
+  border-radius: var(--af-radius-md);
+  background: rgba(246, 107, 10, 0.06);
+  border: 1px solid rgba(246, 107, 10, 0.16);
+  color: var(--af-label);
+  font-size: 13.5px;
+  line-height: 1.5;
+  margin-bottom: 18px;
+}
+
+.af-preview-aviso svg {
+  color: var(--af-blue);
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.af-preview-aviso b {
+  display: block;
+  margin-bottom: 4px;
+}
+
+.af-preview-aviso p {
+  margin: 0 0 4px;
+}
+
+.af-preview-aviso p:last-child {
+  margin-bottom: 0;
+}
+
+.af-preview-aviso.is-risco {
+  background: var(--af-red-tint);
+  border-color: rgba(255, 59, 48, 0.25);
+}
+
+.af-preview-aviso.is-risco svg {
+  color: var(--af-red);
+}
+
+.af-preview-confirma {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 12px 14px;
+  border-radius: var(--af-radius-md);
+  background: #fbfbfd;
+  border: 1px solid var(--af-sep);
+  cursor: pointer;
+  font-size: 14px;
+  color: var(--af-label);
+  transition: var(--af-transition);
+}
+
+.af-preview-confirma input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.af-preview-confirma.is-on {
+  background: rgba(246, 107, 10, 0.05);
+  border-color: var(--af-blue);
+}
+
+.af-confirma-marca {
+  width: 20px;
+  height: 20px;
+  border-radius: 6px;
+  border: 1.5px solid var(--af-sep);
+  background: #ffffff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  margin-top: 1px;
+  color: #ffffff;
+  transition: var(--af-transition);
+}
+
+.af-preview-confirma.is-on .af-confirma-marca {
+  background: var(--af-blue);
+  border-color: var(--af-blue);
+}
+
+.af-preview-submit-row {
+  margin-top: 28px;
+  display: flex;
+  justify-content: flex-end;
+}
+
+/* ── Paginação Apple HIG ──────────────────────────────────────────── */
+.af-pagination {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 16px;
+  margin-top: 18px;
+  padding: 4px 2px;
+  flex-wrap: wrap;
+}
+
+.af-pagination-info {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 13px;
+  color: var(--af-label-secondary);
+}
+
+.af-pagination-size {
+  height: 32px;
+  padding: 0 10px;
+  border-radius: var(--af-radius-pill);
+  border: 1px solid var(--af-sep);
+  background: #ffffff;
+  font-family: var(--af-font);
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--af-label);
+  outline: none;
+  cursor: pointer;
+}
+
+.af-pagination-size:focus {
+  border-color: var(--af-blue);
+}
+
+.af-pagination-controls {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.af-page-btn {
+  min-width: 34px;
+  height: 34px;
+  padding: 0 8px;
+  border-radius: var(--af-radius-pill);
+  border: 1px solid var(--af-sep);
+  background: #ffffff;
+  color: var(--af-label);
+  font-family: var(--af-font);
+  font-size: 13px;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: var(--af-transition);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+}
+
+.af-page-btn:hover:not(:disabled):not(.is-active) {
+  background: #f5f5f7;
+  border-color: rgba(246, 107, 10, 0.35);
+  color: var(--af-blue);
+}
+
+.af-page-btn.is-active {
+  background: var(--af-blue);
+  border-color: var(--af-blue);
+  color: #ffffff;
+  box-shadow: 0 1px 3px rgba(246, 107, 10, 0.3);
+}
+
+.af-page-btn:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+  background: var(--af-fill);
+  border-color: transparent;
+}
+
+.af-page-ellipsis {
+  padding: 0 4px;
+  font-size: 13px;
+  color: var(--af-label-tertiary);
+}

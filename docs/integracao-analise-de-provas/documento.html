@@ -1,0 +1,480 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Integração Lector × Análise de Provas</title>
+<style>
+  @page { size: A4; margin: 18mm 16mm 20mm 16mm; }
+  :root {
+    --navy: #0b2a5b; --navy-2: #163f7f; --orange: #f26b1d; --orange-soft: #fff3eb;
+    --ink: #1f2937; --muted: #5b6474; --line: #e5e7eb; --bg-soft: #f6f8fb;
+    --green: #067647; --green-soft: #ecfdf3; --red: #b42318; --red-soft: #fef3f2; --amber: #b54708; --amber-soft: #fffaeb;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body { margin: 0; font-family: -apple-system, "Helvetica Neue", Helvetica, Arial, sans-serif; color: var(--ink); font-size: 10.5pt; line-height: 1.55; background: #fff; }
+  h1, h2, h3, h4 { color: var(--navy); line-height: 1.25; margin: 0; }
+  h2 { font-size: 19pt; margin: 0 0 4mm; padding-bottom: 2.5mm; border-bottom: 3px solid var(--orange); break-after: avoid; }
+  h3 { font-size: 13pt; margin: 6mm 0 2mm; break-after: avoid; }
+  h4 { font-size: 10.5pt; margin: 3mm 0 1mm; color: var(--navy-2); break-after: avoid; }
+  p { margin: 0 0 2.5mm; }
+  ul, ol { margin: 0 0 3mm; padding-left: 5mm; }
+  li { margin: 0 0 1.2mm; }
+  b, strong { color: #111827; }
+  .secao { break-before: page; }
+  .muted { color: var(--muted); }
+  .small { font-size: 9pt; }
+  code { font-family: "SF Mono", Menlo, monospace; font-size: 8.8pt; background: var(--bg-soft); padding: 0 1.2mm; border-radius: 1mm; }
+
+  /* Capa */
+  .capa { height: 255mm; display: flex; flex-direction: column; justify-content: space-between; padding: 6mm 2mm; }
+  .capa .marca { font-size: 11pt; font-weight: 700; color: var(--orange); letter-spacing: .08em; text-transform: uppercase; }
+  .capa h1 { font-size: 30pt; margin-top: 30mm; }
+  .capa h1 span { color: var(--orange); }
+  .capa .sub { font-size: 14pt; color: var(--muted); margin-top: 6mm; max-width: 150mm; }
+  .capa .fluxo-capa { display: flex; gap: 3mm; margin-top: 18mm; flex-wrap: wrap; }
+  .capa .fluxo-capa { flex-wrap: nowrap; gap: 2mm; }
+  .capa .fluxo-capa div { background: var(--bg-soft); border: 1px solid var(--line); border-radius: 3mm; padding: 2.5mm 3mm; font-weight: 600; color: var(--navy); font-size: 9pt; white-space: nowrap; }
+  .capa .fluxo-capa div.seta { background: none; border: 0; color: var(--orange); padding: 3mm 0; }
+  .capa .rodape { border-top: 1px solid var(--line); padding-top: 4mm; font-size: 9.5pt; color: var(--muted); display: flex; justify-content: space-between; }
+
+  /* Caixas */
+  .caixa { border-radius: 3mm; padding: 3.5mm 4.5mm; margin: 3mm 0 4mm; break-inside: avoid; }
+  .caixa > :last-child { margin-bottom: 0; }
+  .caixa .titulo { font-weight: 700; margin-bottom: 1.5mm; display: block; }
+  .info { background: var(--bg-soft); border-left: 4px solid var(--navy-2); }
+  .dica { background: var(--green-soft); border-left: 4px solid var(--green); }
+  .dica .titulo { color: var(--green); }
+  .atencao { background: var(--amber-soft); border-left: 4px solid #f79009; }
+  .atencao .titulo { color: var(--amber); }
+  .resumo { background: var(--orange-soft); border-left: 4px solid var(--orange); }
+  .resumo .titulo { color: #c2410c; }
+
+  /* Etapas */
+  .etapa { margin: 0 0 5mm; }
+  .etapa-cab { display: flex; align-items: center; gap: 3mm; margin: 5mm 0 2.5mm; break-after: avoid; }
+  .num { flex: 0 0 auto; width: 9mm; height: 9mm; border-radius: 50%; background: var(--orange); color: #fff; font-weight: 800; display: flex; align-items: center; justify-content: center; font-size: 11pt; }
+  .etapa-cab h3 { margin: 0; }
+  .duas { display: grid; grid-template-columns: 1fr 1fr; gap: 4mm; }
+  .col { background: #fff; border: 1px solid var(--line); border-radius: 3mm; padding: 3mm 4mm; }
+  .col h4 { margin-top: 0; }
+  .col ul { margin-bottom: 0; }
+
+  figure { margin: 3mm 0 4mm; break-inside: avoid; }
+  figure img { width: 86%; margin: 0 auto; border: 1px solid var(--line); border-radius: 2.5mm; display: block; }
+  figure.media img { width: 70%; }
+  .duas figure img { width: 100%; }
+  figcaption { font-size: 8.8pt; color: var(--muted); margin-top: 1.5mm; text-align: center; }
+
+  /* Fluxo geral */
+  .fluxo { display: grid; grid-template-columns: repeat(3, 1fr); gap: 3mm; margin: 4mm 0; }
+  .passo { border: 1px solid var(--line); border-radius: 3mm; padding: 3mm; background: #fff; break-inside: avoid; position: relative; }
+  .passo .n { font-size: 8.5pt; font-weight: 800; color: var(--orange); letter-spacing: .05em; }
+  .passo .t { font-weight: 700; color: var(--navy); margin: .5mm 0 1mm; }
+  .passo .d { font-size: 9pt; color: var(--muted); line-height: 1.4; }
+  .passo.lector { border-top: 4px solid var(--navy-2); }
+  .passo.analisador { border-top: 4px solid var(--orange); }
+  .legenda { display: flex; gap: 6mm; font-size: 9pt; color: var(--muted); margin-bottom: 2mm; }
+  .legenda span::before { content: ""; display: inline-block; width: 8mm; height: 2.5mm; border-radius: 1mm; margin-right: 2mm; vertical-align: middle; }
+  .legenda .l1::before { background: var(--navy-2); }
+  .legenda .l2::before { background: var(--orange); }
+
+  /* Quem é quem */
+  .atores { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 2.5mm; margin: 2mm 0; }
+  .ator { border: 1px solid var(--line); border-radius: 3mm; padding: 2.5mm 3mm; break-inside: avoid; }
+  .ator .t { font-weight: 700; color: var(--navy); }
+  .ator .d { font-size: 8.8pt; color: var(--muted); line-height: 1.4; }
+
+  /* Tabelas */
+  table { width: 100%; border-collapse: collapse; margin: 2mm 0 4mm; font-size: 9.5pt; break-inside: avoid; }
+  th { text-align: left; background: var(--navy); color: #fff; font-weight: 700; padding: 2mm 2.5mm; }
+  td { padding: 2mm 2.5mm; border-bottom: 1px solid var(--line); vertical-align: top; }
+  tr { break-inside: avoid; }
+  tr:nth-child(even) td { background: #fafbfc; }
+  .pill { display: inline-block; padding: .3mm 2.2mm; border-radius: 99px; font-size: 8.5pt; font-weight: 700; white-space: nowrap; }
+  .p-verde { background: var(--green-soft); color: var(--green); border: 1px solid #abefc6; }
+  .p-amb { background: var(--amber-soft); color: var(--amber); border: 1px solid #fedf89; }
+  .p-verm { background: var(--red-soft); color: var(--red); border: 1px solid #fecdca; }
+  .p-cinza { background: #f2f4f7; color: #344054; border: 1px solid #e4e7ec; }
+  .p-azul { background: #eff4ff; color: #1d4ed8; border: 1px solid #c7d7fe; }
+
+  /* Linha do tempo de status */
+  .linha { display: flex; align-items: stretch; gap: 0; margin: 3mm 0 4mm; }
+  .linha div { flex: 1; text-align: center; padding: 2.5mm 1.5mm; font-size: 8.8pt; background: var(--bg-soft); border: 1px solid var(--line); border-right: 0; }
+  .linha div:last-child { border-right: 1px solid var(--line); }
+  .linha div b { display: block; color: var(--navy); font-size: 9.2pt; margin-bottom: .6mm; }
+  .linha div.fim { background: var(--green-soft); }
+
+  .fluxo-sec { margin-top: 9mm; }
+  .fluxo-sec h2 { break-after: avoid; }
+  .indice li { font-size: 9.6pt; }
+  .resumo li { margin-bottom: .7mm; }
+  .indice h3 { margin-top: 4mm; }
+  .glossario dt { font-weight: 700; color: var(--navy); margin-top: 2.5mm; }
+  .glossario dd { margin: .5mm 0 0 0; }
+  .faq h4 { margin-top: 4mm; }
+  .indice ol { padding-left: 6mm; columns: 2; column-gap: 8mm; }
+  .indice li { margin-bottom: 1.2mm; break-inside: avoid; }
+</style>
+</head>
+<body>
+
+<!-- ═════════════ CAPA ═════════════ -->
+<section class="capa">
+  <div>
+    <div class="marca">Lector · Documento explicativo</div>
+    <h1>Integração <span>Lector</span> × <br>Análise de Provas</h1>
+    <p class="sub">Como funciona, passo a passo, a prova de certificação monitorada: do clique do aluno na vitrine até a auditoria feita pelo administrador.</p>
+    <div class="fluxo-capa">
+      <div>Aluno faz a prova</div><div class="seta">→</div>
+      <div>Câmera, áudio e tela gravados</div><div class="seta">→</div>
+      <div>Analisador com IA</div><div class="seta">→</div>
+      <div>Auditoria no admin</div>
+    </div>
+  </div>
+  <div class="rodape">
+    <span>Curso de referência: <b>Certificação Fundamentals</b></span>
+    <span>Versão do protótipo · 14/10/2026</span>
+  </div>
+</section>
+
+<!-- ═════════════ ÍNDICE + RESUMO ═════════════ -->
+<section class="secao indice">
+  <h2>O que tem neste documento</h2>
+  <ol>
+    <li><b>Resumo rápido</b>: a integração em uma página.</li>
+    <li><b>Quem é quem</b>: as partes envolvidas.</li>
+    <li><b>O caminho completo</b>: visão geral das etapas.</li>
+    <li><b>Etapa por etapa do aluno</b>: o que ele vê e o que acontece por trás.</li>
+    <li><b>O que o analisador faz</b> com as gravações.</li>
+    <li><b>O que o administrador vê</b>: relatório, detalhes e auditoria.</li>
+    <li><b>Dados e privacidade</b>: o que é enviado e o que não é.</li>
+    <li><b>Tempo de envio</b>: por que demorava e o que mudou.</li>
+    <li><b>Limites atuais e pontos de atenção</b>.</li>
+    <li><b>Glossário</b> e <b>perguntas frequentes</b>.</li>
+  </ol>
+
+  <div class="caixa resumo" style="margin-top:5mm">
+    <span class="titulo">Resumo rápido</span>
+    <ul>
+      <li>A <b>Lector</b> é a plataforma onde o aluno encontra a certificação, se inscreve e faz a prova.</li>
+      <li>A <b>Análise de Provas</b> (nome técnico: “Lector · Análise multifaixa”) é um sistema separado que <b>assiste às gravações da prova com inteligência artificial</b> e aponta momentos suspeitos.</li>
+      <li>Antes da prova, o aluno <b>concorda com a gravação</b>, cadastra o rosto, testa câmera e microfone e <b>compartilha a tela</b>.</li>
+      <li>Durante a prova, a Lector grava <b>duas faixas</b>: a <b>câmera com o áudio</b> e a <b>tela</b>. A câmera do aluno fica visível no canto da tela.</li>
+      <li>Ao terminar, as gravações são <b>enviadas automaticamente</b> ao analisador. O aluno vê uma barra de progresso.</li>
+      <li>O analisador prepara os vídeos, a IA lê cada faixa e gera um <b>veredito</b> (ex.: “Sem indícios”, “Suspeita”) com uma lista de <b>alertas</b>.</li>
+      <li>No admin da Lector, em <b>Relatórios › Certificação › Análises de provas</b>, o administrador vê todas as análises e, em <b>“Revisar análise”</b>, <b>audita cada alerta</b> (Procede, Não procede, Inconclusivo), podendo assistir ao trecho do vídeo.</li>
+    </ul>
+  </div>
+
+  <h3>Quem é quem</h3>
+  <div class="atores">
+    <div class="ator"><div class="t">Aluno (candidato)</div><div class="d">Quem faz a prova de certificação. Precisa de computador com câmera e microfone e de um navegador que permita compartilhar a tela.</div></div>
+    <div class="ator"><div class="t">Gestor</div><div class="d">Aprova a inscrição do aluno na turma de certificação. Sem a aprovação, a prova não é liberada.</div></div>
+    <div class="ator"><div class="t">Plataforma Lector</div><div class="d">Mostra a vitrine, a inscrição e a prova; faz as checagens; grava câmera, áudio e tela; envia as gravações; mostra o relatório no admin.</div></div>
+    <div class="ator"><div class="t">Análise de Provas (analisador)</div><div class="d">Servidor separado que recebe as gravações, prepara os vídeos, usa IA para encontrar comportamentos suspeitos e guarda o resultado.</div></div>
+    <div class="ator"><div class="t">Administrador / auditor</div><div class="d">Pessoa que revisa as análises no admin da Lector e decide, alerta por alerta, se procede ou não.</div></div>
+    <div class="ator"><div class="t">Inteligência artificial</div><div class="d">Dois modelos trabalham juntos no analisador: um assiste ao vídeo inteiro e outro examina quadros (fotos) tirados do vídeo.</div></div>
+  </div>
+</section>
+
+<!-- ═════════════ CAMINHO COMPLETO ═════════════ -->
+<section class="secao">
+  <h2>O caminho completo</h2>
+  <p>Este é o trajeto de uma prova, do começo ao fim. As etapas em azul acontecem na Lector, e as em laranja acontecem no analisador.</p>
+  <div class="legenda"><span class="l1">Na plataforma Lector</span><span class="l2">No analisador (Análise de Provas)</span></div>
+  <div class="fluxo">
+    <div class="passo lector"><div class="n">ETAPA 1</div><div class="t">Encontrar a certificação</div><div class="d">Vitrine “Certificações”, com o curso Certificação Fundamentals.</div></div>
+    <div class="passo lector"><div class="n">ETAPA 2</div><div class="t">Inscrição e aprovação</div><div class="d">Turma única, que precisa da aprovação do gestor.</div></div>
+    <div class="passo lector"><div class="n">ETAPA 3</div><div class="t">Concordar e cadastrar o rosto</div><div class="d">O aluno aceita a gravação (LGPD) e tira uma foto do rosto.</div></div>
+    <div class="passo lector"><div class="n">ETAPA 4</div><div class="t">Checar câmera e microfone</div><div class="d">Resolução, rosto, iluminação e voz. Nada é gravado aqui.</div></div>
+    <div class="passo lector"><div class="n">ETAPA 5</div><div class="t">Compartilhar a tela</div><div class="d">Janela padrão do navegador. Sem compartilhar, a prova não começa.</div></div>
+    <div class="passo lector"><div class="n">ETAPA 6</div><div class="t">Prova gravada</div><div class="d">Câmera, áudio e tela são gravados, e a câmera aparece no canto.</div></div>
+    <div class="passo lector"><div class="n">ETAPA 7</div><div class="t">Envio automático</div><div class="d">Ao terminar, as gravações sobem com barra de progresso.</div></div>
+    <div class="passo analisador"><div class="n">ETAPA 8</div><div class="t">Análise com IA</div><div class="d">Prepara os vídeos, lê cada faixa e gera veredito, resumo e alertas.</div></div>
+    <div class="passo lector"><div class="n">ETAPA 9</div><div class="t">Relatório e auditoria</div><div class="d">O admin lista as análises e decide cada alerta.</div></div>
+  </div>
+
+  <div class="caixa info">
+    <span class="titulo">Como a Lector e o analisador “conversam”</span>
+    <p>Os dois sistemas se falam pela internet, por uma <b>API</b> (um “balcão de atendimento” entre sistemas). A Lector faz quatro tipos de pedido:</p>
+    <ul>
+      <li><b>Entregar uma prova</b>: envia as gravações (câmera e tela), o nome do aluno, o título e um <b>identificador</b> único da tentativa.</li>
+      <li><b>Listar e consultar análises</b>: busca a lista e os detalhes de cada análise para o relatório do admin.</li>
+      <li><b>Gravar a decisão da auditoria</b>: quando o administrador marca um alerta como “Procede”, por exemplo.</li>
+      <li><b>Assistir ao trecho</b>: busca o vídeo de uma faixa para tocar no momento do alerta.</li>
+    </ul>
+    <p class="small muted">A Lector nunca pede para apagar análises nem para refazer a análise com IA. Essas ações ficam só na interface do próprio analisador.</p>
+  </div>
+</section>
+
+<!-- ═════════════ ETAPAS DO ALUNO ═════════════ -->
+<section class="secao">
+  <h2>Etapa por etapa: a jornada do aluno</h2>
+
+  <div class="etapa">
+    <div class="etapa-cab"><div class="num">1</div><h3>Encontrar a certificação</h3></div>
+    <div class="duas">
+      <div class="col"><h4>O que o aluno vê</h4><ul><li>No menu <b>Explorar</b>, a categoria <b>Certificações</b> abre a “Vitrine Certificações”.</li><li>A vitrine tem um banner próprio e um carrossel com um único curso: <b>Certificação Fundamentals</b>.</li></ul></div>
+      <div class="col"><h4>O que acontece por trás</h4><ul><li>Nada é gravado nem enviado nesta etapa.</li><li>Ao clicar no curso, a Lector abre a página de inscrição desse curso.</li></ul></div>
+    </div>
+    <figure><img src="img/01-vitrine.jpg" alt=""><figcaption>Vitrine Certificações, com o banner novo.</figcaption></figure>
+  </div>
+
+  <div class="etapa">
+    <div class="etapa-cab"><div class="num">2</div><h3>Inscrição e aprovação do gestor</h3></div>
+    <div class="duas">
+      <div class="col"><h4>O que o aluno vê</h4><ul><li>Uma única turma: <b>“Turma única — com aprovação do gestor”</b>, gratuita e online.</li><li>O curso tem só dois conteúdos: a <b>Avaliação</b> e o <b>Certificado</b>.</li><li>Depois de “Fazer inscrição”, a inscrição fica <b>aguardando o gestor</b>.</li></ul></div>
+      <div class="col"><h4>O que acontece por trás</h4><ul><li>Enquanto o gestor não aprova, o aluno não acessa a prova.</li><li>Aprovada a inscrição, a avaliação fica disponível na hora.</li><li>Para ser aprovado na certificação, o aluno precisa de <b>60% ou mais</b> de aproveitamento.</li></ul></div>
+    </div>
+    <div class="caixa atencao"><span class="titulo">No protótipo</span>A aprovação do gestor é <b>simulada</b> por um botão de demonstração (“Simular aprovação do gestor”). Na versão final, ela virá do fluxo real de aprovação.</div>
+    <figure><img src="img/02-inscricao.jpg" alt=""><figcaption>Página de inscrição: turma única com aprovação do gestor, com Avaliação e Certificado.</figcaption></figure>
+  </div>
+
+  <div class="etapa">
+    <div class="etapa-cab"><div class="num">3</div><h3>Concordar com a gravação e cadastrar o rosto</h3></div>
+    <p>Quando o aluno clica em <b>Iniciar avaliação</b>, a prova ainda não começa. Antes abre a janela <b>“Cadastre seu rosto”</b>.</p>
+    <div class="duas">
+      <div class="col"><h4>O que o aluno vê</h4><ul><li>Um texto explicando que, <b>durante a prova, a câmera, o áudio do microfone e a tela serão gravados e enviados para análise</b>, conforme a LGPD.</li><li>Uma caixa para <b>concordar</b>. A câmera só liga depois disso.</li><li>Uma moldura para posicionar o rosto, o botão <b>Capturar</b> e depois <b>Cadastrar rosto</b>.</li><li>A janela “Validando seu cadastro” termina em <b>“Rosto cadastrado com sucesso”</b>.</li></ul></div>
+      <div class="col"><h4>O que acontece por trás</h4><ul><li>A foto fica <b>só na memória da página</b>. Ela não é enviada, não é gravada no computador e é descartada quando a janela fecha.</li><li>Se o aluno cancelar (botão, X ou tecla Esc), a prova não começa.</li></ul></div>
+    </div>
+    <div class="caixa atencao"><span class="titulo">No protótipo</span>A <b>validação do rosto é simulada</b>: a tela mostra “validando” por alguns segundos e confirma. Ainda não há comparação com uma base de rostos nem reconhecimento facial. O analisador também não faz reconhecimento de identidade.</div>
+    <div class="duas">
+      <figure><img src="img/03-cadastro-rosto.jpg" alt=""><figcaption>Concordância e captura do rosto (câmera de teste).</figcaption></figure>
+      <figure><img src="img/04-rosto-validado.jpg" alt=""><figcaption>Confirmação do cadastro.</figcaption></figure>
+    </div>
+  </div>
+
+  <div class="etapa">
+    <div class="etapa-cab"><div class="num">4</div><h3>Checagem de câmera e microfone</h3></div>
+    <p>A janela <b>“Checagem de dispositivos”</b> confirma que a câmera e o microfone estão bons para a prova. O botão <b>Continuar</b> só libera quando tudo passa.</p>
+    <table>
+      <tr><th style="width:32%">Verificação</th><th>Como funciona (em palavras simples)</th></tr>
+      <tr><td><b>Resolução mínima</b></td><td>A câmera precisa ter pelo menos <b>640 × 480</b> pixels.</td></tr>
+      <tr><td><b>Posicionamento da face</b></td><td>Um detector de rosto confere se há <b>exatamente um rosto</b>, centralizado e de tamanho adequado. Se o navegador não conseguir rodar o detector, aparece “não foi possível verificar” e a prova não fica bloqueada.</td></tr>
+      <tr><td><b>Verificação do ambiente</b></td><td>Mede o brilho da imagem algumas vezes por segundo e reprova se estiver <b>escuro demais</b> ou com <b>luz estourada</b>.</td></tr>
+      <tr><td><b>Microfone</b></td><td>O aluno fala <b>“Testando…”</b>. O medidor precisa passar do nível mínimo por pelo menos meio segundo, para ser fala de verdade e não um ruído isolado.</td></tr>
+    </table>
+    <p>O aluno pode trocar a câmera e o microfone na lista. A Lector <b>lembra a escolha</b> e usa os mesmos aparelhos na gravação da prova. <b>Nada é gravado nesta etapa</b>: a imagem e o som só passam ao vivo pela tela.</p>
+    <figure class="media"><img src="img/05-checagem.jpg" alt=""><figcaption>Checagem aprovada (câmera e microfone de teste).</figcaption></figure>
+  </div>
+
+  <div class="etapa">
+    <div class="etapa-cab"><div class="num">5</div><h3>Compartilhamento de tela</h3></div>
+    <div class="duas">
+      <div class="col"><h4>O que o aluno vê</h4><ul><li>Ao clicar em <b>Continuar</b>, o navegador abre a <b>janela padrão de compartilhamento</b>. A Lector não usa janela própria.</li><li>O aluno escolhe o que compartilhar e confirma.</li></ul></div>
+      <div class="col"><h4>O que acontece por trás</h4><ul><li>Se o aluno <b>recusar</b>, aparece “Compartilhe sua tela para iniciar a prova.” e a prova não começa.</li><li>O compartilhamento vale para aquela tentativa. Se o aluno refizer a prova, o navegador pede de novo.</li><li>Em navegadores que não permitem compartilhar a tela (como a maioria dos celulares), a prova segue <b>só com a câmera</b>.</li></ul></div>
+    </div>
+  </div>
+
+  <div class="etapa">
+    <div class="etapa-cab"><div class="num">6</div><h3>A prova, com gravação</h3></div>
+    <p>A prova começa e, ao mesmo tempo, a Lector começa a gravar <b>duas faixas</b>:</p>
+    <table>
+      <tr><th style="width:18%">Faixa</th><th>O que grava</th><th style="width:34%">Qualidade</th></tr>
+      <tr><td><b>Câmera</b></td><td>A imagem da câmera e o <b>áudio do microfone</b> escolhidos na checagem.</td><td>640 × 480, até 15 quadros por segundo</td></tr>
+      <tr><td><b>Tela</b></td><td>O que o aluno compartilhou (a tela inteira, uma janela ou uma aba).</td><td>Resolução da tela, até 10 quadros por segundo</td></tr>
+    </table>
+    <ul>
+      <li>A <b>câmera do aluno aparece no canto inferior direito</b>, espelhada como num espelho. Ela não bloqueia cliques e some quando a prova termina.</li>
+      <li>Não existe um aviso de “gravando” durante a prova. O aluno já foi informado e concordou na etapa 3.</li>
+      <li>Se o aluno tentar <b>fechar a página</b> durante a gravação ou o envio, o navegador pergunta se quer mesmo sair.</li>
+      <li>As gravações são feitas em <b>MP4</b> (o formato de vídeo mais comum), o que deixa o envio bem mais rápido. Veja a seção “Tempo de envio”.</li>
+    </ul>
+    <figure><img src="img/06-prova.jpg" alt=""><figcaption>Prova em andamento, com a câmera do aluno no canto (câmera de teste).</figcaption></figure>
+  </div>
+
+  <div class="etapa">
+    <div class="etapa-cab"><div class="num">7</div><h3>Fim da prova e envio automático</h3></div>
+    <p>Quando o aluno clica em <b>Enviar respostas</b>, aparece o resultado (aproveitamento e se foi aprovado). <b>Ao mesmo tempo</b>, a Lector encerra a gravação e envia as duas faixas ao analisador, sem o aluno precisar fazer nada.</p>
+    <p>Um aviso no canto da tela mostra o andamento:</p>
+    <table>
+      <tr><th style="width:38%">Mensagem</th><th>O que significa</th></tr>
+      <tr><td><span class="pill p-azul">Enviando gravações para análise… 45%</span></td><td>Os vídeos estão subindo. A barra mostra quanto já foi.</td></tr>
+      <tr><td><span class="pill p-azul">Gravações enviadas. Aguardando o analisador…</span></td><td>Tudo subiu, e o analisador está guardando os arquivos para confirmar.</td></tr>
+      <tr><td><span class="pill p-verde">Gravações enviadas para análise.</span></td><td>O analisador confirmou o recebimento. Pronto.</td></tr>
+      <tr><td><span class="pill p-amb">Conferindo se as gravações chegaram…</span></td><td>Houve um problema na resposta. A Lector pergunta ao analisador se a prova já chegou antes de concluir que falhou.</td></tr>
+      <tr><td><span class="pill p-verm">Não foi possível enviar as gravações.</span></td><td>Falhou de verdade (sem internet, servidor fora do ar etc.). Aparece o botão <b>Tentar novamente</b>.</td></tr>
+    </table>
+    <div class="caixa dica"><span class="titulo">Sem provas duplicadas</span>Cada tentativa recebe um <b>identificador</b> único, baseado no horário em que a prova começou. Se a internet cair no meio da resposta e o aluno clicar em “Tentar novamente”, a Lector primeiro procura esse identificador no analisador. Se a prova já chegou, ela só confirma, <b>sem enviar de novo</b>. Assim a mesma prova não vira duas análises.</div>
+    <figure><img src="img/07-resultado-envio.jpg" alt=""><figcaption>Resultado da prova e o aviso “Gravações enviadas para análise.” no canto.</figcaption></figure>
+    <h4>E se o aluno refizer a prova?</h4>
+    <p>Em <b>Responder novamente</b>, a Lector repete o cadastro do rosto, a checagem e o pedido de compartilhamento de tela. <b>Cada tentativa é gravada e enviada separadamente</b>, e vira uma análise própria no analisador.</p>
+  </div>
+</section>
+
+<!-- ═════════════ ANALISADOR ═════════════ -->
+<section class="secao">
+  <h2>O que o analisador faz com as gravações</h2>
+  <p>O analisador (“Lector · Análise multifaixa”) trata cada vídeo como uma <b>faixa</b> com um papel: <b>câmera</b> ou <b>tela</b>. A grande vantagem é a <b>linha do tempo compartilhada</b>, que mostra o que a câmera mostrava no mesmo segundo em que a tela trocou de aba, por exemplo.</p>
+
+  <h3>As fases de uma análise</h3>
+  <div class="linha">
+    <div><b>Recebendo</b>os vídeos estão chegando</div>
+    <div><b>Envio concluído</b>tudo chegou</div>
+    <div><b>Medindo</b>confere duração, tamanho e áudio</div>
+    <div><b>Analisando</b>a IA lê cada faixa</div>
+    <div class="fim"><b>Concluída</b>resultado pronto</div>
+  </div>
+  <p class="small muted">Se algo der errado, a análise termina como <b>Falhou</b>, com a mensagem de erro.</p>
+
+  <h3>Passo a passo, em linguagem simples</h3>
+  <ol>
+    <li><b>Prepara os vídeos.</b> Deixa cada gravação pronta para tocar no navegador. Vídeos em MP4 (como os que a Lector envia agora) são só copiados. Outros formatos precisam ser convertidos, o que demora.</li>
+    <li><b>Confere o papel de cada faixa.</b> Verifica se o vídeo marcado como “câmera” é mesmo uma câmera, e o de “tela” é mesmo uma tela.</li>
+    <li><b>Procura uma câmera dentro da tela.</b> Se a gravação da tela mostra a imagem da câmera num canto, o analisador pode recortar esse pedaço e tratá-lo como mais uma faixa (“Webcam PiP”).</li>
+    <li><b>A IA lê cada faixa.</b> Dois modelos trabalham juntos: um <b>assiste ao vídeo inteiro</b> e outro <b>examina quadros</b> (fotos) tirados do vídeo. Cada faixa é lida com instruções próprias do seu papel: na câmera, olhar desviado ou outra pessoa; na tela, troca de aba ou conteúdo fora da prova.</li>
+    <li><b>Junta os resultados.</b> Os alertas dos dois modelos são combinados, e o <b>veredito final é o mais severo</b> entre eles. Também é gerado um <b>resumo</b> em texto.</li>
+  </ol>
+
+  <h3>O resultado de uma análise</h3>
+  <table>
+    <tr><th style="width:26%">Item</th><th>O que é</th></tr>
+    <tr><td><b>Veredito</b></td><td>A conclusão geral: <span class="pill p-verde">Sem indícios</span> <span class="pill p-amb">Revisar</span> <span class="pill p-verm">Suspeita</span> <span class="pill p-cinza">Inconclusiva</span></td></tr>
+    <tr><td><b>Resumo</b></td><td>Um texto da IA explicando o que viu em cada faixa.</td></tr>
+    <tr><td><b>Alertas</b></td><td>Cada momento suspeito, com: <b>tipo</b> (ex.: “Possível comunicação”, “Troca de aba”), <b>momento</b> na prova (ex.: 00:17), <b>faixa</b> (Câmera ou Tela), <b>gravidade</b> (Alta, Média, Baixa), <b>o que foi visto</b>, <b>por que é suspeito</b> e uma <b>miniatura</b> (foto do momento).</td></tr>
+  </table>
+  <div class="caixa info"><span class="titulo">Quanto tempo leva?</span>Depois que a prova chega, a análise com IA costuma levar de <b>alguns minutos</b> a mais, conforme a duração da prova e o movimento do servidor. Por exemplo, em provas de teste de 1 a 4 minutos, o resultado ficou pronto entre 2 e 17 minutos depois do recebimento. O aluno <b>não precisa esperar</b>: depois da confirmação do envio, ele pode sair.</div>
+</section>
+
+<!-- ═════════════ ADMIN ═════════════ -->
+<section class="fluxo-sec">
+  <h2>O que o administrador vê</h2>
+  <p>No painel administrativo da Lector, em <b>Relatórios › Certificação › Análises de provas</b>.</p>
+
+  <h3>O relatório</h3>
+  <ul>
+    <li><b>Filtros</b> por período, busca (nome, prova ou identificador) e status.</li>
+    <li><b>Tabela</b> com <b>Nome do usuário, Data e hora, Prova, Status</b> e o botão <b>Revisar análise</b>. Dá para ordenar pelas colunas.</li>
+    <li><b>Atualizar</b> busca a lista de novo no analisador e mostra a hora da última atualização.</li>
+    <li><b>Exportar</b> em CSV, XLS, PDF/impressão ou copiar. A exportação traz mais colunas do que a tela (veredito, alertas, identificador, resumo, link).</li>
+  </ul>
+  <figure><img src="img/08-relatorio.jpg" alt=""><figcaption>Relatório “Análises de provas” com dados reais do analisador.</figcaption></figure>
+
+  <h3>Detalhes (clique na linha)</h3>
+  <p>Clicar em uma linha abre os <b>Detalhes da análise</b>: status, veredito, origem, identificador, datas, o resumo da IA, as faixas recebidas (duração, áudio, tamanho) e os alertas agrupados por tipo e gravidade.</p>
+  <figure class="media"><img src="img/09-detalhes.jpg" alt=""><figcaption>Janela de detalhes de uma análise.</figcaption></figure>
+</section>
+
+<section class="fluxo-sec">
+  <h3>A auditoria (botão “Revisar análise”)</h3>
+  <p>A IA <b>aponta</b>, mas quem <b>decide</b> é uma pessoa. A janela <b>“Análise de Provas”</b> mostra no topo o <b>Aluno</b>, o <b>Treinamento</b>, a <b>Turma</b> e o <b>Status de auditoria</b>. Abaixo vem a lista de alertas.</p>
+  <figure><img src="img/10-auditoria.jpg" alt=""><figcaption>Auditoria: cada alerta com miniatura, momento, faixa, gravidade, motivo e a ação escolhida (dados de teste).</figcaption></figure>
+  <h4>Como auditar um alerta</h4>
+  <ol>
+    <li>Leia o <b>motivo</b> (o que foi visto) e o <b>“Por quê”</b> (por que é suspeito).</li>
+    <li>Se quiser ver, <b>clique na miniatura</b>. O vídeo daquela faixa abre e começa <b>no momento do alerta</b>.</li>
+    <li>Escolha a <b>Ação</b>:
+      <span class="pill p-cinza">Pendente</span>
+      <span class="pill p-verm">✓ Procede</span>
+      <span class="pill p-verde">✗ Não procede</span>
+      <span class="pill p-amb">Inconclusivo</span>.
+      A decisão é <b>gravada na hora</b> no analisador. Se der erro, a escolha volta ao valor anterior e aparece um aviso na linha.</li>
+  </ol>
+  <figure class="media"><img src="img/11-auditoria-video.jpg" alt=""><figcaption>Vídeo da faixa tocando a partir do momento do alerta (vídeo de teste).</figcaption></figure>
+  <table>
+    <tr><th style="width:30%">Status de auditoria</th><th>Quando aparece</th></tr>
+    <tr><td><span class="pill p-amb">Aguardando auditoria</span></td><td>Ainda há alertas como “Pendente”.</td></tr>
+    <tr><td><span class="pill p-verde">Auditada</span></td><td>Todos os alertas já têm decisão.</td></tr>
+    <tr><td><span class="pill p-cinza">Sem alertas</span></td><td>A IA não encontrou nada para revisar.</td></tr>
+    <tr><td><span class="pill p-azul">Em análise</span></td><td>O analisador ainda está trabalhando.</td></tr>
+    <tr><td><span class="pill p-verm">Falhou</span></td><td>A análise deu erro no analisador.</td></tr>
+  </table>
+  <p>O rodapé mostra quantos alertas já foram auditados (ex.: “2 de 6 alertas auditados”), um link para abrir a mesma análise no analisador e o botão Fechar. Ao fechar, o relatório se atualiza com as decisões.</p>
+  <div class="caixa dica"><span class="titulo">Auditar não gasta IA</span>Gravar uma decisão só guarda “Procede”, “Não procede” etc. no analisador. <b>Não refaz a análise e não consome créditos de IA.</b></div>
+</section>
+
+<!-- ═════════════ PRIVACIDADE ═════════════ -->
+<section class="fluxo-sec">
+  <div style="break-inside:avoid">
+  <h2>Dados e privacidade</h2>
+  <table>
+    <tr><th style="width:50%">É enviado ao analisador</th><th>Não é enviado</th></tr>
+    <tr>
+      <td><ul style="margin:0"><li>Vídeo da <b>câmera com áudio</b> da prova</li><li>Vídeo da <b>tela</b> compartilhada</li><li><b>Nome</b> do aluno</li><li><b>Título</b> da prova, com data e hora</li><li><b>Identificador</b> da tentativa</li></ul></td>
+      <td><ul style="margin:0"><li>A <b>foto do cadastro facial</b> (fica só na memória da página e é descartada)</li><li>Imagem e som da <b>checagem de dispositivos</b> (não são gravados)</li><li>As <b>respostas</b> da prova e a nota</li></ul></td>
+    </tr>
+  </table>
+  </div>
+  <ul>
+    <li><b>Consentimento:</b> antes de qualquer gravação, o aluno lê e marca a concordância com a gravação da câmera, do áudio e da tela, conforme a LGPD. Sem isso, a câmera nem liga.</li>
+    <li><b>Onde ficam os vídeos:</b> no servidor do analisador, junto com o resultado da análise.</li>
+    <li><b>Quem vê:</b> os administradores, pelo relatório e pela auditoria no admin da Lector, e quem tem acesso à interface do analisador.</li>
+  </ul>
+  <div class="caixa atencao"><span class="titulo">Ponto de atenção para produção</span>Neste ambiente de demonstração, a API do analisador <b>não exige login</b> (decisão do ambiente atual). Antes de usar com alunos reais, vale definir quem pode consultar, auditar e ver os vídeos.</div>
+</section>
+
+<!-- ═════════════ TEMPO DE ENVIO ═════════════ -->
+<section class="fluxo-sec">
+  <h2>Tempo de envio: por que demorava e o que mudou</h2>
+  <h3>O que estava acontecendo</h3>
+  <p>O analisador só confirma o recebimento <b>depois de preparar os vídeos</b>. Antes, a Lector gravava em <b>WebM</b>, um formato que o analisador precisa <b>converter quadro a quadro</b> para MP4. Numa prova real de cerca de <b>4 minutos</b>, a análise só foi criada uns <b>18 minutos depois</b> do fim da prova. Esse tempo inclui o envio e a conversão.</p>
+  <h3>O que mudou</h3>
+  <ul>
+    <li>A Lector passou a gravar direto em <b>MP4 (H.264 + AAC)</b>, o formato que o analisador <b>só copia</b>, sem converter. No teste com os mesmos comandos do analisador, a preparação caiu de conversão completa para <b>cerca de 0,04 segundo</b>.</li>
+    <li>As gravações ficaram <b>mais leves</b>: a câmera em 640 × 480 a 15 quadros por segundo e a tela a 10 quadros por segundo, que é mais do que a IA precisa.</li>
+    <li>O aviso agora diferencia <b>“enviando”</b> de <b>“aguardando o analisador”</b>, para o aluno não achar que travou em 99%.</li>
+  </ul>
+  <table>
+    <tr><th style="width:40%">Navegador</th><th>Formato gravado</th><th>Preparação no analisador</th></tr>
+    <tr><td>Google Chrome, Microsoft Edge</td><td>MP4</td><td><span class="pill p-verde">Rápida (só cópia)</span></td></tr>
+    <tr><td>Safari</td><td>MP4</td><td><span class="pill p-verde">Rápida (só cópia)</span></td></tr>
+    <tr><td>Firefox</td><td>WebM</td><td><span class="pill p-amb">Lenta (conversão)</span></td></tr>
+  </table>
+  <div class="caixa info"><span class="titulo">Regra prática</span>Cada minuto de prova gera cerca de <b>10 MB</b> de gravação (câmera e tela juntas). O tempo de envio depende principalmente da <b>internet de upload do aluno</b>. Com 10 Mbps de upload, 1 minuto de prova sobe em cerca de 8 segundos, e uma prova de 30 minutos em cerca de 4 minutos.</div>
+  <p class="small muted">Testado no Chrome. Edge (mesma base do Chrome) e Safari devem se comportar igual, mas ainda não foram testados. O ganho real ainda precisa ser confirmado numa prova de verdade com o formato novo.</p>
+</section>
+
+<!-- ═════════════ LIMITES ═════════════ -->
+<section class="fluxo-sec">
+  <h2>Limites atuais e pontos de atenção</h2>
+  <table>
+    <tr><th style="width:34%">Ponto</th><th>Situação</th></tr>
+    <tr><td><b>Validação do rosto</b></td><td>Simulada no protótipo: ainda não compara o rosto com uma base.</td></tr>
+    <tr><td><b>Aprovação do gestor</b></td><td>Simulada por um botão de demonstração.</td></tr>
+    <tr><td><b>Câmera no canto × analisador</b></td><td>Como a câmera aparece no canto, ela também aparece na gravação da tela. O analisador pode detectar isso e criar uma faixa extra (“Webcam PiP”), o que gera alertas repetidos da câmera, mais custo de IA e mais tempo. Sugestão: ajustar o analisador para pular essa detecção quando já existe uma faixa de câmera própria.</td></tr>
+    <tr><td><b>Celular</b></td><td>A maioria não permite compartilhar a tela. Nesses casos, a prova é gravada só com a câmera.</td></tr>
+    <tr><td><b>Firefox</b></td><td>Grava em WebM, então a preparação no analisador continua lenta.</td></tr>
+    <tr><td><b>Link “Abrir análise (demonstração)”</b></td><td>Aparece para o aluno no aviso de envio. Em produção, o aluno não deveria ver a análise.</td></tr>
+    <tr><td><b>Login na API do analisador</b></td><td>Não exigido neste ambiente. Veja “Dados e privacidade”.</td></tr>
+    <tr><td><b>Provas muito longas</b></td><td>Não há limite de tamanho conhecido no envio. Ainda não testamos uma prova longa (30 min ou mais) com o formato novo.</td></tr>
+  </table>
+</section>
+
+<!-- ═════════════ GLOSSÁRIO + FAQ ═════════════ -->
+<section class="fluxo-sec">
+  <h2>Glossário</h2>
+  <dl class="glossario">
+    <dt>Análise</dt><dd>O pacote de uma tentativa de prova no analisador: as faixas, o veredito, o resumo e os alertas.</dd>
+    <dt>Faixa</dt><dd>Cada vídeo da prova. Aqui são duas: <b>câmera</b> (com áudio) e <b>tela</b>.</dd>
+    <dt>Alerta</dt><dd>Um momento que a IA considerou suspeito, com tipo, horário, gravidade, motivo e miniatura.</dd>
+    <dt>Veredito</dt><dd>A conclusão geral da IA: Sem indícios, Revisar, Suspeita ou Inconclusiva.</dd>
+    <dt>Auditoria</dt><dd>A revisão humana, alerta por alerta: Procede, Não procede ou Inconclusivo.</dd>
+    <dt>Identificador</dt><dd>Código único da tentativa (ex.: <code>cert1-0-1791975896445</code>). Evita que a mesma prova vire duas análises.</dd>
+    <dt>API</dt><dd>O “balcão” por onde a Lector e o analisador trocam informações pela internet.</dd>
+    <dt>MP4 / WebM</dt><dd>Formatos de vídeo. O MP4 já chega pronto no analisador; o WebM precisa ser convertido.</dd>
+    <dt>PiP (picture-in-picture)</dt><dd>Uma imagem pequena dentro de outra, como a câmera no canto da tela.</dd>
+    <dt>LGPD</dt><dd>Lei Geral de Proteção de Dados, que exige informar e pedir concordância para usar dados pessoais como imagem e voz.</dd>
+  </dl>
+
+  <h2 style="margin-top:8mm">Perguntas frequentes</h2>
+  <div class="faq">
+    <h4>O aluno sabe que está sendo gravado?</h4>
+    <p>Sim. Antes de começar, ele lê e concorda com a gravação da câmera, do áudio e da tela. Durante a prova, a própria câmera aparece no canto da tela.</p>
+    <h4>A foto do rosto vai para o analisador?</h4>
+    <p>Não. Ela fica só na página durante o cadastro e é descartada. O que vai para análise são os vídeos da prova.</p>
+    <h4>E se a internet cair durante o envio?</h4>
+    <p>Aparece “Não foi possível enviar as gravações” com o botão “Tentar novamente”. Antes de reenviar, a Lector confere se a prova já chegou, então não há duplicidade. É importante não fechar a página antes de terminar.</p>
+    <h4>E se o aluno parar de compartilhar a tela no meio da prova?</h4>
+    <p>A gravação da tela para naquele ponto, e a câmera continua sendo gravada. O que foi gravado até ali é enviado normalmente.</p>
+    <h4>O aluno precisa esperar a análise ficar pronta?</h4>
+    <p>Não. Basta esperar a mensagem “Gravações enviadas para análise.”. A análise com IA continua no servidor.</p>
+    <h4>A decisão da auditoria muda a nota do aluno?</h4>
+    <p>Hoje, não. A auditoria fica registrada no analisador e no relatório. Ligar a decisão à nota ou ao certificado seria um próximo passo.</p>
+    <h4>Posso ver a análise completa fora da Lector?</h4>
+    <p>Sim. Na auditoria, o link “Abrir no analisador ↗” abre a mesma análise na interface do analisador, com todas as faixas tocando juntas.</p>
+  </div>
+</section>
+
+</body>
+</html>

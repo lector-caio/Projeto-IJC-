@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 300" width="100%" height="100%">
+  <defs>
+    <linearGradient id="pbGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#334155"/>
+      <stop offset="100%" stop-color="#0f172a"/>
+    </linearGradient>
+    <filter id="pbShadow" x="-10%" y="-10%" width="120%" height="130%">
+      <feDropShadow dx="0" dy="12" stdDeviation="10" flood-color="#0f172a" flood-opacity="0.2"/>
+    </filter>
+  </defs>
+  <rect width="300" height="300" rx="20" fill="#f8fafc"/>
+  <g filter="url(#pbShadow)">
+    <rect x="95" y="60" width="110" height="180" rx="18" fill="url(#pbGrad)"/>
+    <!-- Display digital de bateria -->
+    <rect x="115" y="85" width="70" height="28" rx="6" fill="#020617"/>
+    <text x="150" y="104" text-anchor="middle" font-family="monospace" font-weight="700" font-size="14" fill="#22c55e">100%</text>
+    <!-- Logo Lector -->
+    <text x="150" y="170" text-anchor="middle" font-family="system-ui, sans-serif" font-weight="700" font-size="12" fill="#94a3b8" letter-spacing="1.5">LECTOR</text>
+    <text x="150" y="185" text-anchor="middle" font-family="system-ui, sans-serif" font-weight="500" font-size="9" fill="#64748b">10.000 mAh Fast</text>
+    <!-- Portas topo -->
+    <rect x="115" y="60" width="20" height="5" rx="2" fill="#475569"/>
+    <rect x="145" y="60" width="10" height="5" rx="2" fill="#ff7a1a"/>
+    <rect x="165" y="60" width="20" height="5" rx="2" fill="#475569"/>
+  </g>
+</svg>

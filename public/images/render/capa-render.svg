@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675">
+  <defs>
+    <pattern id="g" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0V24" fill="none" stroke="#2A1FFF" stroke-opacity=".08"/></pattern>
+    <pattern id="G" width="120" height="120" patternUnits="userSpaceOnUse"><path d="M120 0H0V120" fill="none" stroke="#2A1FFF" stroke-opacity=".16"/></pattern>
+    <linearGradient id="u" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#2A1FFF"/><stop offset=".6" stop-color="#8A7CFF"/><stop offset="1" stop-color="#FFB199"/></linearGradient>
+  </defs>
+  <rect width="1200" height="675" fill="#EEEFF3"/><rect width="1200" height="675" fill="url(#g)"/><rect width="1200" height="675" fill="url(#G)"/>
+  <g transform="translate(830 340) rotate(-38) skewX(10)">
+    <rect x="-170" y="-110" width="340" height="230" rx="16" fill="#fff" stroke="#9EA2BD" stroke-width="3" stroke-dasharray="10 8" transform="translate(-60 60)"/>
+    <rect x="-170" y="-110" width="340" height="230" rx="16" fill="#2A1FFF" fill-opacity=".08" stroke="#2A1FFF" stroke-opacity=".5" stroke-width="3" transform="translate(-20 20)"/>
+    <rect x="-170" y="-110" width="340" height="230" rx="16" fill="#fff" stroke="#0E0F1A" stroke-width="2" transform="translate(20 -20)"/>
+    <rect x="-150" y="-60" width="300" height="120" rx="12" fill="url(#u)" transform="translate(20 -20)"/>
+    <circle cx="150" cy="-110" r="26" fill="#FF5A36" transform="translate(20 -20)"/>
+  </g>
+  <text x="80" y="370" font-family="Bricolage Grotesque, Arial Black, sans-serif" font-weight="800" font-size="190" letter-spacing="-12" fill="#0E0F1A">RENDER<tspan fill="#2A1FFF">/</tspan></text>
+  <rect x="72" y="214" width="660" height="180" fill="none" stroke="#2A1FFF" stroke-width="3"/>
+  <text x="84" y="450" font-family="JetBrains Mono, monospace" font-size="26" fill="#4A4D63">trilha/front-end · build passing</text>
+</svg>

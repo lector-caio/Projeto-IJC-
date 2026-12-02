@@ -1,0 +1,749 @@
+/* ================================================================
+   Livia Chat Widget (Bate-Papo Comercial & Consultivo) + Tour Styles
+   ================================================================ */
+
+/* ── FAB (Floating Action Button - Chat / Suporte) ───────────── */
+
+.livia-fab {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  z-index: 99990;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 58px;
+  height: 58px;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  cursor: pointer;
+  color: #fff;
+  background: linear-gradient(135deg, #FF8A24 0%, #FF7A1A 50%, #F2680D 100%);
+  box-shadow: 0 8px 24px rgba(246, 107, 10, 0.42);
+  transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1),
+              box-shadow 0.25s ease;
+  animation: livia-fab-pulse 3s ease-in-out infinite;
+}
+
+.livia-fab:hover {
+  transform: translateY(-3px) scale(1.08);
+  box-shadow: 0 12px 32px rgba(246, 107, 10, 0.52), 0 0 0 6px rgba(255, 122, 26, 0.15);
+}
+
+.livia-fab:active {
+  transform: translateY(-1px) scale(0.96);
+}
+
+.livia-fab svg {
+  flex-shrink: 0;
+  width: 26px;
+  height: 26px;
+}
+
+/* Online dot indicator on the FAB */
+.livia-fab-badge {
+  position: absolute;
+  top: 2px;
+  right: 2px;
+  width: 14px;
+  height: 14px;
+  background: #10b981;
+  border: 2.5px solid #fff;
+  border-radius: 50%;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+}
+
+@keyframes livia-fab-pulse {
+  0%, 100% { box-shadow: 0 8px 24px rgba(246,107,10,0.42), 0 0 0 0 rgba(255,122,26,0); }
+  50% { box-shadow: 0 8px 24px rgba(246,107,10,0.42), 0 0 0 8px rgba(255,122,26,0.15); }
+}
+
+
+/* ── Modal Backdrop ──────────────────────────────────────────── */
+
+.livia-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 99995;
+  background: rgba(0, 16, 38, 0.4);
+  backdrop-filter: blur(3px);
+  animation: livia-fade-in 0.2s ease;
+}
+
+@keyframes livia-fade-in {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+
+/* ── Chat Container (Modern Bate-Papo Window) ─────────────────── */
+
+.livia-chat-container {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  z-index: 99996;
+  width: 400px;
+  max-width: calc(100vw - 32px);
+  height: 600px;
+  max-height: calc(100vh - 48px);
+  background: #FFFFFF;
+  border-radius: 24px;
+  overflow: hidden;
+  box-shadow: 0 24px 70px rgba(0, 16, 38, 0.35),
+              0 0 0 1px rgba(0, 16, 38, 0.08);
+  font-family: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
+  display: flex;
+  flex-direction: column;
+  animation: livia-slide-up 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@keyframes livia-slide-up {
+  from { opacity: 0; transform: translateY(24px) scale(0.95); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+/* Chat Header */
+.livia-chat-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 18px;
+  background: linear-gradient(135deg, #001A3D 0%, #002B66 100%);
+  color: #fff;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+/* Messages Area */
+.livia-chat-messages {
+  flex: 1;
+  overflow-y: auto;
+  padding: 16px;
+  background: #F8FAFC;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  scroll-behavior: smooth;
+}
+
+.livia-chat-messages::-webkit-scrollbar {
+  width: 5px;
+}
+.livia-chat-messages::-webkit-scrollbar-thumb {
+  background: #CBD5E1;
+  border-radius: 4px;
+}
+
+/* Message Rows */
+.livia-msg-row {
+  display: flex;
+  gap: 10px;
+  align-items: flex-end;
+  max-width: 100%;
+}
+
+.livia-msg-row.user-row {
+  justify-content: flex-end;
+}
+
+.livia-msg-avatar {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #FF8A24, #FF7A1A);
+  color: white;
+  font-weight: 800;
+  font-size: 11px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  box-shadow: 0 2px 6px rgba(255, 122, 26, 0.3);
+}
+
+.livia-msg-bubble-wrapper {
+  display: flex;
+  flex-direction: column;
+  max-width: 85%;
+}
+
+.user-row .livia-msg-bubble-wrapper {
+  align-items: flex-end;
+}
+
+.livia-msg-bubble {
+  padding: 12px 15px;
+  border-radius: 18px;
+  font-size: 13.5px;
+  line-height: 1.55;
+  box-shadow: 0 2px 8px rgba(0, 16, 38, 0.05);
+}
+
+.livia-bubble {
+  background: #FFFFFF;
+  color: #1E293B;
+  border: 1px solid #E2E8F0;
+  border-bottom-left-radius: 4px;
+}
+
+.livia-bubble strong {
+  font-weight: 700;
+  color: #0F172A;
+}
+
+.livia-bubble em {
+  font-style: italic;
+  color: #0284C7;
+}
+
+.user-bubble {
+  background: linear-gradient(135deg, #FF8A24 0%, #FF7A1A 100%);
+  color: #FFFFFF;
+  border-bottom-right-radius: 4px;
+  box-shadow: 0 4px 12px rgba(255, 122, 26, 0.25);
+}
+
+.user-bubble strong {
+  font-weight: 800;
+  color: #FFFFFF;
+}
+
+.livia-msg-time {
+  font-size: 10.5px;
+  color: #94A3B8;
+  margin-top: 4px;
+  padding: 0 4px;
+}
+
+/* Quick Suggestion Pills */
+.livia-options-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+/*
+  Botão de resposta rápida. Três peças em grade: ícone (o emoji do rótulo),
+  texto e seta — assim os textos alinham entre si em vez de dançarem conforme
+  a largura do emoji.
+*/
+.livia-option-pill {
+  display: grid;
+  grid-template-columns: 26px 1fr 16px;
+  align-items: center;
+  gap: 9px;
+  width: 100%;
+  min-height: 44px; /* alvo de toque confortável no celular */
+  padding: 9px 12px;
+  border-radius: 14px;
+  border: 1px solid #DDE5F0;
+  background: #FFFFFF;
+  color: #0F2D6B;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.35;
+  text-align: left;
+  cursor: pointer;
+  box-shadow: 0 1px 2px rgba(0, 16, 38, 0.05);
+  transition: border-color 0.18s ease, box-shadow 0.18s ease,
+              background 0.18s ease, transform 0.18s ease;
+  animation: livia-option-in 0.32s cubic-bezier(0.34, 1.3, 0.64, 1) both;
+}
+
+.livia-option-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 9px;
+  background: #F1F5FB;
+  font-size: 13px;
+  line-height: 1;
+  color: #7C93B8;
+  transition: background 0.18s ease, color 0.18s ease;
+}
+
+.livia-option-icon svg {
+  width: 15px;
+  height: 15px;
+}
+
+.livia-option-text {
+  min-width: 0;
+}
+
+.livia-option-chevron {
+  width: 16px;
+  height: 16px;
+  color: #94A3B8;
+  opacity: 0.5;
+  transition: opacity 0.18s ease, transform 0.18s ease, color 0.18s ease;
+}
+
+.livia-option-pill:hover {
+  border-color: #FFC48A;
+  background: #FFF9F3;
+  box-shadow: 0 4px 12px rgba(0, 16, 38, 0.08);
+  transform: translateY(-1px);
+}
+
+.livia-option-pill:hover .livia-option-icon {
+  background: #FFEBD8;
+}
+
+.livia-option-pill:hover .livia-option-chevron {
+  color: #F2680D;
+  opacity: 1;
+  transform: translateX(2px);
+}
+
+.livia-option-pill:active {
+  transform: translateY(0);
+  box-shadow: 0 1px 2px rgba(0, 16, 38, 0.06);
+}
+
+.livia-option-pill:focus-visible {
+  outline: 2px solid #F2680D;
+  outline-offset: 2px;
+}
+
+/* Ação principal do grupo (agendar / falar com consultor): a única em laranja. */
+.livia-option-pill.is-primary {
+  border-color: transparent;
+  background: linear-gradient(135deg, #FF8A24 0%, #FF7A1A 55%, #F2680D 100%);
+  color: #FFFFFF;
+  font-weight: 700;
+  box-shadow: 0 4px 14px rgba(246, 107, 10, 0.32);
+}
+
+.livia-option-pill.is-primary .livia-option-icon {
+  background: rgba(255, 255, 255, 0.22);
+}
+
+.livia-option-pill.is-primary .livia-option-icon {
+  color: #FFFFFF;
+}
+
+.livia-option-pill.is-primary .livia-option-chevron {
+  color: #FFFFFF;
+  opacity: 0.85;
+}
+
+.livia-option-pill.is-primary:hover {
+  border-color: transparent;
+  background: linear-gradient(135deg, #FF9638 0%, #FF8425 55%, #FF7413 100%);
+  box-shadow: 0 8px 20px rgba(246, 107, 10, 0.42);
+}
+
+.livia-option-pill.is-primary:hover .livia-option-icon {
+  background: rgba(255, 255, 255, 0.3);
+}
+
+@keyframes livia-option-in {
+  from { opacity: 0; transform: translateY(6px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* Quem pediu menos movimento no sistema recebe os botões sem animação. */
+@media (prefers-reduced-motion: reduce) {
+  .livia-option-pill {
+    animation: none;
+    transition: border-color 0.18s ease, background 0.18s ease;
+  }
+  .livia-option-pill:hover {
+    transform: none;
+  }
+  .livia-option-pill:hover .livia-option-chevron {
+    transform: none;
+  }
+}
+
+/* Interactive Schedule Card inside Bubble */
+.livia-schedule-card {
+  margin-top: 10px;
+  padding: 14px;
+  background: #F8FAFC;
+  border: 1px solid #E2E8F0;
+  border-radius: 14px;
+  box-shadow: inset 0 1px 2px rgba(0,0,0,0.02);
+}
+
+/* Typing indicator dots */
+.livia-typing-indicator {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 12px 16px;
+  background: #FFFFFF;
+  border: 1px solid #E2E8F0;
+  border-radius: 18px;
+  border-bottom-left-radius: 4px;
+  width: fit-content;
+}
+
+.livia-typing-indicator span {
+  width: 6px;
+  height: 6px;
+  background: #94A3B8;
+  border-radius: 50%;
+  animation: livia-typing 1.4s infinite ease-in-out;
+}
+
+.livia-typing-indicator span:nth-child(1) { animation-delay: 0s; }
+.livia-typing-indicator span:nth-child(2) { animation-delay: 0.2s; }
+.livia-typing-indicator span:nth-child(3) { animation-delay: 0.4s; }
+
+@keyframes livia-typing {
+  0%, 60%, 100% { transform: translateY(0); opacity: 0.4; }
+  30% { transform: translateY(-4px); opacity: 1; }
+}
+
+/* Chat Input Footer */
+.livia-chat-footer {
+  padding: 12px 14px;
+  background: #FFFFFF;
+  border-top: 1px solid #E2E8F0;
+}
+
+.livia-input-form {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: #F1F5F9;
+  border-radius: 14px;
+  padding: 4px 6px 4px 14px;
+  border: 1px solid transparent;
+  transition: all 0.2s ease;
+}
+
+.livia-input-form:focus-within {
+  background: #FFFFFF;
+  border-color: #FF7A1A;
+  box-shadow: 0 0 0 3px rgba(255, 122, 26, 0.12);
+}
+
+.livia-chat-input {
+  flex: 1;
+  border: none;
+  background: transparent;
+  outline: none;
+  font-size: 13.5px;
+  color: #1E293B;
+  font-family: inherit;
+}
+
+.livia-chat-input::placeholder {
+  color: #94A3B8;
+}
+
+.livia-mic-btn {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  border: none;
+  background: transparent;
+  color: #64748B;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.livia-mic-btn:hover {
+  background: #E2E8F0;
+  color: #0F172A;
+}
+
+.livia-mic-btn.listening {
+  background: #FEE2E2;
+  color: #EF4444;
+  animation: pulse 1.5s infinite;
+}
+
+.livia-send-btn {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  border: none;
+  background: linear-gradient(135deg, #FF8A24, #FF7A1A);
+  color: #FFFFFF;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  box-shadow: 0 2px 6px rgba(255, 122, 26, 0.3);
+}
+
+.livia-send-btn:hover:not(:disabled) {
+  filter: brightness(1.08);
+  transform: scale(1.04);
+}
+
+.livia-send-btn:active:not(:disabled) {
+  transform: scale(0.96);
+}
+
+
+/* ================================================================
+   Tour System
+   ================================================================ */
+
+/* Standard "dim everything except a cutout around the target" tour
+   highlight — no glow/ring, just the darkening most tour libraries use
+   (Intro.js, Shepherd, driver.js). The thin border is a static accent so
+   the cutout edge reads clearly on already-bright targets. */
+.livia-tour-spotlight {
+  position: fixed;
+  z-index: 100001;
+  border-radius: 14px;
+  box-shadow: 0 0 0 9999px rgba(4, 20, 51, 0.72), 0 0 0 2px rgba(255, 122, 26, 0.65);
+  /* top/left/width/height/border-radius/opacity are animated by
+     motion/react (see LiviaTour.tsx) so they can glide together with the
+     tooltip and fade cleanly on mount/unmount instead of popping in. */
+  pointer-events: none;
+}
+
+/* Connector arrow — a rotated square that sits half-behind the card,
+   pointing straight at whatever is spotlighted so the relationship
+   between card and target is never ambiguous. */
+.livia-tour-arrow {
+  position: fixed;
+  z-index: 100002;
+  width: 14px;
+  height: 14px;
+  background: #fff;
+  border-radius: 3px;
+  transform: rotate(45deg);
+  box-shadow: 0 20px 60px rgba(0, 16, 38, 0.25),
+              0 0 0 1px rgba(0, 0, 0, 0.04);
+  /* top/left/opacity are animated by motion/react (see LiviaTour.tsx) */
+  pointer-events: none;
+}
+
+.livia-tour-tooltip {
+  position: fixed;
+  z-index: 100002;
+  width: 360px;
+  max-width: calc(100vw - 48px);
+  background: #fff;
+  border-radius: 16px;
+  box-shadow: 0 20px 60px rgba(0, 16, 38, 0.25),
+              0 0 0 1px rgba(0, 0, 0, 0.04);
+  padding: 0;
+  overflow: hidden;
+  pointer-events: auto;
+  /* Entrance/exit (opacity, y-slide, scale) is animated by motion/react —
+     see LiviaTour.tsx — so it can cross-fade with the outgoing tooltip
+     instead of hard-cutting on remount. */
+}
+
+.livia-tour-tooltip.centered {
+  padding: 6px 4px;
+}
+
+.livia-tour-tooltip.centered .livia-tour-tooltip-title {
+  font-size: 19px;
+  line-height: 1.35;
+}
+
+.livia-tour-tooltip.centered .livia-tour-tooltip-desc {
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+.livia-tour-tooltip-header {
+  padding: 20px 20px 0;
+}
+
+.livia-tour-tooltip-step {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(255, 122, 26, 0.1);
+  color: #FF7A1A;
+  font-size: 12px;
+  font-weight: 700;
+  margin-bottom: 10px;
+}
+
+.livia-tour-tooltip-title {
+  font-size: 18px;
+  font-weight: 800;
+  color: #041433;
+  margin: 0 0 8px;
+  line-height: 1.3;
+}
+
+.livia-tour-tooltip-desc {
+  font-size: 14px;
+  color: #5a6b80;
+  line-height: 1.6;
+  margin: 0;
+  padding: 0 20px 14px;
+}
+
+.livia-tour-dots {
+  display: flex;
+  gap: 6px;
+  padding: 0 20px 16px;
+}
+.livia-tour-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #e2e8f0;
+  transition: background 0.2s, width 0.2s;
+}
+.livia-tour-dot.active {
+  width: 20px;
+  border-radius: 4px;
+  background: #FF7A1A;
+}
+.livia-tour-dot.done {
+  background: #FF7A1A;
+  opacity: 0.5;
+}
+
+.livia-tour-tooltip-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 20px;
+  border-top: 1px solid #f1f5f9;
+  background: #fafbfc;
+}
+
+.livia-tour-btn-skip {
+  background: none;
+  border: none;
+  color: #94a3b8;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  padding: 6px 12px;
+  border-radius: 8px;
+  transition: color 0.15s, background 0.15s;
+}
+.livia-tour-btn-skip:hover {
+  color: #64748b;
+  background: #f1f5f9;
+}
+
+.livia-tour-nav {
+  display: flex;
+  gap: 8px;
+}
+
+.livia-tour-btn-prev,
+.livia-tour-btn-next {
+  padding: 8px 18px;
+  border-radius: 10px;
+  border: none;
+  cursor: pointer;
+  font-weight: 700;
+  font-size: 13px;
+  transition: filter 0.15s, transform 0.1s;
+}
+.livia-tour-btn-prev:active,
+.livia-tour-btn-next:active {
+  transform: scale(0.97);
+}
+
+.livia-tour-btn-prev {
+  background: #f1f5f9;
+  color: #475569;
+}
+.livia-tour-btn-prev:hover {
+  background: #e2e8f0;
+}
+
+.livia-tour-btn-next {
+  background: linear-gradient(135deg, #FF7A1A 0%, #F2680D 100%);
+  color: #fff;
+  box-shadow: 0 4px 14px rgba(255, 122, 26, 0.3);
+}
+.livia-tour-btn-next:hover {
+  filter: brightness(1.08);
+}
+
+.livia-tour-btn-skip:focus-visible,
+.livia-tour-btn-prev:focus-visible,
+.livia-tour-btn-next:focus-visible,
+.livia-tour-btn-action:focus-visible {
+  outline: 2px solid #FF7A1A;
+  outline-offset: 2px;
+}
+
+.livia-tour-tooltip-action {
+  padding: 0 20px 14px;
+}
+
+.livia-tour-btn-action {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  padding: 11px 16px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #0B2546 0%, #173860 100%);
+  color: #fff;
+  font-weight: 700;
+  font-size: 13.5px;
+  text-decoration: none;
+  box-shadow: 0 4px 14px rgba(11, 37, 70, 0.25);
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+.livia-tour-btn-action:hover {
+  background: linear-gradient(135deg, #FF7A1A 0%, #E65C14 100%);
+  transform: translateY(-1px);
+}
+
+/* Spotlight/arrow/tooltip motion durations already collapse to ~0 under
+   prefers-reduced-motion via useReducedMotion() in LiviaTour.tsx. Only the
+   plain-CSS dot width transition needs to be silenced here too. */
+@media (prefers-reduced-motion: reduce) {
+  .livia-tour-dot {
+    transition: none;
+  }
+}
+
+.livia-tour-barrier {
+  position: fixed;
+  inset: 0;
+  z-index: 100000;
+  cursor: default;
+  pointer-events: auto;
+}
+
+/* Dropdown dentro da conversa (roteiro de boas-vindas) */
+.livia-select {
+  margin-top: 10px;
+  width: 100%;
+  padding: 8px 10px;
+  border-radius: 10px;
+  border: 1px solid #E2E8F0;
+  background: #F8FAFC;
+  color: #0F2D6B;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  outline: none;
+}
+
+.livia-select:focus {
+  border-color: #FF7A1A;
+}
+
+.livia-select:disabled {
+  cursor: default;
+  opacity: 0.6;
+}

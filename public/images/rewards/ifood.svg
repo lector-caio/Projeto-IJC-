@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80" width="80" height="80">
+  <rect width="80" height="80" rx="14" fill="#ea1d2c"/>
+  <g transform="translate(14, 18)">
+    <!-- Olhos / pontos característicos do iFood -->
+    <circle cx="16" cy="14" r="3.2" fill="#ffffff"/>
+    <circle cx="36" cy="14" r="3.2" fill="#ffffff"/>
+    <!-- Sorriso característico do iFood -->
+    <path d="M 12 25 Q 26 44 40 25 Q 26 36 12 25 Z" fill="#ffffff"/>
+  </g>
+</svg>

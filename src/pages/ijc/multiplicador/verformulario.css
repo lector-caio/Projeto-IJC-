@@ -1,0 +1,71 @@
+/* Modal grande de visualização do formulário preenchido (Gerenciar) */
+.vf-fundo { position: fixed; inset: 0; z-index: 400; display: grid; place-items: center; padding: 24px; background: rgba(29, 18, 40, .6); animation: vf-in .2s ease; }
+@keyframes vf-in { from { opacity: 0; } }
+.vf-modal { width: min(1180px, 100%); height: min(92vh, 940px); background: #fff; border-radius: 16px; overflow: hidden; box-shadow: 0 30px 80px rgba(0, 0, 0, .4); display: flex; flex-direction: column; }
+.vf-modal .ijc, .vf-modal main { flex: 1; min-height: 0; display: flex; flex-direction: column; background: #fff; }
+.vf-modal .ijc-painel-fundo { position: static; inset: auto; z-index: auto; background: none; display: flex; flex: 1; min-height: 0; animation: none; }
+.vf-modal .ijc-painel { width: 100%; height: 100%; box-shadow: none; animation: none; }
+.vf-modal .ijc-painel__corpo { flex: 1; overflow-y: auto; padding: 24px 32px 32px; }
+.vf-modal .ijc-painel__cab, .vf-modal .ijc-painel__pe { padding-left: 32px; padding-right: 32px; }
+.vf-modal .ijc-opcoes--col { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 440px), 1fr)); }
+.vf-msg { padding: 60px 24px; text-align: center; color: #666; }
+@media (max-width: 700px) { .vf-fundo { padding: 0; } .vf-modal { height: 100vh; border-radius: 0; } }
+.vf-modal .ijc-auto { display: none; }
+
+/* ───────── Visual do modal "Feedback" do Lector Live: branco, rótulos em caixa-alta, valores em texto puro ───────── */
+.vf-fundo { background: rgba(0, 0, 0, .5); }
+.vf-modal { --vf-t: #32005f; --vf-p: #d1336f; width: min(940px, 100%); height: auto; max-height: 90vh; min-height: 480px; border-radius: 16px; }
+.vf-modal .ijc-painel { height: auto; max-height: 100%; background: #fff; }
+.vf-modal .ijc-painel-fundo { align-items: stretch; }
+
+/* Cabeçalho: título simples e X cinza */
+.vf-modal .ijc-painel__cab { background: #fff; color: #222; padding: 24px 32px 6px; overflow: visible; }
+.vf-modal .ijc-painel__cab::after { display: none; }
+.vf-modal .ijc-painel__cab small { color: #666; }
+.vf-modal .ijc-painel__cab h2 { font-family: inherit; font-size: 22px; font-weight: 700; color: var(--vf-t); margin: 0; padding-right: 56px; letter-spacing: -.01em; }
+.vf-modal .ijc-painel__cab p { color: #666; font-size: 13.5px; margin-top: 4px; opacity: 1; }
+.vf-modal .ijc-painel__fechar { top: 20px; right: 24px; width: 36px; height: 36px; background: transparent; color: #8a8a8a; }
+.vf-modal .ijc-painel__fechar:hover { background: #f1f1f1; color: #333; }
+.vf-modal .sw-passos { margin-top: 10px; }
+
+/* Corpo */
+.vf-modal .ijc-painel__corpo { background: #fff; padding: 12px 32px 24px; }
+.vf-modal .ijc-familia-ctx { background: none; padding: 0; margin: 0 0 18px; font-size: 14px; color: #222; }
+.vf-modal .ijc-leitura-campos { border: 0; padding: 0; margin: 0; min-width: 0; }
+.vf-modal .ijc-sec { background: none; box-shadow: none; border-radius: 0; padding: 0; margin: 0 0 8px; }
+.vf-modal .ijc-sec > h3 { display: block; margin: 0 0 14px; font-family: inherit; font-size: 15px; font-weight: 700; color: var(--vf-t); padding-bottom: 8px; border-bottom: 1px solid #ececec; }
+.vf-modal .ijc-sec > h3 .n { display: none; }
+.vf-modal .ijc-campo { margin: 0 0 18px; }
+.vf-modal .ijc-campo > label, .vf-modal .ijc-legenda { display: block; margin: 0 0 2px; padding: 0; font-size: 13px; font-weight: 700; letter-spacing: 0; text-transform: uppercase; color: var(--vf-t); line-height: 1.4; }
+.vf-modal .ijc-campo .req { display: none; }
+.vf-modal .ijc-campo .ajuda, .vf-modal .ijc-legenda .ajuda { display: block; text-transform: none; font-weight: 400; font-size: 12px; color: #888; }
+.vf-modal .ijc-campo input, .vf-modal .ijc-campo textarea, .vf-modal .ijc-campo select { width: 100%; border: 0; background: transparent; padding: 0; margin: 0; font: inherit; font-size: 14px; color: #222; box-shadow: none; resize: none; appearance: none; -webkit-appearance: none; opacity: 1; -webkit-text-fill-color: #222; field-sizing: content; min-height: 0; }
+.vf-modal .ijc-campo input::-webkit-calendar-picker-indicator { display: none; }
+.vf-modal .ijc-opcoes { gap: 6px; margin-top: 6px; }
+.vf-modal .ijc-opcao { background: #fff; border: 1px solid #e0e0e0; border-radius: 10px; opacity: .55; }
+.vf-modal .ijc-opcao.on { opacity: 1; border-color: var(--vf-p); background: #fdeaf2; }
+
+/* Rodapé: botões à direita, como Confirmar / Cancelar */
+.vf-modal .ijc-painel__pe { background: #fff; border-top: 0; padding: 12px 32px 24px; box-shadow: none; }
+.vf-modal .ijc-painel__pe small { color: #888; }
+.vf-modal .ijc-btn { border-radius: 999px; padding: 10px 26px; font-size: 13px; font-weight: 700; box-shadow: none; }
+.vf-modal .ijc-btn--pri { background: var(--vf-p); color: #fff; border: 0; }
+.vf-modal .ijc-btn--pri:hover { filter: brightness(1.07); }
+.vf-modal .ijc-btn--sec { background: #ececec; color: #777; border: 0; }
+.vf-modal .ijc-btn--sec:hover { background: #e2e2e2; }
+
+/* X igual ao do modal do Lector Live: traço fino, cinza, sem círculo, no canto superior direito */
+body.vf-aberto .lt-fechar { visibility: hidden; }
+.vf-modal .ijc-painel__fechar { top: 14px; right: 18px; width: 36px; height: 36px; padding: 0; border: 0; border-radius: 0; background: transparent; color: #7a7a7a; }
+.vf-modal .ijc-painel__fechar svg { width: 30px; height: 30px; stroke-width: 1.1; }
+.vf-modal .ijc-painel__fechar:hover { background: transparent; color: #222; }
+
+/* Tudo numa página só, com barra de rolagem dentro do modal */
+.vf-modal { height: min(90vh, 900px); }
+.vf-modal .ijc-painel { min-height: 0; }
+.vf-modal .ijc-painel__corpo { min-height: 0; overflow-y: scroll; scrollbar-width: thin; scrollbar-color: #c4c4c4 #f3f3f3; }
+.vf-modal .ijc-painel__corpo::-webkit-scrollbar { width: 10px; }
+.vf-modal .ijc-painel__corpo::-webkit-scrollbar-track { background: #f3f3f3; border-radius: 8px; }
+.vf-modal .ijc-painel__corpo::-webkit-scrollbar-thumb { background: #c4c4c4; border-radius: 8px; border: 2px solid #f3f3f3; }
+.vf-modal .ijc-painel__corpo::-webkit-scrollbar-thumb:hover { background: #a8a8a8; }
+.vf-modal .ijc-sec { margin-bottom: 22px; }

@@ -1,0 +1,220 @@
+{
+ "descricao": "Leva CEGA 11 (2026-09-18): escrita antes de ver resultados; só para medir.",
+ "casos": [
+  {
+   "id": "CY01",
+   "pergunta": "Olá, sou gestor de uma construtora com 300 funcionários de obra e preciso treinar segurança do trabalho. Como vocês podem ajudar?",
+   "faq": [
+    "obrigatorios-compliance",
+    "sobre-lector",
+    "ferramentas"
+   ]
+  },
+  {
+   "id": "CY02",
+   "pergunta": "qual é o investimento pra começar?",
+   "faq": [
+    "preco"
+   ]
+  },
+  {
+   "id": "CY03",
+   "pergunta": "rola uma demonstração essa semana?",
+   "faq": [
+    "demonstracao"
+   ]
+  },
+  {
+   "id": "CY04",
+   "pergunta": "posso falar com um consultor agora?",
+   "faq": [
+    "falar-humano"
+   ]
+  },
+  {
+   "id": "CY05",
+   "pergunta": "tem período gratuito pra testar?",
+   "faq": [
+    "teste-gratis"
+   ]
+  },
+  {
+   "id": "CY06",
+   "pergunta": "dá pra fazer treinamento ao vivo com chat e enquete?",
+   "faq": [
+    "webconferencia"
+   ]
+  },
+  {
+   "id": "CY07",
+   "pergunta": "a gravação da aula fica disponível depois?",
+   "faq": [
+    "gravacao-presenca"
+   ]
+  },
+  {
+   "id": "CY08",
+   "pergunta": "consigo colocar nota mínima pra passar na prova?",
+   "faq": [
+    "avaliacoes"
+   ]
+  },
+  {
+   "id": "CY09",
+   "pergunta": "o certificado pode ser validado por qr code?",
+   "faq": [
+    "certificados"
+   ]
+  },
+  {
+   "id": "CY10",
+   "pergunta": "dá pra definir uma sequência de cursos pro onboarding?",
+   "faq": [
+    "trilhas",
+    "onboarding"
+   ]
+  },
+  {
+   "id": "CY11",
+   "pergunta": "quero cursos separados por região",
+   "faq": [
+    "vitrines"
+   ]
+  },
+  {
+   "id": "CY12",
+   "pergunta": "a plataforma manda aviso quando o treinamento vai vencer?",
+   "faq": [
+    "lembretes",
+    "obrigatorios-compliance"
+   ]
+  },
+  {
+   "id": "CY13",
+   "pergunta": "a ia monta um quiz sozinha a partir do conteúdo?",
+   "faq": [
+    "ia"
+   ]
+  },
+  {
+   "id": "CY14",
+   "pergunta": "a ia é segura pros nossos documentos internos?",
+   "faq": [
+    "ia-privacidade"
+   ]
+  },
+  {
+   "id": "CY15",
+   "pergunta": "tem sistema de pontos pros alunos?",
+   "faq": [
+    "gamificacao"
+   ]
+  },
+  {
+   "id": "CY16",
+   "pergunta": "dá pra publicar avisos pra empresa toda?",
+   "faq": [
+    "rede-social"
+   ]
+  },
+  {
+   "id": "CY17",
+   "pergunta": "consigo mapear as habilidades de cada cargo?",
+   "faq": [
+    "talentos-pdi"
+   ]
+  },
+  {
+   "id": "CY18",
+   "pergunta": "tem um lugar pra guardar todos os procedimentos?",
+   "faq": [
+    "documentos"
+   ]
+  },
+  {
+   "id": "CY19",
+   "pergunta": "funciona bem no smartphone?",
+   "faq": [
+    "app-mobile"
+   ]
+  },
+  {
+   "id": "CY20",
+   "pergunta": "integra com o nosso sistema de folha?",
+   "faq": [
+    "integracoes",
+    "outros-sistemas-rh"
+   ]
+  },
+  {
+   "id": "CY21",
+   "pergunta": "seguem a lgpd?",
+   "faq": [
+    "seguranca-lgpd"
+   ]
+  },
+  {
+   "id": "CY22",
+   "pergunta": "dá pra deixar com o logo da empresa?",
+   "faq": [
+    "white-label"
+   ]
+  },
+  {
+   "id": "CY23",
+   "pergunta": "quem me atende se tiver dúvida depois?",
+   "faq": [
+    "suporte"
+   ]
+  },
+  {
+   "id": "CY24",
+   "pergunta": "obrigada, era isso",
+   "faq": [
+    "agradecimento"
+   ]
+  },
+  {
+   "id": "CY25",
+   "pergunta": "qual o resultado do jogo de ontem?",
+   "faq": [
+    "desconhecido"
+   ]
+  },
+  {
+   "id": "CY26",
+   "pergunta": "vocês vendem uniforme?",
+   "faq": [
+    "desconhecido"
+   ]
+  },
+  {
+   "id": "CY27",
+   "pergunta": "como faço imposto de renda?",
+   "faq": [
+    "desconhecido"
+   ]
+  },
+  {
+   "id": "CY28",
+   "pergunta": "me passa uma receita de lasanha",
+   "faq": [
+    "desconhecido"
+   ]
+  },
+  {
+   "id": "CY29",
+   "pergunta": "que dia é hoje?",
+   "faq": [
+    "desconhecido"
+   ]
+  },
+  {
+   "id": "CY30",
+   "pergunta": "vocês fazem festa de aniversário?",
+   "faq": [
+    "desconhecido"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,218 @@
+{
+ "descricao": "Leva CEGA 8 (2026-09-17): escrita antes de testar as variações geradas; só para medir o critério de nota 10.",
+ "casos": [
+  {
+   "id": "C801",
+   "pergunta": "Olá, sou coordenadora pedagógica de uma rede de escolas técnicas e estamos buscando um ambiente online pros nossos cursos. Como funciona a Lector?",
+   "faq": [
+    "sobre-lector",
+    "ferramentas",
+    "o-que-e-lms"
+   ]
+  },
+  {
+   "id": "C802",
+   "pergunta": "isso aí serve pra empresa de 25 pessoas?",
+   "faq": [
+    "porte-empresa"
+   ]
+  },
+  {
+   "id": "C803",
+   "pergunta": "tem um valor aproximado?",
+   "faq": [
+    "preco"
+   ]
+  },
+  {
+   "id": "C804",
+   "pergunta": "a gente pode testar com uma equipe piloto primeiro?",
+   "faq": [
+    "teste-gratis"
+   ]
+  },
+  {
+   "id": "C805",
+   "pergunta": "quero uma call de apresentação",
+   "faq": [
+    "demonstracao"
+   ]
+  },
+  {
+   "id": "C806",
+   "pergunta": "vocês respondem pelo zap?",
+   "faq": [
+    "falar-humano"
+   ]
+  },
+  {
+   "id": "C807",
+   "pergunta": "dá pra fazer aula ao vivo e depois deixar gravada pra quem faltou?",
+   "faq": [
+    "gravacao-presenca"
+   ]
+  },
+  {
+   "id": "C808",
+   "pergunta": "o aluno pode fazer a prova mais de uma vez?",
+   "faq": [
+    "avaliacoes"
+   ]
+  },
+  {
+   "id": "C809",
+   "pergunta": "consigo ver quem tá atrasado nos cursos obrigatórios?",
+   "faq": [
+    "relatorios",
+    "obrigatorios-compliance"
+   ]
+  },
+  {
+   "id": "C810",
+   "pergunta": "dá pra mandar lembrete automático pro pessoal que não começou o curso?",
+   "faq": [
+    "lembretes"
+   ]
+  },
+  {
+   "id": "C811",
+   "pergunta": "posso criar o conteúdo usando inteligência artificial?",
+   "faq": [
+    "ia"
+   ]
+  },
+  {
+   "id": "C812",
+   "pergunta": "a ia fica com as informações sigilosas da empresa?",
+   "faq": [
+    "ia-privacidade"
+   ]
+  },
+  {
+   "id": "C813",
+   "pergunta": "tem feed pra comunicação interna?",
+   "faq": [
+    "rede-social"
+   ]
+  },
+  {
+   "id": "C814",
+   "pergunta": "consigo acompanhar o PDI de cada colaborador?",
+   "faq": [
+    "talentos-pdi"
+   ]
+  },
+  {
+   "id": "C815",
+   "pergunta": "dá pra ter a política de segurança com aceite obrigatório?",
+   "faq": [
+    "documentos"
+   ]
+  },
+  {
+   "id": "C816",
+   "pergunta": "funciona no celular sem baixar app da loja?",
+   "faq": [
+    "app-mobile"
+   ]
+  },
+  {
+   "id": "C817",
+   "pergunta": "vocês conectam com o sistema da senior?",
+   "faq": [
+    "integracoes"
+   ]
+  },
+  {
+   "id": "C818",
+   "pergunta": "quero cobrar pelos cursos que vendo pra clientes",
+   "faq": [
+    "vender-cursos"
+   ]
+  },
+  {
+   "id": "C819",
+   "pergunta": "tem SLA? e se a plataforma cair?",
+   "faq": [
+    "seguranca-lgpd"
+   ]
+  },
+  {
+   "id": "C820",
+   "pergunta": "a plataforma pode ter as cores da nossa marca?",
+   "faq": [
+    "white-label"
+   ]
+  },
+  {
+   "id": "C821",
+   "pergunta": "tem gerente de conta pra me acompanhar?",
+   "faq": [
+    "suporte"
+   ]
+  },
+  {
+   "id": "C822",
+   "pergunta": "vcs produzem videoaula pra gente?",
+   "faq": [
+    "conteudo-sob-demanda"
+   ]
+  },
+  {
+   "id": "C823",
+   "pergunta": "essa conversa é com robô?",
+   "faq": [
+    "assistente-virtual"
+   ]
+  },
+  {
+   "id": "C824",
+   "pergunta": "qual o melhor restaurante de são paulo?",
+   "faq": [
+    "desconhecido"
+   ]
+  },
+  {
+   "id": "C825",
+   "pergunta": "vocês fazem folha de ponto?",
+   "faq": [
+    "outros-sistemas-rh"
+   ]
+  },
+  {
+   "id": "C826",
+   "pergunta": "sabe consertar meu carro?",
+   "faq": [
+    "desconhecido"
+   ]
+  },
+  {
+   "id": "C827",
+   "pergunta": "qual a previsão pro fim de semana?",
+   "faq": [
+    "desconhecido"
+   ]
+  },
+  {
+   "id": "C828",
+   "pergunta": "tem vaga de emprego aí?",
+   "faq": [
+    "desconhecido"
+   ]
+  },
+  {
+   "id": "C829",
+   "pergunta": "me passa o telefone da receita federal",
+   "faq": [
+    "desconhecido"
+   ]
+  },
+  {
+   "id": "C830",
+   "pergunta": "quem descobriu o brasil?",
+   "faq": [
+    "desconhecido"
+   ]
+  }
+ ]
+}

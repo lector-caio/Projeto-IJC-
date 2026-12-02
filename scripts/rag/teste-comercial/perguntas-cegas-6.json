@@ -1,0 +1,149 @@
+{
+ "descricao": "Leva CEGA 6 (2026-09-17): escrita antes de ver resultados; só para medir o critério de nota 10.",
+ "casos": [
+  {
+   "id": "C601",
+   "pergunta": "oi! sou dona de uma rede de clínicas odontológicas com 12 unidades e queria saber se consigo treinar as recepcionistas de todas as unidades pela plataforma",
+   "faq": [
+    "vitrines",
+    "sobre-lector",
+    "ferramentas"
+   ]
+  },
+  {
+   "id": "C602",
+   "pergunta": "qnto é o plano mais barato?",
+   "faq": [
+    "preco"
+   ]
+  },
+  {
+   "id": "C603",
+   "pergunta": "vcs fazem demonstração gratuita?",
+   "faq": [
+    "demonstracao"
+   ]
+  },
+  {
+   "id": "C604",
+   "pergunta": "tem como exportar a lista de presença?",
+   "faq": [
+    "gravacao-presenca",
+    "relatorios"
+   ]
+  },
+  {
+   "id": "C605",
+   "pergunta": "a ia consegue transformar meu manual em quiz?",
+   "faq": [
+    "ia"
+   ]
+  },
+  {
+   "id": "C606",
+   "pergunta": "dá pra bloquear o próximo curso até o aluno terminar o anterior?",
+   "faq": [
+    "trilhas"
+   ]
+  },
+  {
+   "id": "C607",
+   "pergunta": "meu time de vendas vive na rua, dá pra estudar pelo celular?",
+   "faq": [
+    "app-mobile"
+   ]
+  },
+  {
+   "id": "C608",
+   "pergunta": "preciso comprovar os treinamentos numa fiscalização do ministério do trabalho",
+   "faq": [
+    "auditoria-seguranca"
+   ]
+  },
+  {
+   "id": "C609",
+   "pergunta": "tem como mandar um aviso por email pra quem não terminou o curso?",
+   "faq": [
+    "lembretes"
+   ]
+  },
+  {
+   "id": "C610",
+   "pergunta": "a lector tem quantos anos de mercado?",
+   "faq": [
+    "historia-numeros"
+   ]
+  },
+  {
+   "id": "C611",
+   "pergunta": "posso usar a plataforma com a logo da minha empresa e meu domínio?",
+   "faq": [
+    "white-label"
+   ]
+  },
+  {
+   "id": "C612",
+   "pergunta": "vocês dão suporte na implantação?",
+   "faq": [
+    "migracao",
+    "suporte"
+   ]
+  },
+  {
+   "id": "C613",
+   "pergunta": "tem pontuação e medalhas pros colaboradores?",
+   "faq": [
+    "gamificacao"
+   ]
+  },
+  {
+   "id": "C614",
+   "pergunta": "a plataforma é segura? tem lgpd?",
+   "faq": [
+    "seguranca-lgpd"
+   ]
+  },
+  {
+   "id": "C615",
+   "pergunta": "valeu lívia!",
+   "faq": [
+    "agradecimento"
+   ]
+  },
+  {
+   "id": "C616",
+   "pergunta": "qual a melhor praia do nordeste?",
+   "faq": [
+    "desconhecido"
+   ]
+  },
+  {
+   "id": "C617",
+   "pergunta": "vocês consertam impressora?",
+   "faq": [
+    "desconhecido"
+   ]
+  },
+  {
+   "id": "C618",
+   "pergunta": "quanto tá o dólar hoje?",
+   "faq": [
+    "desconhecido"
+   ]
+  },
+  {
+   "id": "C619",
+   "pergunta": "me ajuda a escrever um email pro meu chefe",
+   "faq": [
+    "desconhecido"
+   ]
+  },
+  {
+   "id": "C620",
+   "pergunta": "qual a senha do wifi?",
+   "faq": [
+    "desconhecido"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,218 @@
+{
+ "descricao": "Leva CEGA 9 (2026-09-18): escrita antes de ver resultados; só para medir o critério de nota 10.",
+ "casos": [
+  {
+   "id": "C901",
+   "pergunta": "Boa tarde! Trabalho no DHO de uma cooperativa agro com 900 associados e queremos capacitar os produtores. Vocês têm algo pra isso?",
+   "faq": [
+    "sobre-lector",
+    "ferramentas",
+    "publico-externo"
+   ]
+  },
+  {
+   "id": "C902",
+   "pergunta": "quanto vou gastar por mês com 500 pessoas?",
+   "faq": [
+    "preco"
+   ]
+  },
+  {
+   "id": "C903",
+   "pergunta": "tem período de teste?",
+   "faq": [
+    "teste-gratis"
+   ]
+  },
+  {
+   "id": "C904",
+   "pergunta": "dá pra falar com um vendedor pelo telefone?",
+   "faq": [
+    "falar-humano"
+   ]
+  },
+  {
+   "id": "C905",
+   "pergunta": "vocês fazem uma apresentação online da ferramenta?",
+   "faq": [
+    "demonstracao"
+   ]
+  },
+  {
+   "id": "C906",
+   "pergunta": "os instrutores podem compartilhar a tela na aula?",
+   "faq": [
+    "webconferencia"
+   ]
+  },
+  {
+   "id": "C907",
+   "pergunta": "tem como saber quem entrou e saiu da videoaula?",
+   "faq": [
+    "gravacao-presenca"
+   ]
+  },
+  {
+   "id": "C908",
+   "pergunta": "a prova pode ter peso diferente em cada questão?",
+   "faq": [
+    "avaliacoes"
+   ]
+  },
+  {
+   "id": "C909",
+   "pergunta": "gera certificado em pdf?",
+   "faq": [
+    "certificados"
+   ]
+  },
+  {
+   "id": "C910",
+   "pergunta": "consigo organizar os cursos em trilhas por nível?",
+   "faq": [
+    "trilhas"
+   ]
+  },
+  {
+   "id": "C911",
+   "pergunta": "dá pra limitar cursos só pra uma filial?",
+   "faq": [
+    "vitrines"
+   ]
+  },
+  {
+   "id": "C912",
+   "pergunta": "o sistema avisa o aluno que o prazo tá acabando?",
+   "faq": [
+    "lembretes"
+   ]
+  },
+  {
+   "id": "C913",
+   "pergunta": "a inteligência artificial faz resumo dos materiais?",
+   "faq": [
+    "ia"
+   ]
+  },
+  {
+   "id": "C914",
+   "pergunta": "tem joguinhos e competição pra engajar?",
+   "faq": [
+    "gamificacao"
+   ]
+  },
+  {
+   "id": "C915",
+   "pergunta": "dá pra criar grupo de discussão por tema?",
+   "faq": [
+    "rede-social"
+   ]
+  },
+  {
+   "id": "C916",
+   "pergunta": "o funcionário acessa pelo navegador do celular?",
+   "faq": [
+    "app-mobile"
+   ]
+  },
+  {
+   "id": "C917",
+   "pergunta": "vocês integram com o active directory?",
+   "faq": [
+    "integracoes"
+   ]
+  },
+  {
+   "id": "C918",
+   "pergunta": "tem backup dos dados?",
+   "faq": [
+    "seguranca-lgpd"
+   ]
+  },
+  {
+   "id": "C919",
+   "pergunta": "dá pra personalizar com a identidade visual da empresa?",
+   "faq": [
+    "white-label"
+   ]
+  },
+  {
+   "id": "C920",
+   "pergunta": "vocês dão treinamento pros administradores da plataforma?",
+   "faq": [
+    "suporte",
+    "migracao"
+   ]
+  },
+  {
+   "id": "C921",
+   "pergunta": "posso vender curso com pix?",
+   "faq": [
+    "vender-cursos"
+   ]
+  },
+  {
+   "id": "C922",
+   "pergunta": "beleza, valeu",
+   "faq": [
+    "agradecimento"
+   ]
+  },
+  {
+   "id": "C923",
+   "pergunta": "qual o preço da gasolina hoje?",
+   "faq": [
+    "desconhecido"
+   ]
+  },
+  {
+   "id": "C924",
+   "pergunta": "vocês fazem aplicativo sob encomenda?",
+   "faq": [
+    "desconhecido"
+   ]
+  },
+  {
+   "id": "C925",
+   "pergunta": "me recomenda uma série",
+   "faq": [
+    "desconhecido"
+   ]
+  },
+  {
+   "id": "C926",
+   "pergunta": "quantos anos tem o neymar?",
+   "faq": [
+    "desconhecido"
+   ]
+  },
+  {
+   "id": "C927",
+   "pergunta": "vocês vendem celular?",
+   "faq": [
+    "desconhecido"
+   ]
+  },
+  {
+   "id": "C928",
+   "pergunta": "como tiro segunda via do boleto de luz?",
+   "faq": [
+    "desconhecido"
+   ]
+  },
+  {
+   "id": "C929",
+   "pergunta": "qual a capital da frança?",
+   "faq": [
+    "desconhecido"
+   ]
+  },
+  {
+   "id": "C930",
+   "pergunta": "tem vaga pra estágio?",
+   "faq": [
+    "desconhecido"
+   ]
+  }
+ ]
+}
