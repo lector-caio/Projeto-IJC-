@@ -17,9 +17,62 @@ import {
   type DocumentoUsuario,
   type EstadoTermos,
 } from './termos';
-import { excluirFamilia, liberarProxima } from './base';
-import { familiaAtual } from '../../lib/ijcContexto';
-import { MODULOS, acessoDoFormulario, carregarSemana, type Formulario } from '../../data/ijc/jornada';
+import { excluirFamilia, familia as lerFamilia, liberarProxima } from './base';
+import { chaveDaFamilia, familiaAtual } from '../../lib/ijcContexto';
+import { MODULOS, acessoDoFormulario, carregarSemana, type Campo, type Formulario } from '../../data/ijc/jornada';
+
+type Valor = string | string[] | boolean | undefined;
+
+/** Preenche os termos de aceite com respostas padrão de demonstração para agilizar o clique em Confirmar. */
+function valoresDemoTermo(form: Formulario, cuidador: string, pessoa: string, parentesco: string, email: string): Record<string, Valor> {
+  const v: Record<string, Valor> = {};
+  const hoje = new Date().toISOString().slice(0, 10);
+  const textoPorCampo = (c: Campo): string => {
+    const id = c.id;
+    if (id === 'contato-da-pesquisadora') return '(11) 5080-7000 · cepi@ijc.org.br';
+    if (id === 'caae-e-parecer-do-cep') return 'CAAE 00000000.0.0000.0000 · Parecer aprovado';
+    if (id === 'cep') return '04020-060';
+    if (id === 'logradouro') return 'Rua Loefgren';
+    if (id === 'numero') return '2109';
+    if (id === 'complemento') return 'Apto 42';
+    if (id === 'bairro') return 'Vila Clementino';
+    if (id === 'municipio') return 'São Paulo';
+    if (id === 'unidade-federativa') return 'SP';
+    if (id === 'local') return 'São Paulo - SP';
+    if (id === 'nome-de-quem-explicou') return 'Guilherme';
+    if (/documento/.test(id)) return '42.345.678-9';
+    if (/telefone/.test(id)) return '(11) 98765-4321';
+    if (/e-mail/.test(id)) return email;
+    if (/pessoa-autista|participante/.test(id) && /nome/.test(id)) return pessoa;
+    if (/cuidador|responsavel/.test(id) && /nome/.test(id)) return cuidador;
+    if (/vinculo/.test(id)) return parentesco;
+    if (/idade/.test(id)) return '7 anos';
+    return cuidador;
+  };
+  for (const s of form.secoes) {
+    for (const c of s.campos) {
+      if (c.tipo === 'confirmacao') {
+        v[c.id] = true;
+        if (c.carimbo) v[`${c.id}__em`] = new Date().toISOString();
+      } else if (c.tipo === 'texto' || c.tipo === 'auto') {
+        v[c.id] = textoPorCampo(c);
+      } else if (c.tipo === 'data') {
+        v[c.id] = /nascimento/.test(c.id) ? (/autista/.test(c.id) ? '2019-05-14' : '1988-04-12') : hoje;
+      } else if (c.tipo === 'hora') {
+        v[c.id] = '10:00';
+      } else if (c.tipo === 'unica' && c.opcoes?.length) {
+        if (c.id === 'voce-quer-perguntar-algo-antes-de-decidi') v[c.id] = c.opcoes.find((o) => /^n[ãa]o/i.test(o)) ?? c.opcoes[0];
+        else if (c.id === 'vinculo-com-a-pessoa-autista' || c.id === 'vinculo-do-responsavel-legal-com-a-pesso') v[c.id] = c.opcoes.find((o) => o === parentesco) ?? c.opcoes[0];
+        else v[c.id] = c.opcoes.find((o) => !/^(n[ãa]o\b|outro|preciso)/i.test(o)) ?? c.opcoes[0];
+      } else if (c.tipo === 'multipla' && c.opcoes?.length) {
+        if (c.id === 'como-a-pessoa-autista-mostrou-a-sua-deci') v[c.id] = [c.opcoes[0]];
+        else if (c.id === 'formas-de-identificacao') v[c.id] = c.opcoes.filter((o) => !/apenas sem identifica/i.test(o));
+        else v[c.id] = [...c.opcoes];
+      }
+    }
+  }
+  return v;
+}
 
 /** Os 3 termos da Semana 0, em sequência, logo depois do login e antes da matrícula. */
 function Fluxo() {
@@ -40,11 +93,20 @@ function Fluxo() {
     };
   }, []);
 
-  // Começa os termos pendentes do zero (sem "já enviado" de testes antigos).
+  // Começa os termos pendentes do zero (sem "já enviado" nem rascunho antigo, usando o preenchimento padrão).
   useEffect(() => {
     if (limpou.current) return;
     limpou.current = true;
-    for (const t of TERMOS) if (!lerEstadoTermos().itens[t.id]) marcar(t.id, null);
+    for (const t of TERMOS) {
+      if (!lerEstadoTermos().itens[t.id]) {
+        marcar(t.id, null);
+        try {
+          localStorage.removeItem(chaveDaFamilia.rascunho(t.id));
+        } catch {
+          /* sem armazenamento */
+        }
+      }
+    }
   }, [marcar]);
 
   const atual = proximoTermoPendente(estado);
@@ -123,6 +185,14 @@ function Fluxo() {
   const form = forms.find((f) => f.id === atual.id);
   if (!form) return <div className="sw-solo__cartao">Termo não encontrado.</div>;
   const modulo = MODULOS[0];
+  const fam = lerFamilia(familiaAtual());
+  const iniciais = valoresDemoTermo(
+    form,
+    usuario?.nome ?? fam?.nome ?? 'Marcos Vinícius Teixeira',
+    fam?.pessoa ?? 'Bento',
+    fam?.parentesco ?? 'Pai',
+    usuario?.login ?? fam?.email ?? 'familia@email.com',
+  );
 
   return (
     <div className="sw-solo__fluxo">
@@ -146,6 +216,7 @@ function Fluxo() {
         acesso={acessoDoFormulario(form.nome, 0)}
         permitirRecusar
         avisoRecusa={atual.obrigatorio ? 'Cancelar este termo encerra a sua participação e exclui o seu usuário. Deseja mesmo cancelar?' : undefined}
+        valoresIniciais={iniciais}
         onFechar={() => {
           window.location.href = '/login';
         }}

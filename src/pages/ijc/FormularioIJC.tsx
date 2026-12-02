@@ -246,6 +246,7 @@ export function FormularioIJC({
   paginaUnica = false,
   permitirRecusar = false,
   avisoRecusa,
+  valoresIniciais,
   registrarNav,
 }: {
   key?: string;
@@ -267,6 +268,8 @@ export function FormularioIJC({
   permitirRecusar?: boolean;
   /** Pergunta de confirmação antes de recusar (ex.: recusar um termo obrigatório encerra a participação). */
   avisoRecusa?: string;
+  /** Valores iniciais preenchidos por padrão quando não há rascunho salvo (ex.: termos na demonstração). */
+  valoresIniciais?: Valores;
   /** Na tela da semana: as setas laterais fazem o papel do rodapé (voltam e avançam entre as etapas e enviam no fim). */
   registrarNav?: (nav: QuizNav | null) => void;
 }) {
@@ -292,10 +295,10 @@ export function FormularioIJC({
       const antes = lerResposta(form.id);
       if (antes) return antes.vals;
     }
-    const v: Valores = {};
+    const v: Valores = { ...(valoresIniciais ?? {}) };
     for (const s of form.secoes) for (const c of s.campos) {
-      if (c.auto && c.tipo === 'data') v[c.id] = hoje();
-      if (c.auto && c.tipo === 'hora') v[c.id] = agora();
+      if (c.auto && c.tipo === 'data' && !v[c.id]) v[c.id] = hoje();
+      if (c.auto && c.tipo === 'hora' && !v[c.id]) v[c.id] = agora();
     }
     return v;
   });
