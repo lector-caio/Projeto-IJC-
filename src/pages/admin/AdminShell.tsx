@@ -56,7 +56,6 @@ const SECTIONS: AdminSection[] = [
   { id: 'rel-resets', label: 'Reset Pontuação', group: 'Relatórios', soon: 'Histórico dos resets de pontos.' },
   { id: 'rel-analises', label: 'Análises de provas', group: 'Relatórios', soon: 'Análises do analisador multifaixa (provas da Certificação Lector).' },
   { id: 'rel-form-jornadas', label: 'Formulários · Jornadas', group: 'Relatórios' },
-  { id: 'rel-form-global', label: 'Formulários (global)', group: 'Relatórios' },
   { id: 'rel-logs-formularios', label: 'Logs · Formulários', group: 'Relatórios' },
   { id: 'trilhas', label: 'Trilhas' },
   { id: 'treinamentos', label: 'Treinamentos' },
@@ -163,7 +162,6 @@ export const AdminShell: React.FC = () => {
               : active.id === 'formularios' ? <AdminFormulariosConsulta />
               : active.id === 'config-customizacoes' ? <AdminCustomizacoes />
               : active.id === 'rel-form-jornadas' ? <RelatorioFormularios escopo="jornadas" />
-              : active.id === 'rel-form-global' ? <RelatorioFormularios escopo="global" />
               : active.id === 'rel-logs-formularios' ? <RelatorioLogsFormularios />
               : active.id === 'config-temas' ? <AdminTemas />
               : active.id.startsWith('config-') ? <Gamificacao tabId={active.id} />

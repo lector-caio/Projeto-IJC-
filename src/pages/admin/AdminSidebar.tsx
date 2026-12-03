@@ -120,7 +120,6 @@ const MENU: MenuItem[] = [
         label: 'Formulários',
         items: [
           { id: 'rel-form-jornadas', label: 'Jornadas' },
-          { id: 'rel-form-global', label: 'Global' },
         ],
       },
       {

@@ -1,7 +1,7 @@
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import { useParams } from '@tanstack/react-router';
 import { ArrowLeft, ArrowRight, BookOpen, ChevronLeft, Check, CheckCircle2, ChevronDown, ChevronRight, ClipboardCheck, ClipboardList, Clock, FileText, Heart, Mail, Menu, Play, PlayCircle, Lock, Shield, Sparkles, Upload, Users, Video, X } from 'lucide-react';
-import { CapaSemana, IjcShell, URL_VITRINE, corDoModulo, urlSemana, useIjc } from './IjcShell';
+import { IjcShell, URL_VITRINE, corDoModulo, urlSemana, useIjc } from './IjcShell';
 import { FormularioIJC } from './FormularioIJC';
 import { QuestionarioIJC, type QuizNav } from './QuestionarioIJC';
 import {
@@ -650,11 +650,11 @@ function Conteudo({ n }: { n: number; key?: number }) {
           {/* Cabeçalho da semana */}
           <section className="sw-cab">
             <div className="sw-cab__capa">
-              <CapaSemana n={n} modulo={corHero} marco={meta.marco} />
+              <img src="/images/ijc/capa-jornada.svg" alt="Jornada IJC" />
             </div>
             <div className="sw-cab__txt">
-              <h1>Semana {n}</h1>
-              <p>{meta.tema}</p>
+              <h1>Jornada IJC · Método IJC de Suporte Familiar para TEA</h1>
+              <p>por Instituto Jô Clemente</p>
             </div>
           </section>
 

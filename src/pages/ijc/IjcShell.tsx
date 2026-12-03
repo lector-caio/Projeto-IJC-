@@ -87,60 +87,6 @@ export function RotuloRico({ texto }: { texto: string }) {
   );
 }
 
-/** Segunda cor do degradê da capa, para ela não sumir no fundo do módulo. */
-const PAR_CAPA: Record<string, string> = {
-  '#E64783': '#9D1D64',
-  '#FF8035': '#E64783',
-  '#704493': '#35387E',
-  '#9D1D64': '#E64783',
-  '#32005F': '#704493',
-  '#F39324': '#FF8035',
-  '#35387E': '#704493',
-};
-
-/** Capa ilustrada da semana: cor do módulo, os três pontos da logo e o número grande. */
-export function CapaSemana({ n, modulo, marco }: { n: number; modulo: Modulo; marco?: string }) {
-  const escuro = modulo.tinta === '#FFFFFF';
-  const gid = `capa-g-${n}`;
-  const pontos = escuro ? ['#FFFFFF', '#FF8035', '#F2B8E0'] : ['#FFFFFF', '#E64783', '#9D1D64'];
-  const giro = (n * 37) % 360;
-  return (
-    <svg viewBox="0 0 600 420" role="img" aria-label={`Capa da semana ${n}`}>
-      <defs>
-        <linearGradient id={gid} x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" stopColor={modulo.cor} />
-          <stop offset="1" stopColor={PAR_CAPA[modulo.cor] ?? modulo.cor} />
-        </linearGradient>
-      </defs>
-      <rect width="600" height="420" fill={`url(#${gid})`} />
-      <g transform={`rotate(${giro} 470 120)`}>
-        <circle cx="470" cy="80" r="150" fill={pontos[0]} opacity="0.14" />
-      </g>
-      <circle cx="90" cy="400" r="120" fill={pontos[0]} opacity="0.1" />
-      <circle cx={420 + (n % 4) * 18} cy="300" r="64" fill={pontos[1]} opacity="0.9" />
-      <circle cx={492 + (n % 3) * 10} cy="250" r="40" fill={pontos[2]} opacity="0.95" />
-      <circle cx={515} cy="335" r="22" fill={pontos[0]} opacity="0.95" />
-      <path
-        d="M40 92 C 80 72, 120 112, 160 92 S 240 72, 280 92"
-        stroke={pontos[0]}
-        strokeWidth="8"
-        strokeLinecap="round"
-        fill="none"
-        opacity="0.55"
-      />
-      <text x="44" y="168" fill={modulo.tinta} fontFamily="Poppins, sans-serif" fontWeight="700" fontSize="22" letterSpacing="4">
-        SEMANA
-      </text>
-      <text x="36" y="330" fill={modulo.tinta} fontFamily="Bitter, Georgia, serif" fontWeight="800" fontSize="190">
-        {String(n).padStart(2, '0')}
-      </text>
-      <text x="46" y="384" fill={modulo.tinta} fontFamily="Poppins, sans-serif" fontWeight="600" fontSize="20" opacity="0.92">
-        {marco ? `${modulo.rotulo} · Avaliação ${marco}` : modulo.rotulo}
-      </text>
-    </svg>
-  );
-}
-
 function Topo({ pagina }: { pagina: 'jornada' | 'semana' }) {
   const { perfil, setPerfil, calmo, setCalmo } = useIjc();
   return (
