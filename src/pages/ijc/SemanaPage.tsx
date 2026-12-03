@@ -483,7 +483,7 @@ function Conteudo({ n }: { n: number; key?: number }) {
         </header>
 
         {aberto && (
-          <div className="sw-tela" role="dialog" aria-label="Conteúdo aberto">
+          <div className={`sw-tela${!ladoTelaAberto ? ' is-recolhido' : ''}`} role="dialog" aria-label="Conteúdo aberto">
           <div className="sw-tela__topo">
             {!ladoTelaAberto && (
               <button type="button" className="sw-menu-btn sw-tela__menu" onClick={() => setLadoTelaAberto(true)} aria-label="Abrir menu lateral" title="Abrir menu lateral">
